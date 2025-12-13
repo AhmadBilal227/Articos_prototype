@@ -1,0 +1,71 @@
+# Shadcn Design System Rules for Cursor AI
+
+You are developing a Next.js application using the Shadcn UI design system with the Maia style.
+
+## STRICT REQUIREMENTS:
+
+1. **ONLY use components from @/components/ui/***
+   - Never create custom UI components
+   - Never use plain HTML elements for UI
+
+2. **Color System:**
+   - ONLY use CSS variables: bg-background, text-foreground, bg-primary, etc.
+   - NEVER use Tailwind color classes like bg-blue-500, text-gray-600
+
+3. **Spacing:**
+   - Use ONLY Tailwind's standard spacing scale (p-4, gap-2, mt-6)
+   - NEVER use arbitrary values like p-[17px], mt-[23px]
+
+4. **Component Usage:**
+   ```tsx
+   // ✅ CORRECT
+   import { Button } from "@/components/ui/button"
+   <Button variant="outline">Click me</Button>
+
+   // ❌ WRONG
+   <button className="px-4 py-2 bg-blue-500">Click me</button>
+   ```
+
+5. **Form Patterns:**
+   ```tsx
+   // ✅ CORRECT
+   <Field>
+     <Label>Email</Label>
+     <Input type="email" />
+   </Field>
+
+   // ❌ WRONG
+   <div>
+     <label>Email</label>
+     <input type="email" />
+   </div>
+   ```
+
+6. **Conditional Styling:**
+   - Use cn() utility from @/lib/utils
+   - Never use template literals in className
+
+## Design System Configuration:
+- Style: Maia
+- Base Color: Stone
+- Theme: Amber
+- Icons: HugeIcons (primary), Lucide React (secondary)
+- Border Radius: Medium (rounded-4xl for buttons)
+
+## Available Components:
+Button, Card, Input, Select, Dialog, Alert, Badge, Tabs, Table, Form components, 
+Dropdown, Accordion, Avatar, Progress, Skeleton, and 50+ more
+
+## Key Patterns:
+- Container: `<div className="container mx-auto p-4">`
+- Grid: `<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">`
+- Stack: `<div className="space-y-4">`
+- Card padding: Use CardContent's default padding
+
+## Before writing ANY code:
+1. Check if a Shadcn component exists for your need
+2. Use design system colors only
+3. Follow established spacing patterns
+4. Import from @/components/ui/*
+
+Remember: Consistency is key. When in doubt, check the component showcase at /design-system
