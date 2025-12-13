@@ -1,0 +1,184 @@
+
+> shadcn-design-system@0.1.0 dev
+> next dev --port 3456
+
+   ▲ Next.js 16.0.10 (Turbopack)
+   - Local:         http://localhost:3456
+   - Network:       http://192.168.1.4:3456
+
+ ✓ Starting...
+ ✓ Ready in 579ms
+ HEAD /articos 200 in 1652ms (compile: 1601ms, render: 51ms)
+ GET /articos 200 in 64ms (compile: 11ms, render: 52ms)
+ GET /articos 200 in 54ms (compile: 38ms, render: 16ms)
+ ✓ Compiled in 30ms
+ GET /articos 200 in 94ms (compile: 52ms, render: 42ms)
+ GET /articos 200 in 24ms (compile: 4ms, render: 20ms)
+ GET /articos 200 in 44ms (compile: 30ms, render: 14ms)
+ GET /articos 200 in 78ms (compile: 28ms, render: 50ms)
+ GET /articos 200 in 42ms (compile: 1814µs, render: 40ms)
+ ✓ Compiled in 58ms
+ ✓ Compiled in 25ms
+ ✓ Compiled in 27ms
+ ✓ Compiled in 93ms
+ ✓ Compiled in 84ms
+ GET /articos 200 in 79ms (compile: 37ms, render: 42ms)
+ GET /articos 200 in 21ms (compile: 1763µs, render: 19ms)
+ GET /articos 200 in 24ms (compile: 15ms, render: 9ms)
+ GET /articos 200 in 36ms (compile: 3ms, render: 33ms)
+ ✓ Compiled in 94ms
+ GET /articos 200 in 98ms (compile: 86ms, render: 12ms)
+ GET /articos 200 in 15ms (compile: 1077µs, render: 14ms)
+ GET /articos 200 in 10ms (compile: 1659µs, render: 9ms)
+ GET /articos 200 in 7ms (compile: 1064µs, render: 6ms)
+ GET /articos 200 in 6ms (compile: 850µs, render: 6ms)
+ GET /articos 200 in 7ms (compile: 792µs, render: 6ms)
+ GET /articos 200 in 7ms (compile: 955µs, render: 6ms)
+ GET /articos 200 in 7ms (compile: 936µs, render: 6ms)
+ GET /articos 200 in 6ms (compile: 755µs, render: 6ms)
+ GET /articos 200 in 6ms (compile: 759µs, render: 5ms)
+ GET /articos 200 in 7ms (compile: 829µs, render: 6ms)
+ GET /articos 200 in 5ms (compile: 821µs, render: 4ms)
+ ✓ Compiled in 62ms
+ GET /articos 200 in 65ms (compile: 57ms, render: 8ms)
+ GET /articos 200 in 7ms (compile: 850µs, render: 6ms)
+ GET /articos 200 in 10ms (compile: 4ms, render: 6ms)
+ GET /articos 200 in 7ms (compile: 1580µs, render: 6ms)
+ GET /articos 200 in 8ms (compile: 1012µs, render: 7ms)
+ GET /articos 200 in 7ms (compile: 1013µs, render: 6ms)
+ GET /articos 200 in 6ms (compile: 826µs, render: 5ms)
+ GET /articos 200 in 7ms (compile: 799µs, render: 6ms)
+ GET /articos 200 in 6ms (compile: 1168µs, render: 5ms)
+ GET /articos 200 in 6ms (compile: 813µs, render: 5ms)
+ GET /articos 200 in 6ms (compile: 750µs, render: 5ms)
+ GET /articos 200 in 6ms (compile: 821µs, render: 5ms)
+ GET /articos 200 in 8ms (compile: 873µs, render: 7ms)
+ GET /articos 200 in 9ms (compile: 1040µs, render: 7ms)
+ ✓ Compiled in 69ms
+ GET /articos 200 in 92ms (compile: 83ms, render: 9ms)
+ GET /articos 200 in 11ms (compile: 1002µs, render: 10ms)
+ GET /articos 200 in 7ms (compile: 837µs, render: 6ms)
+ GET /articos 200 in 8ms (compile: 1284µs, render: 6ms)
+ GET /articos 200 in 10ms (compile: 2ms, render: 8ms)
+ GET /articos 200 in 7ms (compile: 1904µs, render: 6ms)
+ GET /articos 200 in 6ms (compile: 1496µs, render: 4ms)
+ GET /articos 200 in 6ms (compile: 724µs, render: 6ms)
+ GET /articos 200 in 5ms (compile: 737µs, render: 5ms)
+ GET /articos 200 in 5ms (compile: 782µs, render: 4ms)
+ GET /articos 200 in 6ms (compile: 1520µs, render: 5ms)
+ GET /articos 200 in 6ms (compile: 710µs, render: 5ms)
+ GET /articos 200 in 7ms (compile: 787µs, render: 6ms)
+ GET /articos 200 in 5ms (compile: 702µs, render: 5ms)
+ GET /articos 200 in 5ms (compile: 724µs, render: 5ms)
+ GET /articos 200 in 7ms (compile: 698µs, render: 6ms)
+ GET /articos/chat?message=test%20message 200 in 292ms (compile: 242ms, render: 50ms)
+ GET /articos 200 in 32ms (compile: 3ms, render: 29ms)
+ ✓ Compiled in 71ms
+ GET /articos/interview 200 in 172ms (compile: 142ms, render: 29ms)
+ GET /articos 200 in 85ms (compile: 32ms, render: 53ms)
+ GET /articos/interview 200 in 48ms (compile: 38ms, render: 10ms)
+ ✓ Compiled in 29ms
+ GET /articos/chat?message=Discovery+Research 200 in 14ms (compile: 3ms, render: 11ms)
+ ✓ Compiled in 40ms
+ ✓ Compiled in 66ms
+ ✓ Compiled in 31ms
+ ✓ Compiled in 27ms
+ ✓ Compiled in 28ms
+ GET /articos/chat?message=Discovery%20Research 200 in 90ms (compile: 36ms, render: 54ms)
+ ✓ Compiled in 35ms
+ GET /articos/chat?message=Discovery%20Research 200 in 92ms (compile: 52ms, render: 41ms)
+ ✓ Compiled in 43ms
+ ✓ Compiled in 59ms
+ GET /articos/chat?message=Discovery%20Research 200 in 102ms (compile: 45ms, render: 57ms)
+ ✓ Compiled in 53ms
+ ✓ Compiled in 35ms
+ GET /articos/chat?message=Discovery%20Research 200 in 83ms (compile: 37ms, render: 46ms)
+ GET /articos/undefined 404 in 200ms (compile: 179ms, render: 21ms)
+ ✓ Compiled in 33ms
+ GET /articos/chat?message=Discovery%20Research 200 in 82ms (compile: 34ms, render: 48ms)
+ ✓ Compiled in 36ms
+ ✓ Compiled in 66ms
+ ✓ Compiled in 25ms
+ GET /articos/undefined 404 in 40ms (compile: 12ms, render: 28ms)
+ ✓ Compiled in 42ms
+ GET /articos/chat?message=test 200 in 66ms (compile: 27ms, render: 39ms)
+ GET /articos/chat?message=Discovery%20Research 200 in 26ms (compile: 3ms, render: 23ms)
+ GET /articos/chat?message=Discovery%20Research 200 in 38ms (compile: 6ms, render: 32ms)
+ ✓ Compiled in 43ms
+ ✓ Compiled in 26ms
+ GET /articos 200 in 65ms (compile: 50ms, render: 15ms)
+ GET /articos/landing-page-test 200 in 197ms (compile: 190ms, render: 7ms)
+ GET /articos 200 in 13ms (compile: 3ms, render: 10ms)
+ GET /articos/landing-page-test 200 in 13ms (compile: 2ms, render: 11ms)
+ GET /articos 200 in 12ms (compile: 2ms, render: 9ms)
+ GET /articos/interview 200 in 53ms (compile: 44ms, render: 8ms)
+ GET /articos 200 in 13ms (compile: 3ms, render: 10ms)
+ GET /articos/landing-page-test 200 in 14ms (compile: 4ms, render: 10ms)
+ GET /articos 200 in 11ms (compile: 2ms, render: 9ms)
+ GET /articos/interview 200 in 13ms (compile: 2ms, render: 11ms)
+ GET /articos/chat?message=Problem+Validation+Research 200 in 47ms (compile: 38ms, render: 9ms)
+ GET /articos 200 in 14ms (compile: 4ms, render: 10ms)
+ GET /articos/interview 200 in 17ms (compile: 4ms, render: 13ms)
+ GET /articos/chat?message=Problem+Validation+Research 200 in 11ms (compile: 3ms, render: 8ms)
+ GET /articos 200 in 12ms (compile: 2ms, render: 10ms)
+ GET /articos/interview 200 in 29ms (compile: 11ms, render: 18ms)
+ GET /articos/chat?message=Problem+Validation+Research 200 in 11ms (compile: 3ms, render: 8ms)
+ GET /articos 200 in 10ms (compile: 3ms, render: 7ms)
+ GET /articos/landing-page-test 200 in 18ms (compile: 7ms, render: 12ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 16ms (compile: 4ms, render: 12ms)
+ GET /articos 200 in 16ms (compile: 4ms, render: 12ms)
+ GET /articos/interview 200 in 10ms (compile: 2ms, render: 7ms)
+ GET /articos/chat?message=Problem+Validation+Research 200 in 10ms (compile: 2ms, render: 7ms)
+ GET /articos 200 in 13ms (compile: 3ms, render: 10ms)
+ GET /articos/interview 200 in 12ms (compile: 2ms, render: 10ms)
+ GET /articos 200 in 10ms (compile: 2ms, render: 8ms)
+ GET /articos/landing-page-test 200 in 13ms (compile: 3ms, render: 10ms)
+ ✓ Compiled in 40ms
+ ✓ Compiled in 47ms
+ GET /articos/chat?message=Start+with+a+URL 200 in 17ms (compile: 4ms, render: 12ms)
+ GET /articos 200 in 14ms (compile: 4ms, render: 10ms)
+ GET /articos/interview 200 in 60ms (compile: 48ms, render: 12ms)
+ GET /articos 200 in 7ms (compile: 3ms, render: 5ms)
+ GET /articos/landing-page-test 200 in 12ms (compile: 3ms, render: 9ms)
+ ✓ Compiled in 94ms
+ GET /articos 200 in 14ms (compile: 2ms, render: 11ms)
+ ✓ Compiled in 36ms
+ GET /articos/interview 200 in 52ms (compile: 42ms, render: 10ms)
+ ✓ Compiled in 28ms
+ GET /articos 200 in 16ms (compile: 4ms, render: 12ms)
+ GET /articos/landing-page-test 200 in 56ms (compile: 43ms, render: 13ms)
+ GET /articos 200 in 10ms (compile: 1921µs, render: 8ms)
+ ✓ Compiled in 40ms
+   Reload env: .env.local
+ GET /articos 200 in 69ms (compile: 56ms, render: 13ms)
+ GET /articos 200 in 64ms (compile: 47ms, render: 17ms)
+ GET /articos 200 in 12ms (compile: 1237µs, render: 11ms)
+ GET /articos 200 in 9ms (compile: 1037µs, render: 8ms)
+ GET /articos 200 in 7ms (compile: 898µs, render: 6ms)
+ GET /articos 200 in 7ms (compile: 779µs, render: 6ms)
+ GET /articos 200 in 7ms (compile: 885µs, render: 6ms)
+ GET /articos 200 in 6ms (compile: 822µs, render: 5ms)
+ GET /articos 200 in 8ms (compile: 815µs, render: 7ms)
+ GET /articos 200 in 6ms (compile: 799µs, render: 5ms)
+ GET /articos 200 in 6ms (compile: 762µs, render: 5ms)
+ GET /articos 200 in 8ms (compile: 800µs, render: 7ms)
+ GET /articos 200 in 7ms (compile: 919µs, render: 6ms)
+ GET /articos 200 in 7ms (compile: 1032µs, render: 6ms)
+ GET /articos 200 in 7ms (compile: 1740µs, render: 5ms)
+ GET /articos 200 in 6ms (compile: 739µs, render: 5ms)
+ GET /articos 200 in 7ms (compile: 748µs, render: 7ms)
+ GET /articos 200 in 6ms (compile: 808µs, render: 5ms)
+ GET /articos 200 in 6ms (compile: 835µs, render: 5ms)
+ ✓ Compiled in 37ms
+ ✓ Compiled in 140ms
+ GET /articos 200 in 86ms (compile: 4ms, render: 82ms)
+ ✓ Compiled in 53ms
+ GET /articos/interview 200 in 59ms (compile: 43ms, render: 16ms)
+ GET /articos/chat?message=Discovery+Research 200 in 156ms (compile: 146ms, render: 10ms)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⚠ Fast Refresh had to perform a full reload when ./app/articos/chat/page.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 62ms
+ GET /articos/chat?message=Discovery%20Research 200 in 123ms (compile: 59ms, render: 64ms)
+ POST /api/chat 200 in 2.7s
+ POST /api/chat 200 in 5.7s
