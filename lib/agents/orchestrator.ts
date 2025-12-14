@@ -2,23 +2,40 @@ import { StateGraph, END } from '@langchain/langgraph'
 import type { ConversationState, ResearchContext, AgentResponse } from './types'
 import { IntentClassifierAgent } from './intent-classifier'
 import { ContextGathererAgent } from './context-gatherer'
+import { ComprehensiveContextGatherer } from './comprehensive-context-gatherer'
 import { DeepResearchAgent } from './deep-research-agent'
 import { PersonaIdentifierAgent } from './persona-identifier'
+import { DynamicPersonaIdentifier } from './dynamic-persona-identifier'
+import { WebsiteAnalyzer } from './website-analyzer'
 import { ResearchContextSchema, ConversationStateSchema } from './types'
+import { ChatOpenAI } from '@langchain/openai'
+import { HumanMessage, SystemMessage } from '@langchain/core/messages'
 
 export class ConversationOrchestrator {
   private intentClassifier: IntentClassifierAgent
   private contextGatherer: ContextGathererAgent
+  private comprehensiveGatherer: ComprehensiveContextGatherer
   private personaIdentifier: PersonaIdentifierAgent
+  private dynamicPersonaIdentifier: DynamicPersonaIdentifier
   private deepResearchAgent: DeepResearchAgent | null = null
+  private websiteAnalyzer: WebsiteAnalyzer | null = null
   private workflow: StateGraph<ConversationState>
+  private openaiModel: ChatOpenAI
 
   constructor(apiKey: string, tavilyApiKey?: string) {
     this.intentClassifier = new IntentClassifierAgent(apiKey)
     this.contextGatherer = new ContextGathererAgent(apiKey)
+    this.comprehensiveGatherer = new ComprehensiveContextGatherer(apiKey)
     this.personaIdentifier = new PersonaIdentifierAgent(apiKey)
+    this.dynamicPersonaIdentifier = new DynamicPersonaIdentifier(apiKey)
+    this.openaiModel = new ChatOpenAI({
+      openAIApiKey: apiKey,
+      modelName: 'gpt-4-turbo-preview',
+      temperature: 0.3,
+    })
     if (tavilyApiKey) {
       this.deepResearchAgent = new DeepResearchAgent(tavilyApiKey, apiKey)
+      this.websiteAnalyzer = new WebsiteAnalyzer(tavilyApiKey, apiKey)
     }
     this.workflow = this.buildWorkflow()
   }
@@ -141,23 +158,96 @@ export class ConversationOrchestrator {
         })
       }
 
-      response = await this.contextGatherer.getNextQuestion(state.context, userInput)
-      state.phase = 'context_gathering'
-    } else if (state.phase === 'context_gathering') {
-      // Continue gathering context
-      response = await this.contextGatherer.getNextQuestion(state.context, userInput)
+      // For landing page URL, skip questions and ask for URL directly
+      if (state.context.researchType === 'landing-page-url') {
+        response = {
+          message: "Please share the URL you'd like me to analyze:",
+          suggestedQuestions: ['articos.com', 'example.com', 'mywebsite.com'],
+          isComplete: false
+        }
+        state.phase = 'awaiting_comprehensive_response'
+      } else {
+        // Use comprehensive gatherer for other use cases
+        response = await this.comprehensiveGatherer.getAllQuestions(state.context, userInput)
+        state.phase = 'awaiting_comprehensive_response'
+      }
+    } else if (state.phase === 'context_gathering' || state.phase === 'awaiting_comprehensive_response') {
+      // User has responded to comprehensive questions
+      // Extract all information from their response
+      const extractedInfo = await this.extractContextFromResponse(userInput, state.context)
+      state.context = ResearchContextSchema.parse({ 
+        ...state.context, 
+        ...extractedInfo
+      })
       
-      if (response.isComplete) {
-        state.phase = 'context_confirmation'
+      // Handle landing page analysis if URL provided or landing page use case
+      let websiteInfo = null
+      const needsWebAnalysis = state.context.researchType === 'landing-page-url' || 
+                              state.context.researchType === 'landing-page-screenshot' ||
+                              userInput.includes('http') || 
+                              userInput.includes('.com') ||
+                              userInput.includes('www.')
+      
+      if (needsWebAnalysis && this.websiteAnalyzer) {
+        // Extract URL from user input
+        const urlMatch = userInput.match(/https?:\/\/[^\s]+|www\.[^\s]+|[^\s]+\.com[^\s]*/i)
+        const url = urlMatch ? urlMatch[0] : state.context.researchSubject
         
-        // Identify personas for the research
-        const personaResult = await this.personaIdentifier.identifyPersonas(state.context)
+        if (url) {
+          // Analyze the website
+          websiteInfo = await this.websiteAnalyzer.analyzeWebsite(url)
+          state.context.websiteUrl = websiteInfo.url
+          state.context.websiteDescription = websiteInfo.description
+          state.context.screenshotUrl = websiteInfo.screenshotUrl
+          state.context.researchSubject = websiteInfo.url
+          state.context.domainContext = websiteInfo.description
+        }
+      }
+      
+      // Always do preliminary research to understand the domain
+      if (this.deepResearchAgent && state.context.researchSubject) {
+        // Use website info if available, otherwise do domain research
+        let domainResearch
+        
+        if (websiteInfo) {
+          // Use website analysis as domain research
+          domainResearch = {
+            answer: websiteInfo.description,
+            results: []
+          }
+        } else {
+          // Conduct domain research
+          domainResearch = await this.deepResearchAgent.executeSearch(
+            `${state.context.researchSubject} platform features purpose target audience use cases`,
+            { maxResults: 5, searchDepth: 'advanced' }
+          )
+        }
+        
+        // Store domain understanding
+        state.context.domainContext = domainResearch.answer || 'General platform'
+        
+        // Use dynamic persona identifier with domain research
+        const personaResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
+          state.context,
+          domainResearch
+        )
         
         response = {
           message: 'persona_selection',
           isComplete: true,
           personas: personaResult.personas
         }
+        
+        state.phase = 'context_confirmation'
+      } else {
+        // Fallback if no research agent
+        const personaResult = await this.personaIdentifier.identifyPersonas(state.context)
+        response = {
+          message: 'persona_selection',
+          isComplete: true,
+          personas: personaResult.personas
+        }
+        state.phase = 'context_confirmation'
       }
     } else if (state.phase === 'context_confirmation') {
       // User confirmed, ready for research
@@ -311,5 +401,71 @@ export class ConversationOrchestrator {
     }
     
     return {}
+  }
+
+  // Extract context from comprehensive user response
+  private async extractContextFromResponse(response: string, existingContext: ResearchContext): Promise<Partial<ResearchContext>> {
+    const prompt = `Extract research context from this user response:
+"${response}"
+
+Identify:
+1. Research subject (product/feature/website)
+2. Target audience/users
+3. Research goals (what they want to learn)
+4. Specific competitors mentioned
+5. Key questions or hypotheses
+
+Return as JSON:
+{
+  "researchSubject": "extracted subject",
+  "targetAudience": "extracted audience",
+  "researchGoals": ["goal1", "goal2"],
+  "keyQuestions": ["question1", "question2"],
+  "additionalContext": "any other relevant info"
+}`
+
+    try {
+      const extractResponse = await this.openaiModel.invoke([
+        new SystemMessage(prompt),
+        new HumanMessage(response)
+      ])
+      
+      const content = extractResponse.content.toString()
+      const jsonMatch = content.match(/\{[\s\S]*\}/)
+      
+      if (jsonMatch) {
+        const parsed = JSON.parse(jsonMatch[0])
+        
+        // Merge with existing context, filling in gaps
+        return {
+          researchSubject: parsed.researchSubject || existingContext.researchSubject,
+          targetAudience: parsed.targetAudience || existingContext.targetAudience,
+          researchGoals: [...(existingContext.researchGoals || []), ...(parsed.researchGoals || [])],
+          keyQuestions: [...(existingContext.keyQuestions || []), ...(parsed.keyQuestions || [])]
+        }
+      }
+    } catch (error) {
+      console.error('Context extraction error:', error)
+    }
+    
+    // Fallback: parse manually
+    const lower = response.toLowerCase()
+    const updates: Partial<ResearchContext> = {}
+    
+    // Try to extract subject if mentioned
+    if (!existingContext.researchSubject) {
+      if (lower.includes('articos')) {
+        updates.researchSubject = 'Articos.com platform'
+      } else if (response.match(/(?:researching|analyzing|studying)\s+(\S+)/i)) {
+        updates.researchSubject = response.match(/(?:researching|analyzing|studying)\s+(\S+)/i)?.[1]
+      }
+    }
+    
+    // Fill in reasonable defaults if still missing
+    if (!updates.targetAudience && !existingContext.targetAudience) {
+      updates.targetAudience = 'General users' // Will be refined during research
+    }
+    
+    return updates
   }
 }

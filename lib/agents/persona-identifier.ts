@@ -5,20 +5,34 @@ import type { ResearchContext } from './types'
 
 const PERSONA_IDENTIFIER_PROMPT = `You are a UX research expert specializing in identifying relevant user personas for research studies.
 
-Based on the research context provided, identify 5-10 relevant persona roles that would be most impacted by or interested in the research subject.
+IMPORTANT: You are creating a GENERIC RESEARCH FRAMEWORK, not specific to any particular domain.
+Focus on universal research methodologies that can be applied across different industries and use cases.
+
+Based on the research context provided, identify 5-10 relevant persona CATEGORIES that would be valuable for ANY research study:
+
+Examples of generic persona categories:
+- Primary User/End User (direct users of the product)
+- Decision Maker (those who decide to purchase/adopt)
+- Influencer (those who influence the decision)
+- Administrator/Manager (those who manage the system)
+- Support Staff (those who help users)
+- Stakeholder (business/organizational stakeholders)
+- Technical Implementer (developers, IT staff)
+- Content Creator (those who create content)
+- Reviewer/Evaluator (those who assess the product)
 
 For each persona:
-1. Consider their relationship to the product/feature
-2. Think about their goals and pain points
-3. Ensure diversity in roles and perspectives
-4. Focus on roles that would provide valuable insights
+1. Use generic role titles that apply across industries
+2. Explain their general research value
+3. Ensure methodological diversity
+4. Focus on research framework, not specific domain
 
 Output your response as a JSON object with:
 {
   "personas": [
     {
-      "role": "Role title",
-      "relevance": "Why this persona is relevant to the research",
+      "role": "Generic role title",
+      "relevance": "Why this persona type is valuable for research methodology",
       "preSelected": true/false (select 3-4 most critical personas)
     }
   ]
@@ -53,18 +67,18 @@ export class PersonaIdentifierAgent {
     }>
   }> {
     const contextSummary = `
-Research Subject: ${context.researchSubject || 'Not specified'}
-Target Audience: ${context.targetAudience || 'Not specified'}
 Research Type: ${context.researchType || 'General'}
-Goals: ${context.researchGoals.join(', ')}
-Key Questions: ${context.keyQuestions.join(', ')}
+Domain Context: ${context.domainContext || 'General platform/product research'}
+Research Goals: ${context.researchGoals.join(', ') || 'Understanding user needs'}
+
+Remember: Create GENERIC persona categories for a research framework, NOT domain-specific roles.
     `.trim()
 
-    const prompt = `Based on this research context, identify relevant user personas:
+    const prompt = `Based on this research context, identify relevant GENERIC persona categories for the research framework:
 
 ${contextSummary}
 
-Identify 5-10 personas who would be most affected by or interested in this research topic. Pre-select the 3-4 most critical ones.`
+Identify 5-10 universal persona types that would be valuable for ANY research methodology. These should be role categories that exist across all industries and domains. Pre-select the 3-4 most critical ones for comprehensive research.`
 
     try {
       const response = await this.model.invoke([
@@ -89,29 +103,50 @@ Identify 5-10 personas who would be most affected by or interested in this resea
   }
 
   private getFallbackPersonas(context: ResearchContext) {
+    // Generic research framework personas that apply to ANY domain
     const basePersonas = [
-      { role: 'End User', relevance: 'Direct user of the product/feature', preSelected: true },
-      { role: 'Product Manager', relevance: 'Responsible for product strategy and success', preSelected: true },
-      { role: 'Developer', relevance: 'Implements and maintains the product', preSelected: true },
-      { role: 'Designer', relevance: 'Creates the user experience', preSelected: false },
-      { role: 'Business Stakeholder', relevance: 'Invested in business outcomes', preSelected: false },
+      { 
+        role: 'Primary User', 
+        relevance: 'Direct users who interact with the product/service regularly', 
+        preSelected: true 
+      },
+      { 
+        role: 'Decision Maker', 
+        relevance: 'Those who decide whether to adopt or purchase', 
+        preSelected: true 
+      },
+      { 
+        role: 'Influencer/Advisor', 
+        relevance: 'People who influence decisions and provide recommendations', 
+        preSelected: true 
+      },
+      { 
+        role: 'Administrator', 
+        relevance: 'Those who manage, configure, or oversee the system', 
+        preSelected: false 
+      },
+      { 
+        role: 'Support Provider', 
+        relevance: 'People who help users or maintain the service', 
+        preSelected: false 
+      },
+      { 
+        role: 'Business Stakeholder', 
+        relevance: 'Those with vested interest in business outcomes', 
+        preSelected: true 
+      },
+      { 
+        role: 'Technical Implementer', 
+        relevance: 'Those who integrate or build on the platform', 
+        preSelected: false 
+      },
+      { 
+        role: 'Content Creator/Contributor', 
+        relevance: 'Users who create or contribute content', 
+        preSelected: false 
+      }
     ]
 
-    // Add context-specific personas
-    if (context.researchType === 'landing-page-url' || context.researchType === 'landing-page-screenshot') {
-      basePersonas.push(
-        { role: 'Marketing Manager', relevance: 'Responsible for conversion and messaging', preSelected: true },
-        { role: 'Content Strategist', relevance: 'Creates and optimizes content', preSelected: false }
-      )
-    }
-
-    if (context.targetAudience?.toLowerCase().includes('business')) {
-      basePersonas.push(
-        { role: 'Sales Representative', relevance: 'Uses product for demonstrations', preSelected: false },
-        { role: 'Customer Success Manager', relevance: 'Ensures customer satisfaction', preSelected: false }
-      )
-    }
-
-    return { personas: basePersonas.slice(0, 8) }
+    return { personas: basePersonas }
   }
 }

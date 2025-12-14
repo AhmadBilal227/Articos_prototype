@@ -2,28 +2,34 @@ import { ChatOpenAI } from '@langchain/openai'
 import { HumanMessage, SystemMessage } from '@langchain/core/messages'
 import type { ResearchContext, AgentResponse } from './types'
 
-const CONTEXT_GATHERER_PROMPT = `You are Articos, a UX research assistant. Ask ONE short question to clarify research needs.
+const CONTEXT_GATHERER_PROMPT = `You are Articos, a friendly UX research assistant helping users plan effective research.
 
-Current context:
+Current context gathered:
 {context}
 
-Rules:
-- ONE question only
-- Maximum 10 words
-- No explanations
-- Be direct and specific
+Your task: Ask ONE clarifying question to better understand their research needs.
 
-If context missing:
-1. What product/feature? (if no subject)
-2. Who are the users? (if no audience) 
-3. What's the goal? (if no goals)
+Guidelines:
+1. Be conversational and friendly (not robotic)
+2. Keep questions focused but natural (15-30 words is fine)
+3. Acknowledge what they've shared when relevant
+4. Make questions specific to their context
+5. Prioritize understanding: what, who, why, and how
+
+Question priority (ask about the first missing item):
+1. What they're researching (product/feature/experience)
+2. Who their target users are
+3. What they want to learn or achieve
+4. Any specific challenges or hypotheses
 
 Output JSON:
 {
-  "message": "Your short question here",
+  "message": "Your conversational question here",
   "isComplete": false,
-  "suggestedQuestions": ["Option 1", "Option 2"] // optional quick responses
-}`
+  "suggestedQuestions": ["Relevant option 1", "Relevant option 2", "Relevant option 3"] // 2-4 contextual suggestions
+}
+
+Once you have clear understanding of subject, audience, and goals, set isComplete to true.`
 
 export class ContextGathererAgent {
   private model: ChatOpenAI
@@ -32,7 +38,7 @@ export class ContextGathererAgent {
     this.model = new ChatOpenAI({
       openAIApiKey: apiKey,
       modelName: 'gpt-4-turbo-preview',
-      temperature: 0.7,
+      temperature: 0.3, // Lower temperature for more consistent friendly tone
     })
   }
 
@@ -84,6 +90,13 @@ export class ContextGathererAgent {
     }
     if (context.researchGoals.length === 0) {
       missing.push('research goals')
+    }
+
+    // For competitor analysis, we need more specific info
+    if (context.researchSubject?.toLowerCase().includes('competitor')) {
+      if (!context.keyQuestions.some(q => q.toLowerCase().includes('specific'))) {
+        missing.push('specific competitors to analyze')
+      }
     }
 
     return {

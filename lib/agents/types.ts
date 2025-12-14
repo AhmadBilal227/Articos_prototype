@@ -27,7 +27,15 @@ export const ResearchContextSchema = z.object({
   isContextComplete: z.boolean().default(false),
   
   // Missing information
-  missingInfo: z.array(z.string()).default([])
+  missingInfo: z.array(z.string()).default([]),
+  
+  // Domain context from preliminary research
+  domainContext: z.string().optional(),
+  
+  // Website analysis fields
+  websiteUrl: z.string().optional(),
+  websiteDescription: z.string().optional(),
+  screenshotUrl: z.string().optional()
 })
 
 export type ResearchContext = z.infer<typeof ResearchContextSchema>
@@ -38,6 +46,7 @@ export const ConversationStateSchema = z.object({
     'greeting',
     'intent_classification',
     'context_gathering',
+    'awaiting_comprehensive_response',
     'context_confirmation',
     'research_ready',
     'research_in_progress',

@@ -290,7 +290,7 @@ export default function ChatPage() {
               <PersonaSelection
                 personas={personas}
                 onContinue={handlePersonasContinue}
-                websiteUrl={conversationState?.context?.websiteUrl}
+                websiteUrl={conversationState?.context?.websiteUrl || conversationState?.context?.researchSubject}
                 websiteDescription={conversationState?.context?.websiteDescription}
                 screenshotUrl={conversationState?.context?.screenshotUrl}
               />
