@@ -143,18 +143,23 @@ OUTPUT FORMAT: Return valid JSON with exactly this structure:
       const jsonMatch = content.match(/\{[\s\S]*\}/)
       
       if (jsonMatch) {
-        const parsed = JSON.parse(jsonMatch[0])
-        const validated = PersonaSetSchema.parse(parsed)
+        try {
+          const parsed = JSON.parse(jsonMatch[0])
+          const validated = PersonaSetSchema.parse(parsed)
         
-        // Add default attributes to each persona
-        const personasWithAttributes = validated.personas.map(persona => ({
-          ...persona,
-          attributes: persona.attributes || this.getDefaultAttributes()
-        }))
+          // Add default attributes to each persona
+          const personasWithAttributes = validated.personas.map(persona => ({
+            ...persona,
+            attributes: persona.attributes || this.getDefaultAttributes()
+          }))
 
-        return {
-          personas: personasWithAttributes,
-          rationale: validated.rationale
+          return {
+            personas: personasWithAttributes,
+            rationale: validated.rationale
+          }
+        } catch (parseError) {
+          console.error('[IntelligentPersonaIdentifier] JSON parsing failed:', parseError)
+          // Fall through to fallback
         }
       }
     } catch (error) {

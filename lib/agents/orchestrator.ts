@@ -319,11 +319,48 @@ export class ConversationOrchestrator {
             { maxResults: 5, searchDepth: 'advanced' }
           )
           
-          const personaResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
-            state.context,
-            domainResearch,
-            state.personaRefinementRequest || userInput // Pass refinement request or current input
-          )
+          // Use intelligent persona identifier for refinements too
+          let personaResult
+          if (this.intelligentPersonaIdentifier) {
+            try {
+              // Create basic analysis for refinement context
+              const refinementAnalysis = {
+                productAnalysis: {
+                  corePurpose: state.context.researchSubject || 'Product analysis',
+                  problemsSolved: ['User needs analysis'],
+                  valueProposition: 'Understanding user requirements',
+                  primaryUseCases: ['User research', 'Audience analysis']
+                },
+                marketAnalysis: {
+                  industry: 'General business',
+                  competitors: [],
+                  marketTrends: []
+                },
+                userEcosystem: {
+                  directUsers: [],
+                  decisionMakers: []
+                }
+              }
+              
+              personaResult = await this.intelligentPersonaIdentifier.identifyPersonasFromAnalysis(
+                state.context,
+                refinementAnalysis
+              )
+            } catch (error) {
+              console.error('[Orchestrator] Intelligent refinement failed, using dynamic fallback:', error)
+              personaResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
+                state.context,
+                domainResearch,
+                state.personaRefinementRequest || userInput
+              )
+            }
+          } else {
+            personaResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
+              state.context,
+              domainResearch,
+              state.personaRefinementRequest || userInput
+            )
+          }
           
           console.log('[Orchestrator] Generated personas:', {
             count: personaResult.personas?.length,
@@ -438,29 +475,75 @@ export class ConversationOrchestrator {
           
           // Generate intelligent personas based on research
           if (this.intelligentPersonaIdentifier) {
-            const personaResult = await this.intelligentPersonaIdentifier.identifyPersonasFromAnalysis(
-              state.context,
-              researchAnalysis
-            )
-            quickPersonaResult = {
-              personas: personaResult.personas,
-              rationale: personaResult.rationale
+            try {
+              const personaResult = await this.intelligentPersonaIdentifier.identifyPersonasFromAnalysis(
+                state.context,
+                researchAnalysis
+              )
+              quickPersonaResult = {
+                personas: personaResult.personas,
+                rationale: personaResult.rationale
+              }
+              
+              console.log('[Orchestrator] Intelligent personas generated:', {
+                count: personaResult.personas.length,
+                primaryPersonas: personaResult.personas.filter(p => p.preSelected).map(p => p.role)
+              })
+            } catch (error) {
+              console.error('[Orchestrator] Intelligent persona generation failed, will use fallback:', error)
+              // Don't set quickPersonaResult, let it fall through to create basic intelligent fallback
             }
-            
-            console.log('[Orchestrator] Intelligent personas generated:', {
-              count: personaResult.personas.length,
-              primaryPersonas: personaResult.personas.filter(p => p.preSelected).map(p => p.role)
-            })
           }
         } catch (error) {
           console.error('[Orchestrator] Enhanced research failed:', error)
         }
       }
       
-      // If intelligent research failed or not available, use dynamic persona identifier
-      if (!quickPersonaResult) {
-        // Keep the old approach as fallback
-        quickPersonaResult = null
+      // If intelligent research failed or not available, create intelligent fallback
+      if (!quickPersonaResult && this.intelligentPersonaIdentifier) {
+        try {
+          // Create minimal research analysis for fallback
+          const fallbackAnalysis = {
+            productAnalysis: {
+              corePurpose: state.context.researchSubject || 'Landing page analysis',
+              problemsSolved: ['User engagement', 'Conversion optimization'],
+              valueProposition: 'Improve user experience and conversion rates',
+              primaryUseCases: ['Landing page testing', 'User research', 'Conversion optimization']
+            },
+            marketAnalysis: {
+              industry: 'Digital marketing',
+              competitors: ['Unbounce', 'Leadpages', 'Instapage'],
+              marketTrends: ['Personalization', 'Mobile-first design', 'Performance optimization']
+            },
+            userEcosystem: {
+              directUsers: [
+                { role: 'Marketing Manager', description: 'Manages marketing campaigns and landing page performance' },
+                { role: 'UX Designer', description: 'Designs user experiences and optimizes conversion flows' },
+                { role: 'Product Manager', description: 'Oversees product features and user journey optimization' }
+              ],
+              decisionMakers: [
+                { role: 'Marketing Director', description: 'Makes strategic marketing technology decisions' }
+              ]
+            }
+          }
+          
+          const personaResult = await this.intelligentPersonaIdentifier.identifyPersonasFromAnalysis(
+            state.context,
+            fallbackAnalysis
+          )
+          quickPersonaResult = {
+            personas: personaResult.personas,
+            rationale: personaResult.rationale
+          }
+          
+          console.log('[Orchestrator] Generated intelligent fallback personas:', {
+            count: personaResult.personas.length,
+            primaryPersonas: personaResult.personas.filter(p => p.preSelected).map(p => p.role)
+          })
+        } catch (error) {
+          console.error('[Orchestrator] Intelligent fallback also failed:', error)
+          quickPersonaResult = null
+        }
       }
       
       // Do intelligent research in parallel but don't wait for it
@@ -486,12 +569,17 @@ export class ConversationOrchestrator {
         )
       }
       
-      // Use quick personas or generate basic ones
-      const personaResult = quickPersonaResult || 
-        await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
+      // Use quick personas or generate final fallback
+      let personaResult = quickPersonaResult
+      
+      // Only use the old dynamic identifier as absolute last resort
+      if (!personaResult) {
+        console.warn('[Orchestrator] All intelligent methods failed, using legacy fallback')
+        personaResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
           state.context,
           domainResearch || { answer: 'Landing page testing platform', results: [] }
         )
+      }
       
       console.log('[Orchestrator] URL submission - Generated personas:', {
         hasResult: !!personaResult,
@@ -547,11 +635,47 @@ export class ConversationOrchestrator {
             { maxResults: 5, searchDepth: 'advanced' }
           )
           
-          const personaResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
-            state.context,
-            domainResearch,
-            userInput
-          )
+          // Use intelligent persona identifier for context confirmation refinements
+          let personaResult
+          if (this.intelligentPersonaIdentifier) {
+            try {
+              const refinementAnalysis = {
+                productAnalysis: {
+                  corePurpose: state.context.researchSubject || 'Product analysis',
+                  problemsSolved: ['User needs analysis'],
+                  valueProposition: 'Understanding user requirements',
+                  primaryUseCases: ['User research', 'Audience analysis']
+                },
+                marketAnalysis: {
+                  industry: 'General business',
+                  competitors: [],
+                  marketTrends: []
+                },
+                userEcosystem: {
+                  directUsers: [],
+                  decisionMakers: []
+                }
+              }
+              
+              personaResult = await this.intelligentPersonaIdentifier.identifyPersonasFromAnalysis(
+                state.context,
+                refinementAnalysis
+              )
+            } catch (error) {
+              console.error('[Orchestrator] Intelligent context refinement failed:', error)
+              personaResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
+                state.context,
+                domainResearch,
+                userInput
+              )
+            }
+          } else {
+            personaResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
+              state.context,
+              domainResearch,
+              userInput
+            )
+          }
           
           response = {
             message: 'persona_selection',
@@ -561,8 +685,39 @@ export class ConversationOrchestrator {
           
           // Stay in context_confirmation phase for further refinements
         } else {
-          // Fallback if no research agent
-          const personaResult = await this.personaIdentifier.identifyPersonas(state.context)
+          // Fallback if no research agent - use intelligent identifier
+          let personaResult
+          if (this.intelligentPersonaIdentifier) {
+            try {
+              const basicAnalysis = {
+                productAnalysis: {
+                  corePurpose: state.context.researchSubject || 'General product',
+                  problemsSolved: ['User needs'],
+                  valueProposition: 'Solving user problems',
+                  primaryUseCases: ['General usage']
+                },
+                marketAnalysis: {
+                  industry: 'General',
+                  competitors: [],
+                  marketTrends: []
+                },
+                userEcosystem: {
+                  directUsers: [],
+                  decisionMakers: []
+                }
+              }
+              
+              personaResult = await this.intelligentPersonaIdentifier.identifyPersonasFromAnalysis(
+                state.context,
+                basicAnalysis
+              )
+            } catch (error) {
+              console.error('[Orchestrator] Final intelligent fallback failed:', error)
+              personaResult = await this.personaIdentifier.identifyPersonas(state.context)
+            }
+          } else {
+            personaResult = await this.personaIdentifier.identifyPersonas(state.context)
+          }
           response = {
             message: 'persona_selection',
             isComplete: false,
