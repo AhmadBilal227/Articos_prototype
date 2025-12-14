@@ -182,3 +182,141 @@
  GET /articos/chat?message=Discovery%20Research 200 in 123ms (compile: 59ms, render: 64ms)
  POST /api/chat 200 in 2.7s
  POST /api/chat 200 in 5.7s
+ ✓ Compiled in 63ms
+ ✓ Compiled in 29ms
+ ✓ Compiled in 186ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 36ms
+ GET /articos/chat?message=Discovery%20Research 200 in 165ms (compile: 66ms, render: 99ms)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 31ms
+ POST /api/chat 200 in 8.4s
+Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET'
+}
+ ⨯ uncaughtException: Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET'
+}
+ ⨯ uncaughtException:  Error: aborted
+    at ignore-listed frames {
+  code: 'ECONNRESET'
+}
+ GET /articos/chat?message=Discovery%20Research 200 in 76ms (compile: 19ms, render: 57ms)
+OpenAI streaming error: ResponseAborted: 
+    at ServerResponse.<anonymous> (/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/web/spec-extension/adapters/next-request.js:52:26)
+    at Object.onceWrapper (node:events:632:28)
+    at ServerResponse.emit (node:events:530:35)
+    at emitCloseNT (node:_http_server:1035:10)
+    at Socket.onServerResponseClose (node:_http_server:285:5)
+    at Socket.emit (node:events:530:35)
+    at TCP.<anonymous> (node:net:346:12)
+    at TCP.callbackTrampoline (node:internal/async_hooks:130:17) {
+  
+}
+TypeError: Invalid state: WritableStream is closed
+    at streamChat (app/api/chat/route.ts:64:22)
+  62 |         }
+  63 |
+> 64 |         await writer.write(encoder.encode(`data: [DONE]\n\n`))
+     |                      ^
+  65 |       } catch (error) {
+  66 |         console.error('OpenAI streaming error:', error)
+  67 |         await writer.write(encoder.encode(`data: ${JSON.stringify({ error: error instanceof Error ? error.message : 'Stream error' })}\n\n`)) {
+  code: 'ERR_INVALID_STATE'
+}
+ ⨯ unhandledRejection: TypeError: Invalid state: WritableStream is closed
+    at streamChat (app/api/chat/route.ts:64:22)
+  62 |         }
+  63 |
+> 64 |         await writer.write(encoder.encode(`data: [DONE]\n\n`))
+     |                      ^
+  65 |       } catch (error) {
+  66 |         console.error('OpenAI streaming error:', error)
+  67 |         await writer.write(encoder.encode(`data: ${JSON.stringify({ error: error instanceof Error ? error.message : 'Stream error' })}\n\n`)) {
+  code: 'ERR_INVALID_STATE'
+}
+ ⨯ unhandledRejection:  TypeError: Invalid state: WritableStream is closed
+    at streamChat (app/api/chat/route.ts:64:22)
+  62 |         }
+  63 |
+> 64 |         await writer.write(encoder.encode(`data: [DONE]\n\n`))
+     |                      ^
+  65 |       } catch (error) {
+  66 |         console.error('OpenAI streaming error:', error)
+  67 |         await writer.write(encoder.encode(`data: ${JSON.stringify({ error: error instanceof Error ? error.message : 'Stream error' })}\n\n`)) {
+  code: 'ERR_INVALID_STATE'
+}
+ POST /api/chat 200 in 19.1s
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 28ms
+ GET /articos/chat?message=Discovery%20Research 200 in 88ms (compile: 29ms, render: 59ms)
+ POST /api/chat 200 in 15.0s
+ ✓ Compiled in 46ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /articos/chat?message=Discovery%20Research 200 in 108ms (compile: 35ms, render: 74ms)
+ POST /api/chat 200 in 16.1s
+ ✓ Compiled in 116ms
+ ✓ Compiled in 38ms
+ ✓ Compiled in 57ms
+ ✓ Compiled in 30ms
+ GET /articos/chat?message=Discovery+Research 200 in 66ms (compile: 47ms, render: 19ms)
+ GET /articos/chat?message=Discovery+Research 200 in 10ms (compile: 1477µs, render: 9ms)
+ GET /articos/chat?message=Discovery+Research 200 in 11ms (compile: 2ms, render: 9ms)
+ GET /articos/chat?message=Discovery+Research 200 in 10ms (compile: 1383µs, render: 8ms)
+ GET /articos/chat?message=Discovery+Research 200 in 23ms (compile: 1335µs, render: 22ms)
+ GET /articos/chat?message=Discovery+Research 200 in 13ms (compile: 1717µs, render: 11ms)
+ GET /articos/chat?message=Discovery+Research 200 in 14ms (compile: 1841µs, render: 12ms)
+ GET /articos/chat?message=Discovery+Research 200 in 13ms (compile: 1906µs, render: 11ms)
+ GET /articos/chat?message=Discovery+Research 200 in 19ms (compile: 10ms, render: 10ms)
+ GET /articos/chat?message=Discovery+Research 200 in 10ms (compile: 1271µs, render: 8ms)
+ GET /articos/chat?message=Discovery+Research 200 in 10ms (compile: 1270µs, render: 8ms)
+ GET /articos/chat?message=Discovery+Research 200 in 12ms (compile: 1216µs, render: 10ms)
+ GET /articos/chat?message=Discovery+Research 200 in 10ms (compile: 1341µs, render: 9ms)
+ GET /articos/chat?message=Discovery+Research 200 in 13ms (compile: 1325µs, render: 11ms)
+ GET /articos/chat?message=Discovery+Research 200 in 10ms (compile: 1398µs, render: 8ms)
+ GET /articos/chat?message=Discovery+Research 200 in 9ms (compile: 1201µs, render: 8ms)
+ GET /articos/chat?message=Discovery+Research 200 in 12ms (compile: 1384µs, render: 10ms)
+ GET /articos/chat?message=Discovery+Research 200 in 9ms (compile: 1243µs, render: 8ms)
+ GET /articos/chat?message=Discovery+Research 200 in 12ms (compile: 1178µs, render: 11ms)
+ GET /articos/chat?message=Discovery+Research 200 in 10ms (compile: 1465µs, render: 9ms)
+ ✓ Compiled in 39ms
+Intent classification error: Error [ZodError]: [
+  {
+    "expected": "number",
+    "code": "invalid_type",
+    "path": [
+      "confidence"
+    ],
+    "message": "Invalid input: expected number, received undefined"
+  }
+]
+    at IntentClassifierAgent.classifyIntent (lib/agents/intent-classifier.ts:67:46)
+    at async ConversationOrchestrator.processMessage (lib/agents/orchestrator.ts:120:30)
+    at async POST (app/api/chat/agentic/route.ts:28:43)
+  65 |
+  66 |       const parsed = JSON.parse(jsonMatch[0])
+> 67 |       const validated = IntentResponseSchema.parse(parsed)
+     |                                              ^
+  68 |
+  69 |       return {
+  70 |         intent: validated.intent,
+ POST /api/chat/agentic 200 in 11.0s (compile: 851ms, render: 10.2s)
+ ✓ Compiled in 32ms
+ ✓ Compiled in 76ms
+ ✓ Compiled in 33ms
+ GET /articos 200 in 46ms (compile: 28ms, render: 19ms)
+ GET /articos 200 in 66ms (compile: 2ms, render: 64ms)
+ GET /articos/interview 200 in 41ms (compile: 27ms, render: 14ms)
+ GET /articos/chat?message=Discovery+Research 200 in 46ms (compile: 37ms, render: 9ms)
+ POST /api/chat/agentic 200 in 7.5s (compile: 87ms, render: 7.4s)
+ POST /api/chat/agentic 200 in 2.9s (compile: 3ms, render: 2.9s)
+   Reload env: .env.local
+ GET /articos/chat?message=Discovery+Research 200 in 31ms (compile: 19ms, render: 13ms)
+ ✓ Compiled in 76ms
+ ✓ Compiled in 77ms
+ ✓ Compiled in 213ms
+ ✓ Compiled in 133ms
+ POST /api/chat/agentic 200 in 9.4s (compile: 686ms, render: 8.7s)
+ ✓ Compiled in 114ms

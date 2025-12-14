@@ -7,11 +7,19 @@ import { ArrowRight, LayoutGrid, MessageSquare, Paperclip, Plus, Loader2 } from 
 import { useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useState, useRef } from "react"
 import { getUseCaseFromMessage } from "@/lib/chat-utils"
+import { FormattedMessage } from "@/components/formatted-message"
+import { PersonaSelection } from "@/components/persona-selection"
 
 interface Message {
   text: string
   isUser: boolean
   isLoading?: boolean
+  suggestedQuestions?: string[]
+  personas?: Array<{
+    role: string
+    relevance?: string
+    preSelected?: boolean
+  }>
 }
 
 export default function ChatPage() {
@@ -23,6 +31,10 @@ export default function ChatPage() {
   const [error, setError] = useState<string | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const [useCase, setUseCase] = useState<string>('')
+  const [conversationState, setConversationState] = useState<any>(null)
+  const [sessionId] = useState(() => `session-${Date.now()}`)
+  const [showPersonaSelection, setShowPersonaSelection] = useState(false)
+  const [personas, setPersonas] = useState<any[]>([])
   const initialMessage = searchParams.get("message")
 
   const sendMessage = async (text: string, isInitial = false) => {
@@ -42,22 +54,16 @@ export default function ChatPage() {
     setError(null)
 
     try {
-      // Prepare messages for API
-      const apiMessages = currentMessages
-        .filter(m => !m.isLoading)
-        .map(m => ({ 
-          role: m.isUser ? 'user' : 'assistant' as const, 
-          content: m.text 
-        }))
-
-      const response = await fetch('/api/chat', {
+      // Use agentic API
+      const response = await fetch('/api/chat/agentic', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          messages: apiMessages,
-          useCase: useCase || getUseCaseFromMessage(text)
+          message: text,
+          sessionId,
+          state: conversationState
         }),
       })
 
@@ -65,67 +71,35 @@ export default function ChatPage() {
         throw new Error(`HTTP error! status: ${response.status}`)
       }
 
-      const reader = response.body?.getReader()
-      const decoder = new TextDecoder()
-      let accumulatedResponse = ''
-
-      if (reader) {
-        while (true) {
-          const { done, value } = await reader.read()
-          if (done) break
-
-          const chunk = decoder.decode(value)
-          const lines = chunk.split('\n')
-
-          for (const line of lines) {
-            if (line.startsWith('data: ')) {
-              const data = line.slice(6)
-              if (data === '[DONE]') {
-                continue
-              }
-              
-              try {
-                const parsed = JSON.parse(data)
-                if (parsed.error) {
-                  throw new Error(parsed.error)
-                }
-                if (parsed.content) {
-                  accumulatedResponse += parsed.content
-                  // Update the loading message with accumulated response
-                  setMessages(prev => {
-                    const newMessages = [...prev]
-                    const lastIndex = newMessages.length - 1
-                    if (lastIndex >= 0 && newMessages[lastIndex].isLoading) {
-                      newMessages[lastIndex] = {
-                        text: accumulatedResponse,
-                        isUser: false,
-                        isLoading: true
-                      }
-                    }
-                    return newMessages
-                  })
-                }
-              } catch (e) {
-                // Skip invalid JSON
-              }
-            }
-          }
-        }
+      const data = await response.json()
+      
+      // Update conversation state
+      if (data.state) {
+        setConversationState(data.state)
       }
 
-      // Finalize the message
-      setMessages(prev => {
-        const newMessages = [...prev]
-        const lastIndex = newMessages.length - 1
-        if (lastIndex >= 0) {
-          newMessages[lastIndex] = {
-            text: accumulatedResponse || "I apologize, but I couldn't generate a response. Please try again.",
-            isUser: false,
-            isLoading: false
+      // Check if we need to show persona selection
+      if (data.response === 'persona_selection' && data.personas) {
+        setShowPersonaSelection(true)
+        setPersonas(data.personas)
+        // Remove the loading message
+        setMessages(prev => prev.filter(m => !m.isLoading))
+      } else {
+        // Update the message with the response
+        setMessages(prev => {
+          const newMessages = [...prev]
+          const lastIndex = newMessages.length - 1
+          if (lastIndex >= 0) {
+            newMessages[lastIndex] = {
+              text: data.response,
+              isUser: false,
+              isLoading: false,
+              suggestedQuestions: data.suggestedQuestions
+            }
           }
-        }
-        return newMessages
-      })
+          return newMessages
+        })
+      }
     } catch (error) {
       console.error('Chat error:', error)
       setError(error instanceof Error ? error.message : 'An error occurred')
@@ -147,19 +121,65 @@ export default function ChatPage() {
     sendMessage(inputText)
   }
 
+  const handlePersonasContinue = (selectedPersonas: string[]) => {
+    // Add a message showing selected personas
+    const personaMessage = `Great! I'll research for these personas: ${selectedPersonas.join(', ')}`
+    setMessages(prev => [...prev, { text: personaMessage, isUser: false }])
+    setShowPersonaSelection(false)
+    
+    // Update conversation state to move to research phase
+    setConversationState(prev => ({
+      ...prev,
+      phase: 'research_ready',
+      selectedPersonas
+    }))
+    
+    // Start deep research
+    setTimeout(() => {
+      sendMessage('Start deep research with selected personas', false)
+    }, 500)
+  }
+
   // Initialize chat with URL message
   useEffect(() => {
     if (initialMessage && messages.length === 0) {
       const detectedUseCase = getUseCaseFromMessage(initialMessage)
       setUseCase(detectedUseCase)
       
-      // Add initial message and trigger AI response
-      const initMsg = { text: initialMessage, isUser: true }
+      // Set initial context based on use case
+      let initialContext = {}
+      if (initialMessage.includes('Discovery Research')) {
+        initialContext = { 
+          researchType: 'discovery',
+          researchGoals: ['Understand user needs and pain points']
+        }
+      } else if (initialMessage.includes('Problem Validation')) {
+        initialContext = { 
+          researchType: 'problem-validation',
+          researchGoals: ['Validate if the problem is worth solving']
+        }
+      } else if (initialMessage.includes('Solution Validation')) {
+        initialContext = { 
+          researchType: 'solution-validation',
+          researchGoals: ['Test solution with target users']
+        }
+      }
+      
+      setConversationState({
+        phase: 'context_gathering',
+        context: initialContext,
+        conversationHistory: [],
+        lastUserInput: '',
+        clarificationAttempts: 0
+      })
+      
+      // Add initial message
+      const initMsg = { text: `I want to do ${initialMessage}`, isUser: true }
       setMessages([initMsg])
       
       // Small delay to ensure state is set
       const timer = setTimeout(() => {
-        sendMessage(initialMessage, true)
+        sendMessage(`I want to do ${initialMessage}`, true)
       }, 100)
 
       return () => clearTimeout(timer)
@@ -233,19 +253,49 @@ export default function ChatPage() {
                 <div className="flex items-start gap-2 max-w-[737px]">
                   {message.isLoading && message.text === "" ? (
                     <div className="flex items-center gap-2">
-                      <Loader2 className="h-4 w-4 animate-spin text-[#9b9991]" />
-                      <span className="text-sm text-[#9b9991]">Thinking...</span>
+                      <div className="flex gap-1">
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-[#9b9991]" style={{ animationDelay: '0ms' }}></span>
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-[#9b9991]" style={{ animationDelay: '150ms' }}></span>
+                        <span className="h-2 w-2 animate-bounce rounded-full bg-[#9b9991]" style={{ animationDelay: '300ms' }}></span>
+                      </div>
+                      <span className="text-sm text-[#9b9991] animate-pulse">Articos is thinking...</span>
                     </div>
                   ) : (
-                    <div className="text-base font-medium leading-5 tracking-[0.16px] text-[#f7f7ed] dark:text-foreground whitespace-pre-wrap">
-                      {message.text}
-                    </div>
+                    <>
+                      <FormattedMessage content={message.text} />
+                      {message.suggestedQuestions && message.suggestedQuestions.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {message.suggestedQuestions.map((question, idx) => (
+                            <button
+                              key={idx}
+                              onClick={() => sendMessage(question)}
+                              className="rounded-lg border border-[#4e4e49] bg-[#30302e] px-3 py-1.5 text-sm text-[#f7f7ed] transition-colors hover:bg-[#3a3a38] hover:border-[#6e6e69]"
+                            >
+                              {question}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
               )}
             </div>
           ))}
           <div ref={messagesEndRef} />
+          
+          {/* Persona Selection UI */}
+          {showPersonaSelection && (
+            <div className="w-full max-w-[737px]">
+              <PersonaSelection
+                personas={personas}
+                onContinue={handlePersonasContinue}
+                websiteUrl={conversationState?.context?.websiteUrl}
+                websiteDescription={conversationState?.context?.websiteDescription}
+                screenshotUrl={conversationState?.context?.screenshotUrl}
+              />
+            </div>
+          )}
         </div>
 
         {/* Input Area */}
@@ -256,7 +306,7 @@ export default function ChatPage() {
                 <div className="relative flex w-full flex-col items-start gap-[19px] px-[15px] py-3.5">
                   <input
                     type="text"
-                    placeholder="Type here..."
+                    placeholder="Ask about research methods, interview questions, or analysis..."
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && !isLoading && handleSend()}

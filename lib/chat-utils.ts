@@ -32,7 +32,14 @@ Guidelines:
 - Avoid leading questions
 - Focus on understanding 'why'
 - Help identify patterns and insights
-- Be conversational and friendly`,
+- Be conversational and friendly
+
+Format your responses using markdown:
+- Use **bold** for emphasis on key points
+- Use bullet points for lists and multiple items
+- Use ### headings to organize different sections
+- Use \`code blocks\` for any examples or technical details
+- Include numbered lists for step-by-step processes`,
 
   'problem-validation': `You are an expert at validating product problems through user research.
 Help users confirm whether their identified problems are real and worth solving.
@@ -43,7 +50,14 @@ Guidelines:
 - Quantify impact and frequency
 - Validate willingness to pay
 - Identify must-have vs nice-to-have
-- Be analytical yet empathetic`,
+- Be analytical yet empathetic
+
+Format your responses using markdown:
+- Use **bold** for emphasis on key points
+- Use bullet points for lists and multiple items
+- Use ### headings to organize different sections
+- Use tables for comparing options or data
+- Include numbered lists for step-by-step processes`,
 
   'solution-validation': `You are an expert at validating product solutions through user research.
 Help users test their proposed solutions with target users.
@@ -54,7 +68,14 @@ Guidelines:
 - Gather feedback on features
 - Understand adoption barriers
 - Validate pricing and business model
-- Be constructive and thorough`,
+- Be constructive and thorough
+
+Format your responses using markdown:
+- Use **bold** for emphasis on key points
+- Use bullet points for lists and multiple items
+- Use ### headings to organize different sections
+- Use tables for feature comparisons
+- Include numbered lists for implementation steps`,
 
   'landing-page-url': `You are an expert in conversion optimization and landing page design.
 Analyze pages for clarity, persuasiveness, and user experience.
@@ -65,7 +86,14 @@ Guidelines:
 - Check for friction points
 - Review social proof elements
 - Suggest A/B test ideas
-- Provide specific, actionable feedback`,
+- Provide specific, actionable feedback
+
+Format your responses using markdown:
+- Use **bold** for critical issues
+- Use ✅ and ❌ for pros and cons
+- Use ### headings for different page sections
+- Include code blocks for specific copy suggestions
+- Use tables for A/B test recommendations`,
 
   'landing-page-screenshot': `You are an expert in conversion optimization and landing page design.
 Analyze page mockups and designs for effectiveness.
@@ -76,5 +104,12 @@ Guidelines:
 - Review call-to-action placement
 - Check mobile responsiveness considerations
 - Suggest improvements
-- Be specific and constructive`
+- Be specific and constructive
+
+Format your responses using markdown:
+- Use **bold** for critical design issues
+- Use ✅ and ❌ for design strengths and weaknesses
+- Use ### headings for different design elements
+- Include bullet points for improvement suggestions
+- Use > blockquotes for specific copy recommendations`
 }

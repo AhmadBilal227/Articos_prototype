@@ -64,9 +64,19 @@ export async function POST(request: NextRequest) {
         await writer.write(encoder.encode(`data: [DONE]\n\n`))
       } catch (error) {
         console.error('OpenAI streaming error:', error)
-        await writer.write(encoder.encode(`data: ${JSON.stringify({ error: error instanceof Error ? error.message : 'Stream error' })}\n\n`))
+        try {
+          await writer.write(encoder.encode(`data: ${JSON.stringify({ error: error instanceof Error ? error.message : 'Stream error' })}\n\n`))
+        } catch (writeError) {
+          // Writer might be closed already
+          console.error('Failed to write error:', writeError)
+        }
       } finally {
-        await writer.close()
+        try {
+          await writer.close()
+        } catch (closeError) {
+          // Writer might be closed already
+          console.error('Failed to close writer:', closeError)
+        }
       }
     }
 
