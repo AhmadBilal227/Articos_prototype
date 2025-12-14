@@ -1,0 +1,191 @@
+
+> shadcn-design-system@0.1.0 dev
+> next dev
+
+   ▲ Next.js 16.0.10 (Turbopack)
+   - Local:         http://localhost:3000
+   - Network:       http://192.168.1.4:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 430ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 2.1s (compile: 1933ms, render: 161ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context] Proceeding with smart defaults {
+  input: 'I want to do Test a Landing Page',
+  appliedDefaults: {
+    researchSubject: 'landing page',
+    researchGoals: [ 'Analyze landing page effectiveness' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: []
+  }
+}
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "Great! I have all the information I need. Let's start your research.",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'research_ready',
+  totalDuration: 1989
+}
+ POST /api/chat/agentic 200 in 3.2s (compile: 1246ms, render: 1999ms)
+Received request: {
+  message: 'https://articos.com',
+  sessionId: 'smart-test-1765742206598',
+  state: {
+    phase: 'greeting',
+    context: {},
+    conversationHistory: [],
+    lastUserInput: '',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'https://articos.com',
+  sessionId: 'smart-test-1765742206598',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "What's the main goal of your research with Articos.com? Are we looking into user testing or perhaps market analysis?",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'awaiting_comprehensive_response',
+  totalDuration: 5398
+}
+ POST /api/chat/agentic 200 in 5.4s (compile: 3ms, render: 5.4s)
+Received request: {
+  message: 'User testing research',
+  sessionId: 'smart-test-1765742206598',
+  state: {
+    phase: 'awaiting_comprehensive_response',
+    context: {
+      researchGoals: [],
+      currentUnderstanding: 'none',
+      keyQuestions: [],
+      constraints: [],
+      isContextComplete: false,
+      missingInfo: []
+    },
+    conversationHistory: [ [Object], [Object] ],
+    lastUserInput: 'https://articos.com',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'User testing research',
+  sessionId: 'smart-test-1765742206598',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "What's the main goal of your user testing research, and who is your target audience?",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'awaiting_comprehensive_response',
+  totalDuration: 4933
+}
+ POST /api/chat/agentic 200 in 4.9s (compile: 1938µs, render: 4.9s)
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 76ms (compile: 10ms, render: 66ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context] Proceeding with smart defaults {
+  input: 'I want to do Test a Landing Page',
+  appliedDefaults: {
+    researchSubject: 'landing page',
+    researchGoals: [ 'Analyze landing page effectiveness' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: []
+  }
+}
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "Great! I have all the information I need. Let's start your research.",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'research_ready',
+  totalDuration: 2599
+}
+ POST /api/chat/agentic 200 in 2.8s (compile: 189ms, render: 2.6s)
+[?25h

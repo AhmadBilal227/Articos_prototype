@@ -26,7 +26,7 @@ const ResearchTaskSchema = z.object({
 })
 
 export class DeepResearchAgent {
-  private tavilyClient: typeof tavily
+  private tavilyClient: ReturnType<typeof tavily>
   private model: ChatOpenAI
 
   constructor(tavilyApiKey: string, openaiApiKey: string) {
@@ -74,11 +74,11 @@ Output as JSON.`
       console.error('Failed to parse research plan:', error)
     }
 
-    // Fallback plan
+    // Fallback plan with proper schema compliance
     return {
-      queries: [researchContext.subject],
-      focusAreas: researchContext.goals,
-      deliverables: ['Summary of findings', 'Recommendations']
+      queries: [researchContext.subject || 'research topic'],
+      focusAreas: researchContext.goals.length > 0 ? researchContext.goals : ['General analysis'],
+      deliverables: ['Summary of findings', 'Key insights', 'Recommendations']
     }
   }
 

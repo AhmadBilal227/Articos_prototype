@@ -3,7 +3,7 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { LayoutGrid, MessageSquare, Plus, MessageCircle, Layout } from "lucide-react"
+import { LayoutGrid, MessageSquare, Plus, MessageCircle, Layout, Paperclip, ArrowRight } from "lucide-react"
 import { useRouter } from "next/navigation"
 
 const cardData = [
@@ -28,7 +28,8 @@ export default function ArticosPage() {
     if (index === 0) {
       router.push("/articos/interview")
     } else if (index === 1) {
-      router.push("/articos/landing-page-test")
+      // Go directly to chat for landing page test
+      router.push("/articos/chat?message=" + encodeURIComponent("Test a Landing Page"))
     }
   }
   return (
@@ -106,6 +107,47 @@ export default function ArticosPage() {
             ))}
           </div>
         </div>
+
+        {/* Disabled Chat Input Area */}
+        <footer className="fixed bottom-0 left-[49px] right-0 w-full">
+          <div className="flex flex-col items-center gap-1 pb-4">
+            <Card className="w-full max-w-[753px] rounded-[18px] border-[0.7px] border-[#40403d] bg-[#30302e] p-0 opacity-50 dark:border-border dark:bg-card">
+              <CardContent className="!p-0 flex h-[101px] flex-col items-center justify-center gap-2.5">
+                <div className="relative flex w-full flex-col items-start gap-[19px] px-[15px] py-3.5">
+                  <input
+                    type="text"
+                    placeholder="Select a research method to start chatting..."
+                    disabled
+                    className="mt-[-1.00px] w-full cursor-not-allowed bg-transparent text-base font-normal leading-5 tracking-[0.16px] text-[#9b9991] placeholder:text-[#9b9991] focus:outline-none dark:text-muted-foreground dark:placeholder:text-muted-foreground"
+                  />
+
+                  <div className="relative flex w-full items-center justify-between">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      disabled
+                      className="h-8 w-8 cursor-not-allowed rounded-[9px] border-[0.5px] border-[#4a4a46] bg-transparent hover:bg-transparent dark:border-border"
+                    >
+                      <Paperclip className="h-[18px] w-[18px] text-white dark:text-foreground" />
+                    </Button>
+
+                    <Button
+                      size="icon"
+                      disabled
+                      className="h-8 w-8 cursor-not-allowed rounded-[7px] bg-primary p-1.5 hover:bg-primary/90"
+                    >
+                      <ArrowRight className="h-5 w-5 text-primary-foreground" />
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <p className="relative flex items-center justify-center text-center text-[13px] font-normal leading-5 tracking-[0.13px] text-[#9b9991] dark:text-muted-foreground">
+              Articos AI can make mistakes. Please double check results.
+            </p>
+          </div>
+        </footer>
       </main>
     </div>
   )

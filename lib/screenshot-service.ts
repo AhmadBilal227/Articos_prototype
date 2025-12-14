@@ -12,8 +12,8 @@ export class ScreenshotService {
         args: ['--no-sandbox', '--disable-setuid-sandbox']
       })
       this.context = await this.browser.newContext({
-        viewport: { width: 1280, height: 720 },
-        deviceScaleFactor: 2, // For retina quality screenshots
+        viewport: { width: 1440, height: 900 },
+        deviceScaleFactor: 1.5, // Balance between quality and performance
       })
     }
   }
@@ -65,14 +65,14 @@ export class ScreenshotService {
           })
         }).catch(() => {}) // Ignore errors
 
-        // Take screenshot
+        // Take screenshot with proper dimensions
         const screenshot = await page.screenshot({
           type: 'png',
           clip: {
             x: 0,
             y: 0,
-            width: 1280,
-            height: 720
+            width: 1440,
+            height: 810
           }
         })
 

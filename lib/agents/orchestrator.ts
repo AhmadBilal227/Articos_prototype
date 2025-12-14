@@ -3,6 +3,7 @@ import type { ConversationState, ResearchContext, AgentResponse } from './types'
 import { IntentClassifierAgent } from './intent-classifier'
 import { ContextGathererAgent } from './context-gatherer'
 import { ComprehensiveContextGatherer } from './comprehensive-context-gatherer'
+import { SmartContextGatherer } from './smart-context-gatherer'
 import { DeepResearchAgent } from './deep-research-agent'
 import { PersonaIdentifierAgent } from './persona-identifier'
 import { DynamicPersonaIdentifier } from './dynamic-persona-identifier'
@@ -17,11 +18,13 @@ import { HumanMessage, SystemMessage } from '@langchain/core/messages'
 import { EnhancedResearchOrchestrator } from './enhanced-research-orchestrator'
 import { IntelligentPersonaIdentifier } from './intelligent-persona-identifier'
 import { IntelligentAttributeGenerator } from './intelligent-attribute-generator'
+import { TitleGenerator } from '../services/title-generator'
 
 export class ConversationOrchestrator {
   private intentClassifier: IntentClassifierAgent
   private contextGatherer: ContextGathererAgent
   private comprehensiveGatherer: ComprehensiveContextGatherer
+  private smartContextGatherer: SmartContextGatherer
   private personaIdentifier: PersonaIdentifierAgent
   private dynamicPersonaIdentifier: DynamicPersonaIdentifier
   private personaGenerator: PersonaGeneratorAgent
@@ -30,22 +33,27 @@ export class ConversationOrchestrator {
   private websiteAnalyzer: WebsiteAnalyzer | null = null
   private workflow: StateGraph<ConversationState>
   private openaiModel: ChatOpenAI
+  private logger: any = null
   
   // New intelligent agents
   private enhancedResearchOrchestrator: EnhancedResearchOrchestrator | null = null
   private intelligentPersonaIdentifier: IntelligentPersonaIdentifier
   private intelligentAttributeGenerator: IntelligentAttributeGenerator
+  private titleGenerator: TitleGenerator
 
-  constructor(apiKey: string, tavilyApiKey?: string) {
+  constructor(apiKey: string, tavilyApiKey?: string, logger?: any) {
+    this.logger = logger
     this.intentClassifier = new IntentClassifierAgent(apiKey)
     this.contextGatherer = new ContextGathererAgent(apiKey)
     this.comprehensiveGatherer = new ComprehensiveContextGatherer(apiKey)
+    this.smartContextGatherer = new SmartContextGatherer(apiKey)
     this.personaIdentifier = new PersonaIdentifierAgent(apiKey)
     this.dynamicPersonaIdentifier = new DynamicPersonaIdentifier(apiKey)
     this.personaGenerator = new PersonaGeneratorAgent(apiKey)
     this.contextAttributeGenerator = new ContextAttributeGenerator(apiKey)
     this.intelligentPersonaIdentifier = new IntelligentPersonaIdentifier(apiKey)
     this.intelligentAttributeGenerator = new IntelligentAttributeGenerator(apiKey)
+    this.titleGenerator = new TitleGenerator(apiKey)
     
     this.openaiModel = new ChatOpenAI({
       openAIApiKey: apiKey,
@@ -255,6 +263,165 @@ export class ConversationOrchestrator {
     }
   }
 
+  private generateContextAwareFallback(context: any, websiteInfo?: any) {
+    // Analyze context to determine industry and appropriate analysis
+    const researchSubject = context.researchSubject || context.websiteUrl || ''
+    const domainContext = context.domainContext || ''
+    const websiteUrl = context.websiteUrl || ''
+    
+    // Determine industry from multiple sources
+    let industry = 'Business'
+    let businessType = 'General Business'
+    let competitors: string[] = []
+    let directUsers: any[] = []
+    let decisionMakers: any[] = []
+    let problemsSolved: string[] = []
+    let valueProposition = ''
+    let primaryUseCases: string[] = []
+    
+    // Analyze URL for industry clues
+    const urlLower = websiteUrl.toLowerCase()
+    const subjectLower = researchSubject.toLowerCase()
+    const contextLower = domainContext.toLowerCase()
+    const allText = `${urlLower} ${subjectLower} ${contextLower}`.toLowerCase()
+    
+    if (allText.includes('art') || allText.includes('gallery') || allText.includes('museum') || allText.includes('creative')) {
+      industry = 'Arts & Culture'
+      businessType = 'Art Gallery/Museum'
+      competitors = ['Saatchi Art', 'Artsy', 'Christie\'s Online', 'Gagosian Gallery']
+      problemsSolved = ['Art discovery', 'Collection management', 'Artist promotion', 'Cultural engagement']
+      valueProposition = 'Connect artists, collectors, and art enthusiasts in meaningful cultural experiences'
+      primaryUseCases = ['Art exhibitions', 'Collection showcasing', 'Artist portfolios', 'Cultural education']
+      directUsers = [
+        { role: 'Art Collector', description: 'Discovers, evaluates, and purchases artwork for personal or investment purposes' },
+        { role: 'Gallery Director', description: 'Curates exhibitions and manages gallery operations and artist relationships' },
+        { role: 'Museum Curator', description: 'Develops educational programs and manages institutional art collections' }
+      ]
+      decisionMakers = [
+        { role: 'Gallery Owner', description: 'Makes strategic decisions about exhibitions, acquisitions, and business direction' }
+      ]
+    } else if (allText.includes('shop') || allText.includes('store') || allText.includes('ecommerce') || allText.includes('product') || allText.includes('buy')) {
+      industry = 'E-commerce & Retail'
+      businessType = 'Online Retail'
+      competitors = ['Amazon', 'Shopify stores', 'WooCommerce', 'BigCommerce']
+      problemsSolved = ['Product discovery', 'Secure transactions', 'Inventory management', 'Customer experience']
+      valueProposition = 'Provide convenient, secure, and enjoyable online shopping experiences'
+      primaryUseCases = ['Product browsing', 'Online purchasing', 'Customer service', 'Order fulfillment']
+      directUsers = [
+        { role: 'Online Shopper', description: 'Browses and purchases products online for personal or household needs' },
+        { role: 'Business Buyer', description: 'Purchases products in bulk or for business operations' },
+        { role: 'Gift Purchaser', description: 'Buys products as gifts for family, friends, or colleagues' }
+      ]
+      decisionMakers = [
+        { role: 'E-commerce Manager', description: 'Oversees online store operations and customer experience strategy' }
+      ]
+    } else if (allText.includes('saas') || allText.includes('software') || allText.includes('app') || allText.includes('tech') || allText.includes('api')) {
+      industry = 'Technology & Software'
+      businessType = 'SaaS Platform'
+      competitors = ['Salesforce', 'HubSpot', 'Atlassian', 'Microsoft 365']
+      problemsSolved = ['Business automation', 'Productivity improvement', 'Data management', 'Team collaboration']
+      valueProposition = 'Streamline business processes and enhance productivity through innovative software solutions'
+      primaryUseCases = ['Business process automation', 'Team collaboration', 'Data analytics', 'Customer management']
+      directUsers = [
+        { role: 'Software Developer', description: 'Integrates and implements technical solutions for business needs' },
+        { role: 'Product Manager', description: 'Defines product requirements and manages feature development' },
+        { role: 'Business User', description: 'Uses software tools to accomplish daily work tasks and objectives' }
+      ]
+      decisionMakers = [
+        { role: 'CTO', description: 'Makes strategic technology decisions and oversees technical implementation' }
+      ]
+    } else if (allText.includes('health') || allText.includes('medical') || allText.includes('hospital') || allText.includes('patient')) {
+      industry = 'Healthcare & Medical'
+      businessType = 'Healthcare Services'
+      competitors = ['Epic Systems', 'Cerner', 'Teladoc', 'Healthcare.gov']
+      problemsSolved = ['Patient care optimization', 'Medical record management', 'Healthcare access', 'Treatment coordination']
+      valueProposition = 'Improve patient outcomes and healthcare delivery through innovative medical solutions'
+      primaryUseCases = ['Patient management', 'Medical consultations', 'Health monitoring', 'Treatment planning']
+      directUsers = [
+        { role: 'Healthcare Provider', description: 'Delivers medical care and manages patient relationships' },
+        { role: 'Patient', description: 'Receives medical care and manages personal health information' },
+        { role: 'Medical Administrator', description: 'Manages healthcare operations and patient data systems' }
+      ]
+      decisionMakers = [
+        { role: 'Medical Director', description: 'Makes strategic healthcare delivery and technology decisions' }
+      ]
+    } else if (allText.includes('edu') || allText.includes('school') || allText.includes('university') || allText.includes('learn') || allText.includes('course')) {
+      industry = 'Education & Learning'
+      businessType = 'Educational Institution'
+      competitors = ['Canvas', 'Blackboard', 'Google Classroom', 'Coursera']
+      problemsSolved = ['Educational delivery', 'Student engagement', 'Learning assessment', 'Knowledge management']
+      valueProposition = 'Enhance learning experiences and educational outcomes through innovative teaching tools'
+      primaryUseCases = ['Online learning', 'Course management', 'Student assessment', 'Educational content delivery']
+      directUsers = [
+        { role: 'Student', description: 'Accesses educational content and completes learning activities' },
+        { role: 'Educator', description: 'Creates and delivers educational content to students' },
+        { role: 'Academic Administrator', description: 'Manages educational programs and institutional operations' }
+      ]
+      decisionMakers = [
+        { role: 'Academic Director', description: 'Makes strategic educational program and technology decisions' }
+      ]
+    } else {
+      // Default to contextual business analysis instead of hardcoded marketing
+      industry = 'Professional Services'
+      businessType = 'Business Services'
+      competitors = ['Industry competitors', 'Service providers', 'Digital platforms']
+      problemsSolved = ['Business efficiency', 'Customer satisfaction', 'Operational optimization']
+      valueProposition = 'Deliver professional services that drive business success and customer satisfaction'
+      primaryUseCases = ['Service delivery', 'Customer engagement', 'Business operations', 'Performance optimization']
+      directUsers = [
+        { role: 'Business Professional', description: 'Uses services to accomplish business objectives and improve operations' },
+        { role: 'Service User', description: 'Accesses and utilizes provided services for specific needs' },
+        { role: 'Administrator', description: 'Manages service operations and user relationships' }
+      ]
+      decisionMakers = [
+        { role: 'Business Manager', description: 'Makes strategic service and operational decisions' }
+      ]
+    }
+    
+    // Use website info to enhance analysis if available
+    if (websiteInfo) {
+      if (websiteInfo.title && websiteInfo.title !== 'Untitled Page') {
+        // Update core purpose with actual website title
+        const title = websiteInfo.title
+        if (title.length > 0) {
+          // Keep the industry-specific purpose but incorporate the actual title
+          valueProposition = `${title} - ${valueProposition}`
+        }
+      }
+      
+      if (websiteInfo.description && websiteInfo.description.length > 20) {
+        // Use actual website description to enhance value proposition
+        valueProposition = websiteInfo.description
+      }
+      
+      if (websiteInfo.industry && websiteInfo.industry !== 'General Business') {
+        industry = websiteInfo.industry
+      }
+      
+      if (websiteInfo.businessType && websiteInfo.businessType !== 'Business') {
+        businessType = websiteInfo.businessType
+      }
+    }
+
+    return {
+      productAnalysis: {
+        corePurpose: researchSubject || businessType,
+        problemsSolved,
+        valueProposition,
+        primaryUseCases
+      },
+      marketAnalysis: {
+        industry,
+        competitors,
+        marketTrends: [`${industry} innovation`, 'Digital transformation', 'User experience optimization']
+      },
+      userEcosystem: {
+        directUsers,
+        decisionMakers
+      }
+    }
+  }
+
   async processMessage(
     userInput: string, 
     currentState?: ConversationState
@@ -293,18 +460,33 @@ export class ConversationOrchestrator {
         })
       }
 
-      // For landing page URL, always show the URL input interface
-      if (state.context.researchType === 'landing-page-url') {
+      // Use smart context gatherer for streamlined UX
+      const clarificationResult = await this.smartContextGatherer.shouldProceedOrClarify(state.context, userInput)
+      
+      if (clarificationResult === 'PROCEED') {
+        // Apply smart defaults and proceed directly to persona generation
+        state.context = this.smartContextGatherer.generateSmartDefaults(state.context, userInput)
+        
+        // Log smart decision
+        if (this.logger) {
+          this.logger.logDebugInfo('smart_context', 'Proceeding with smart defaults', {
+            input: userInput,
+            appliedDefaults: state.context
+          })
+        }
+        
+        // Set phase and immediately continue to persona generation logic
+        state.phase = 'context_confirmation'
+        // Fall through to continue the flow - don't return here, continue execution
+      } else {
+        // Ask single clarification question
         response = {
-          message: "url_input_required",
+          message: clarificationResult,
           suggestedQuestions: [],
           isComplete: false
         }
         state.phase = 'awaiting_comprehensive_response'
-      } else {
-        // Use comprehensive gatherer for other use cases
-        response = await this.comprehensiveGatherer.getAllQuestions(state.context, userInput)
-        state.phase = 'awaiting_comprehensive_response'
+        return { response, state }
       }
     } else if (state.phase === 'context_gathering' || state.phase === 'awaiting_comprehensive_response') {
       // Check if this is a persona refinement request
@@ -377,13 +559,36 @@ export class ConversationOrchestrator {
         }
       }
       
-      // User has responded to comprehensive questions
+      // User has responded to clarification questions
       // Extract all information from their response
       const extractedInfo = await this.extractContextFromResponse(userInput, state.context)
       state.context = ResearchContextSchema.parse({ 
         ...state.context, 
         ...extractedInfo
       })
+      
+      // Check if we can proceed or need more clarification using smart context gatherer
+      const clarificationResult = await this.smartContextGatherer.shouldProceedOrClarify(state.context, userInput)
+      
+      if (clarificationResult !== 'PROCEED') {
+        // Still need clarification, ask one more focused question
+        response = {
+          message: clarificationResult,
+          suggestedQuestions: [],
+          isComplete: false
+        }
+        return { response, state }
+      }
+      
+      // Apply smart defaults and proceed
+      state.context = this.smartContextGatherer.generateSmartDefaults(state.context, userInput)
+      
+      if (this.logger) {
+        this.logger.logDebugInfo('smart_context_followup', 'Proceeding after clarification', {
+          input: userInput,
+          finalContext: state.context
+        })
+      }
       
       // Handle landing page analysis if URL provided or landing page use case
       let websiteInfo = null
@@ -460,8 +665,50 @@ export class ConversationOrchestrator {
       let quickPersonaResult = null
       let researchAnalysis = null
       
+      // Log agent availability for debugging
+      if (this.logger) {
+        this.logger.logAgentAvailability({
+          enhancedResearchOrchestrator: !!this.enhancedResearchOrchestrator,
+          intelligentPersonaIdentifier: !!this.intelligentPersonaIdentifier,
+          dynamicPersonaIdentifier: !!this.dynamicPersonaIdentifier,
+          websiteAnalyzer: !!this.websiteAnalyzer,
+          deepResearchAgent: !!this.deepResearchAgent
+        })
+      }
+      
+      // Determine available routes based on agents and conditions
+      const availableRoutes = []
+      let selectedRoute = ''
+      let routeSelectionReason = ''
+      
+      const hasEnhancedResearch = this.enhancedResearchOrchestrator && (isImageUrl || needsWebAnalysis || state.context.researchSubject)
+      const hasIntelligentPersonas = !!this.intelligentPersonaIdentifier
+      const hasDynamicFallback = !!this.dynamicPersonaIdentifier
+      
+      if (hasEnhancedResearch) availableRoutes.push('enhanced_research')
+      if (hasIntelligentPersonas) availableRoutes.push('intelligent_personas')
+      if (hasDynamicFallback) availableRoutes.push('dynamic_fallback')
+      availableRoutes.push('basic_fallback')
+      
       // Conduct enhanced research if possible
-      if (this.enhancedResearchOrchestrator && (isImageUrl || needsWebAnalysis || state.context.researchSubject)) {
+      if (hasEnhancedResearch) {
+        selectedRoute = 'enhanced_research'
+        routeSelectionReason = 'Enhanced research orchestrator available with valid context'
+        
+        if (this.logger) {
+          this.logger.logRouteSelection(selectedRoute, availableRoutes, routeSelectionReason, {
+            hasOpenAI: true,
+            hasTavily: !!this.enhancedResearchOrchestrator,
+            websiteUrl: state.context.websiteUrl,
+            researchSubject: state.context.researchSubject
+          })
+        }
+        
+        const routeStartTime = Date.now()
+        if (this.logger) {
+          this.logger.logRouteAttempt(selectedRoute, routeStartTime)
+        }
+        
         try {
           // Update context with website info if available
           if (websiteInfo && websiteInfo.success) {
@@ -485,47 +732,55 @@ export class ConversationOrchestrator {
                 rationale: personaResult.rationale
               }
               
+              const routeDuration = Date.now() - routeStartTime
+              if (this.logger) {
+                this.logger.logRouteSuccess(selectedRoute, quickPersonaResult, routeDuration)
+              }
+              
               console.log('[Orchestrator] Intelligent personas generated:', {
                 count: personaResult.personas.length,
                 primaryPersonas: personaResult.personas.filter(p => p.preSelected).map(p => p.role)
               })
             } catch (error) {
+              const routeDuration = Date.now() - routeStartTime
+              if (this.logger) {
+                this.logger.logRouteFailure(selectedRoute, error as Error, routeDuration, 'intelligent_fallback')
+              }
               console.error('[Orchestrator] Intelligent persona generation failed, will use fallback:', error)
               // Don't set quickPersonaResult, let it fall through to create basic intelligent fallback
             }
           }
         } catch (error) {
+          const routeDuration = Date.now() - routeStartTime
+          if (this.logger) {
+            this.logger.logRouteFailure(selectedRoute, error as Error, routeDuration, 'intelligent_fallback')
+          }
           console.error('[Orchestrator] Enhanced research failed:', error)
         }
       }
       
       // If intelligent research failed or not available, create intelligent fallback
       if (!quickPersonaResult && this.intelligentPersonaIdentifier) {
+        selectedRoute = 'intelligent_fallback'
+        routeSelectionReason = 'Enhanced research failed or unavailable, using intelligent personas with context fallback'
+        
+        if (this.logger) {
+          this.logger.logRouteSelection(selectedRoute, availableRoutes, routeSelectionReason, {
+            hasOpenAI: true,
+            hasTavily: !!this.enhancedResearchOrchestrator,
+            websiteUrl: state.context.websiteUrl,
+            researchSubject: state.context.researchSubject
+          })
+        }
+        
+        const routeStartTime = Date.now()
+        if (this.logger) {
+          this.logger.logRouteAttempt(selectedRoute, routeStartTime)
+        }
+        
         try {
-          // Create minimal research analysis for fallback
-          const fallbackAnalysis = {
-            productAnalysis: {
-              corePurpose: state.context.researchSubject || 'Landing page analysis',
-              problemsSolved: ['User engagement', 'Conversion optimization'],
-              valueProposition: 'Improve user experience and conversion rates',
-              primaryUseCases: ['Landing page testing', 'User research', 'Conversion optimization']
-            },
-            marketAnalysis: {
-              industry: 'Digital marketing',
-              competitors: ['Unbounce', 'Leadpages', 'Instapage'],
-              marketTrends: ['Personalization', 'Mobile-first design', 'Performance optimization']
-            },
-            userEcosystem: {
-              directUsers: [
-                { role: 'Marketing Manager', description: 'Manages marketing campaigns and landing page performance' },
-                { role: 'UX Designer', description: 'Designs user experiences and optimizes conversion flows' },
-                { role: 'Product Manager', description: 'Oversees product features and user journey optimization' }
-              ],
-              decisionMakers: [
-                { role: 'Marketing Director', description: 'Makes strategic marketing technology decisions' }
-              ]
-            }
-          }
+          // Create context-aware research analysis for fallback
+          const fallbackAnalysis = this.generateContextAwareFallback(state.context, websiteInfo)
           
           const personaResult = await this.intelligentPersonaIdentifier.identifyPersonasFromAnalysis(
             state.context,
@@ -536,11 +791,20 @@ export class ConversationOrchestrator {
             rationale: personaResult.rationale
           }
           
+          const routeDuration = Date.now() - routeStartTime
+          if (this.logger) {
+            this.logger.logRouteSuccess(selectedRoute, quickPersonaResult, routeDuration)
+          }
+          
           console.log('[Orchestrator] Generated intelligent fallback personas:', {
             count: personaResult.personas.length,
             primaryPersonas: personaResult.personas.filter(p => p.preSelected).map(p => p.role)
           })
         } catch (error) {
+          const routeDuration = Date.now() - routeStartTime
+          if (this.logger) {
+            this.logger.logRouteFailure(selectedRoute, error as Error, routeDuration, 'dynamic_fallback')
+          }
           console.error('[Orchestrator] Intelligent fallback also failed:', error)
           quickPersonaResult = null
         }
@@ -574,22 +838,80 @@ export class ConversationOrchestrator {
       
       // Only use the old dynamic identifier as absolute last resort
       if (!personaResult) {
-        console.warn('[Orchestrator] All intelligent methods failed, using legacy fallback')
-        personaResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
-          state.context,
-          domainResearch || { answer: 'Landing page testing platform', results: [] }
-        )
+        selectedRoute = 'dynamic_fallback'
+        routeSelectionReason = 'All intelligent methods failed, using legacy dynamic persona identifier'
+        
+        if (this.logger) {
+          this.logger.logRouteSelection(selectedRoute, availableRoutes, routeSelectionReason, {
+            hasOpenAI: true,
+            hasTavily: !!this.enhancedResearchOrchestrator,
+            websiteUrl: state.context.websiteUrl,
+            researchSubject: state.context.researchSubject
+          })
+        }
+        
+        const routeStartTime = Date.now()
+        if (this.logger) {
+          this.logger.logRouteAttempt(selectedRoute, routeStartTime)
+        }
+        
+        try {
+          console.warn('[Orchestrator] All intelligent methods failed, using legacy fallback')
+          const legacyResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
+            state.context,
+            domainResearch || { answer: 'Landing page testing platform', results: [] }
+          )
+          
+          // Wrap legacy result to match expected format
+          personaResult = {
+            personas: legacyResult.personas,
+            rationale: 'Generated using legacy dynamic persona identifier as fallback'
+          }
+          
+          const routeDuration = Date.now() - routeStartTime
+          if (this.logger && personaResult) {
+            this.logger.logRouteSuccess(selectedRoute, personaResult, routeDuration)
+          }
+        } catch (error) {
+          const routeDuration = Date.now() - routeStartTime
+          if (this.logger) {
+            this.logger.logRouteFailure(selectedRoute, error as Error, routeDuration, 'basic_fallback')
+          }
+          console.error('[Orchestrator] Dynamic fallback also failed:', error)
+          personaResult = null
+        }
+      }
+      
+      // Log final result
+      if (this.logger) {
+        const finalRoute = selectedRoute || 'unknown'
+        this.logger.logDebugInfo('persona_generation_complete', 'Persona generation pipeline completed', {
+          finalRoute,
+          success: !!(personaResult?.personas?.length),
+          personaCount: personaResult?.personas?.length || 0,
+          routesTried: availableRoutes.filter(route => route <= finalRoute).length
+        })
       }
       
       console.log('[Orchestrator] URL submission - Generated personas:', {
         hasResult: !!personaResult,
         hasPersonas: !!personaResult?.personas,
         count: personaResult?.personas?.length,
-        personas: personaResult?.personas
+        personas: personaResult?.personas,
+        finalRoute: selectedRoute
       })
       
       if (!personaResult || !personaResult.personas || personaResult.personas.length === 0) {
         console.error('[Orchestrator] No personas generated!')
+        
+        if (this.logger) {
+          this.logger.logDebugInfo('persona_generation_failure', 'All persona generation routes failed', {
+            availableRoutes,
+            lastAttemptedRoute: selectedRoute,
+            suggestions: ['Check API keys', 'Verify network connectivity', 'Review error logs']
+          })
+        }
+        
         response = {
           message: 'Failed to generate personas. Please try again.',
           isComplete: false
@@ -725,11 +1047,24 @@ export class ConversationOrchestrator {
           }
         }
       } else {
-        // User confirmed, ready for research
-        state.phase = 'research_ready'
-        response = {
-          message: "Great! I have all the information I need. Let's start your research.",
-          isComplete: true
+        // If we're here due to smart context proceeding (no user confirmation), generate personas
+        // If it's actual user confirmation, proceed to research ready
+        if (state.phase === 'context_confirmation' && userInput && 
+            !userInput.toLowerCase().includes('yes') && 
+            !userInput.toLowerCase().includes('no') && 
+            !userInput.toLowerCase().includes('confirm') &&
+            !userInput.toLowerCase().includes('correct')) {
+          // This is smart context proceeding - need to generate initial personas
+          // Continue to the persona generation flow by NOT returning here
+          // The persona generation logic follows this if-else chain
+        } else {
+          // User confirmed, ready for research
+          state.phase = 'research_ready'
+          response = {
+            message: "Great! I have all the information I need. Let's start your research.",
+            isComplete: true
+          }
+          return { response, state }
         }
       }
     } else if (state.phase === 'persona_refinement_possible') {
@@ -842,11 +1177,88 @@ export class ConversationOrchestrator {
       }
     }
 
-    // Add assistant response to history
-    state.conversationHistory.push({
-      role: 'assistant' as const,
-      content: response.message
-    })
+    // Execute persona generation if we fell through from smart context proceeding
+    if (!response && state.phase === 'context_confirmation' && state.context.isContextComplete) {
+      console.log('[Orchestrator] Executing persona generation after smart context proceeding')
+      
+      // Run the complete persona generation pipeline
+      let personaResult = null
+      let selectedRoute = 'basic_fallback'
+      
+      try {
+        // Try intelligent persona generation first
+        if (this.intelligentPersonaIdentifier) {
+          selectedRoute = 'intelligent_personas'
+          const basicAnalysis = {
+            productAnalysis: {
+              corePurpose: state.context.researchSubject || 'Landing page',
+              problemsSolved: ['User experience optimization'],
+              valueProposition: 'Improving user engagement',
+              primaryUseCases: ['User research']
+            },
+            marketAnalysis: {
+              industry: 'General',
+              competitors: [],
+              marketTrends: ['User experience']
+            },
+            userEcosystem: {
+              directUsers: [],
+              decisionMakers: []
+            }
+          }
+          
+          personaResult = await this.intelligentPersonaIdentifier.identifyPersonasFromAnalysis(
+            state.context,
+            basicAnalysis
+          )
+        } else if (this.dynamicPersonaIdentifier) {
+          // Fallback to dynamic persona identifier
+          selectedRoute = 'dynamic_fallback'
+          personaResult = await this.dynamicPersonaIdentifier.identifyPersonasFromResearch(
+            state.context,
+            { answer: 'Landing page research', results: [] }
+          )
+        } else {
+          // Final fallback
+          selectedRoute = 'basic_fallback'
+          personaResult = await this.personaIdentifier.identifyPersonas(state.context)
+        }
+        
+        if (personaResult && personaResult.personas && personaResult.personas.length > 0) {
+          response = {
+            message: 'persona_selection',
+            isComplete: false,
+            personas: await this.addAttributesToPersonas(personaResult.personas, state.context)
+          }
+          
+          console.log('[Orchestrator] Successfully generated personas:', {
+            count: personaResult.personas.length,
+            route: selectedRoute
+          })
+        }
+      } catch (error) {
+        console.error('[Orchestrator] Persona generation failed:', error)
+      }
+    }
+
+    // Add assistant response to history (with null safety)
+    if (response && response.message) {
+      state.conversationHistory.push({
+        role: 'assistant' as const,
+        content: response.message
+      })
+    } else {
+      console.error('[Orchestrator] Response or message is undefined:', { response })
+      // Ensure we always have a valid response
+      response = {
+        message: "I encountered an issue processing your request. Please try again.",
+        isComplete: false
+      }
+      state.conversationHistory.push({
+        role: 'assistant' as const,
+        content: response.message
+      })
+    }
 
     return { response, state }
   }
@@ -1064,5 +1476,37 @@ Return as JSON:
     }
     
     return updates
+  }
+
+  // Title generation methods
+  async generateStudyTitle(context: ResearchContext): Promise<string> {
+    try {
+      return await this.titleGenerator.generateTitle({
+        researchSubject: context.researchSubject,
+        researchGoals: context.researchGoals,
+        websiteUrl: context.websiteUrl,
+        researchType: context.researchType,
+        currentUnderstanding: context.currentUnderstanding
+      })
+    } catch (error) {
+      console.error('[Orchestrator] Title generation error:', error)
+      return this.getFallbackTitle(context)
+    }
+  }
+
+  private getFallbackTitle(context: ResearchContext): string {
+    if (context.researchType === 'landing-page-url' || context.researchType === 'landing-page-screenshot') {
+      if (context.websiteUrl) {
+        const domain = context.websiteUrl.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0]
+        return `Researching ${domain} landing page`
+      }
+      return 'Researching landing page optimization'
+    }
+    
+    if (context.researchSubject) {
+      return `Researching ${context.researchSubject}`
+    }
+    
+    return 'User research study'
   }
 }

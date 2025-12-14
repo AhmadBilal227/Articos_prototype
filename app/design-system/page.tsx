@@ -22,7 +22,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { Slider } from "@/components/ui/slider"
 import { Separator } from "@/components/ui/separator"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Home01Icon, Settings01Icon, User01Icon, AlertCircleIcon, CheckCircleIcon } from "@hugeicons/react"
+import { Home, Settings, User, AlertTriangle, CheckCircle } from "lucide-react"
 import { Spinner } from "@/components/ui/spinner"
 import { Empty } from "@/components/ui/empty"
 import { Kbd } from "@/components/ui/kbd"
@@ -80,16 +80,16 @@ export default function DesignSystemShowcase() {
                 <p className="text-sm font-medium">With Icons</p>
                 <div className="flex items-center gap-2">
                   <Button size="icon">
-                    <Home01Icon className="size-4" />
+                    <Home className="size-4" />
                   </Button>
                   <Button variant="outline" size="icon-sm">
-                    <Settings01Icon className="size-4" />
+                    <Settings className="size-4" />
                   </Button>
                   <Button variant="ghost" size="icon-lg">
-                    <User01Icon className="size-4" />
+                    <User className="size-4" />
                   </Button>
                   <Button>
-                    <Home01Icon className="mr-2 size-4" />
+                    <Home className="mr-2 size-4" />
                     With Icon
                   </Button>
                 </div>
@@ -145,7 +145,7 @@ export default function DesignSystemShowcase() {
                 <Label htmlFor="select">Select</Label>
                 <Select>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select an option" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="option1">Option 1</SelectItem>
@@ -189,7 +189,7 @@ export default function DesignSystemShowcase() {
                 <Label>Slider</Label>
                 <Slider
                   value={sliderValue}
-                  onValueChange={setSliderValue}
+                  onValueChange={(value) => setSliderValue(Array.isArray(value) ? value : [value])}
                   max={100}
                   step={1}
                   className="w-full"
@@ -211,7 +211,7 @@ export default function DesignSystemShowcase() {
             </CardHeader>
             <CardContent className="space-y-4">
               <Alert>
-                <AlertCircleIcon className="size-4" />
+                <AlertTriangle className="size-4" />
                 <AlertTitle>Default Alert</AlertTitle>
                 <AlertDescription>
                   This is a default alert message with an icon.
@@ -219,7 +219,7 @@ export default function DesignSystemShowcase() {
               </Alert>
 
               <Alert className="border-destructive/50 text-destructive dark:border-destructive">
-                <AlertCircleIcon className="size-4" />
+                <AlertTriangle className="size-4" />
                 <AlertTitle>Error Alert</AlertTitle>
                 <AlertDescription>
                   Something went wrong! Please try again.
@@ -227,7 +227,7 @@ export default function DesignSystemShowcase() {
               </Alert>
 
               <Alert className="border-green-500/50 text-green-600 dark:border-green-500">
-                <CheckCircleIcon className="size-4" />
+                <CheckCircle className="size-4" />
                 <AlertTitle>Success Alert</AlertTitle>
                 <AlertDescription>
                   Operation completed successfully!
@@ -347,7 +347,7 @@ export default function DesignSystemShowcase() {
             </TabsContent>
           </Tabs>
 
-          <Accordion type="single" collapsible>
+          <Accordion>
             <AccordionItem value="item-1">
               <AccordionTrigger>Is it accessible?</AccordionTrigger>
               <AccordionContent>
@@ -401,11 +401,11 @@ export default function DesignSystemShowcase() {
                 <DropdownMenuLabel>My Account</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
-                  <User01Icon className="mr-2 size-4" />
+                  <User className="mr-2 size-4" />
                   Profile
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Settings01Icon className="mr-2 size-4" />
+                  <Settings className="mr-2 size-4" />
                   Settings
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
@@ -439,7 +439,7 @@ export default function DesignSystemShowcase() {
               <Separator />
 
               <Empty
-                icon={<Home01Icon className="size-12" />}
+                icon={<Home className="size-12" />}
                 title="No data found"
                 description="There are no items to display at the moment"
               />

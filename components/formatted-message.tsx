@@ -1,5 +1,6 @@
 "use client"
 
+import { memo } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { cn } from '@/lib/utils'
@@ -9,7 +10,7 @@ interface FormattedMessageProps {
   className?: string
 }
 
-export function FormattedMessage({ content, className }: FormattedMessageProps) {
+export const FormattedMessage = memo(function FormattedMessage({ content, className }: FormattedMessageProps) {
   return (
     <div className={cn("articos-message prose prose-sm max-w-none dark:prose-invert", className)}>
       <ReactMarkdown
@@ -127,4 +128,4 @@ export function FormattedMessage({ content, className }: FormattedMessageProps) 
       </ReactMarkdown>
     </div>
   )
-}
+})

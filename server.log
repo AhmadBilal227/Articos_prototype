@@ -365,3 +365,778 @@ Intent classification error: Error [ZodError]: [
  GET /api/screenshot?url=https%3A%2F%2Farticos.com 307 in 145ms (compile: 141ms, render: 3ms)
  ✓ Compiled in 69ms
  ✓ Compiled in 28ms
+ GET /articos/chat?message=Start%20with%20a%20URL 200 in 167ms (compile: 78ms, render: 89ms)
+ POST /api/chat/agentic 200 in 3.7s (compile: 209ms, render: 3.5s)
+ POST /api/chat/agentic 200 in 14.8s (compile: 2ms, render: 14.8s)
+ GET /api/screenshot?url=https%3A%2F%2Farticos.com 200 in 8.1s (compile: 202ms, render: 7.9s)
+ ✓ Compiled in 106ms
+ ✓ Compiled in 35ms
+ GET /articos/undefined 404 in 115ms (compile: 59ms, render: 55ms)
+ ✓ Compiled in 105ms
+ ✓ Compiled in 71ms
+ ✓ Compiled in 26ms
+ ✓ Compiled in 43ms
+ ✓ Compiled in 29ms
+ ✓ Compiled in 52ms
+ ✓ Compiled in 96ms
+ ✓ Compiled in 44ms
+ ✓ Compiled in 30ms
+ ✓ Compiled in 38ms
+ ⨯ ./app/articos/chat/page.tsx:136:9
+Parsing ecmascript source code failed
+[0m [90m 134 |[39m         [90m// Remove the loading message[39m
+ [90m 135 |[39m         setMessages(prev [33m=>[39m prev[33m.[39mfilter(m [33m=>[39m [33m![39mm[33m.[39misLoading))
+[31m[1m>[22m[39m[90m 136 |[39m       } [36melse[39m {
+ [90m     |[39m         [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 137 |[39m         [90m// Update the message with the response[39m
+ [90m 138 |[39m         setMessages(prev [33m=>[39m {
+ [90m 139 |[39m           [36mconst[39m newMessages [33m=[39m [[33m...[39mprev][0m
+
+Expression expected
+
+Import traces:
+  Client Component Browser:
+    ./app/articos/chat/page.tsx [Client Component Browser]
+    ./app/articos/chat/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/articos/chat/page.tsx [Client Component SSR]
+    ./app/articos/chat/page.tsx [Server Component]
+
+
+ GET /articos/chat?message=Start%20with%20a%20URL 500 in 555ms (compile: 498ms, render: 58ms)
+ ✓ Compiled in 42ms
+ GET /articos/chat?message=Start%20with%20a%20URL 200 in 187ms (compile: 82ms, render: 104ms)
+ POST /api/chat/agentic 200 in 2.2s (compile: 228ms, render: 1956ms)
+ HEAD /articos/chat?message=Start%20with%20a%20URL 200 in 23ms (compile: 3ms, render: 20ms)
+ POST /api/chat/agentic 200 in 13.3s (compile: 7ms, render: 13.2s)
+ ✓ Compiled in 108ms
+ POST /api/chat/agentic 200 in 18ms (compile: 6ms, render: 12ms)
+ ✓ Compiled in 84ms
+ ✓ Compiled in 38ms
+ POST /api/chat/agentic 200 in 1763ms (compile: 4ms, render: 1759ms)
+ ✓ Compiled in 28ms
+ ✓ Compiled in 28ms
+ ✓ Compiled in 39ms
+ ✓ Compiled in 26ms
+ ✓ Compiled in 30ms
+ ✓ Compiled in 23ms
+ ✓ Compiled in 26ms
+ ✓ Compiled in 27ms
+ ✓ Compiled in 29ms
+ ✓ Compiled in 23ms
+ POST /api/chat/agentic 200 in 13.7s (compile: 7ms, render: 13.7s)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 59ms
+ GET /articos/chat?message=Start%20with%20a%20URL 200 in 286ms (compile: 175ms, render: 110ms)
+ POST /api/chat/agentic 200 in 2.2s (compile: 7ms, render: 2.2s)
+ ✓ Compiled in 33ms
+ ✓ Compiled in 29ms
+ ✓ Compiled in 27ms
+ ✓ Compiled in 30ms
+ POST /api/chat/agentic 200 in 13.5s (compile: 239ms, render: 13.3s)
+ POST /api/chat/agentic 200 in 29ms (compile: 17ms, render: 12ms)
+ ✓ Compiled in 51ms
+ ✓ Compiled in 30ms
+ GET /articos/chat?message=Start%20with%20a%20URL 200 in 165ms (compile: 79ms, render: 86ms)
+ POST /api/chat/agentic 200 in 1790ms (compile: 3ms, render: 1787ms)
+ POST /api/chat/agentic 200 in 22.3s (compile: 3ms, render: 22.3s)
+ GET /api/screenshot?url=https%3A%2F%2Fgoogle.com 200 in 6.7s (compile: 38ms, render: 6.7s)
+ ✓ Compiled in 43ms
+ ✓ Compiled in 102ms
+ ✓ Compiled in 113ms
+ ✓ Compiled in 47ms
+ ✓ Compiled in 28ms
+ ✓ Compiled in 27ms
+ ✓ Compiled in 24ms
+ ✓ Compiled in 28ms
+ GET /articos/chat?message=Start%20with%20a%20URL 200 in 154ms (compile: 78ms, render: 76ms)
+ POST /api/chat/agentic 200 in 3.8s (compile: 15ms, render: 3.8s)
+ POST /api/chat/agentic 200 in 16.0s (compile: 6ms, render: 16.0s)
+ ✓ Compiled in 44ms
+ ✓ Compiled in 28ms
+ ✓ Compiled in 25ms
+ ✓ Compiled in 76ms
+ ✓ Compiled in 64ms
+ ✓ Compiled in 63ms
+ ✓ Compiled in 31ms
+ ✓ Compiled in 24ms
+ GET /articos/chat?message=Start+with+a+URL 200 in 91ms (compile: 71ms, render: 21ms)
+ ✓ Compiled in 27ms
+ ✓ Compiled in 68ms
+ ✓ Compiled in 36ms
+ GET /articos/chat?message=Start%20with%20a%20URL 200 in 158ms (compile: 80ms, render: 79ms)
+ POST /api/chat/agentic 200 in 3.6s (compile: 4ms, render: 3.6s)
+ POST /api/chat/agentic 200 in 21.3s (compile: 3ms, render: 21.3s)
+ ✓ Compiled in 31ms
+ ✓ Compiled in 30ms
+ GET /articos/chat?message=Start+with+a+URL 200 in 119ms (compile: 96ms, render: 23ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 8ms (compile: 1120µs, render: 7ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 13ms (compile: 1055µs, render: 12ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 7ms (compile: 1051µs, render: 6ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 9ms (compile: 1036µs, render: 8ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 7ms (compile: 1010µs, render: 6ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 7ms (compile: 985µs, render: 6ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 10ms (compile: 1024µs, render: 9ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 9ms (compile: 1052µs, render: 8ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 10ms (compile: 1208µs, render: 9ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 8ms (compile: 970µs, render: 7ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 7ms (compile: 1068µs, render: 6ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 10ms (compile: 952µs, render: 9ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 7ms (compile: 1026µs, render: 6ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 15ms (compile: 975µs, render: 14ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 7ms (compile: 1032µs, render: 6ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 7ms (compile: 1073µs, render: 6ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 12ms (compile: 1244µs, render: 11ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 10ms (compile: 1591µs, render: 9ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 13ms (compile: 1660µs, render: 11ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 12ms (compile: 1453µs, render: 11ms)
+ GET /articos/chat?message=Start+with+a+URL 200 in 10ms (compile: 1349µs, render: 9ms)
+ GET /articos 200 in 79ms (compile: 63ms, render: 17ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 16ms (compile: 5ms, render: 12ms)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 63ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 210ms (compile: 120ms, render: 90ms)
+ ✓ Compiled in 52ms
+ ✓ Compiled in 34ms
+ ✓ Compiled in 34ms
+ ✓ Compiled in 29ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 145ms (compile: 74ms, render: 71ms)
+ GET /articos 200 in 26ms (compile: 10ms, render: 17ms)
+ ✓ Compiled in 48ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 44ms
+ GET /articos 200 in 162ms (compile: 103ms, render: 59ms)
+ ✓ Compiled in 66ms
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 133ms (compile: 107ms, render: 26ms)
+ ✓ Compiled in 87ms
+ ✓ Compiled in 29ms
+ ✓ Compiled in 28ms
+ ✓ Compiled in 26ms
+ ✓ Compiled in 40ms
+ ✓ Compiled in 40ms
+ ✓ Compiled in 47ms
+ POST /api/chat/agentic 200 in 3.1s (compile: 252ms, render: 2.9s)
+ ✓ Compiled in 29ms
+ POST /api/chat/agentic 200 in 3.5s (compile: 3ms, render: 3.5s)
+ ✓ Compiled in 26ms
+ ✓ Compiled in 26ms
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 76ms (compile: 62ms, render: 15ms)
+ POST /api/chat/agentic 200 in 3.4s (compile: 2ms, render: 3.4s)
+ ✓ Compiled in 34ms
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 72ms (compile: 53ms, render: 19ms)
+ POST /api/chat/agentic 200 in 3.7s (compile: 2ms, render: 3.7s)
+ ✓ Compiled in 36ms
+ ✓ Compiled in 30ms
+ POST /api/chat/agentic 200 in 3.0s (compile: 3ms, render: 3.0s)
+ ✓ Compiled in 65ms
+ ✓ Compiled in 45ms
+ POST /api/chat/agentic 200 in 3.8s (compile: 6ms, render: 3.8s)
+ ✓ Compiled in 27ms
+ ✓ Compiled in 28ms
+ ✓ Compiled in 26ms
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 130ms (compile: 105ms, render: 26ms)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 42ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 174ms (compile: 83ms, render: 91ms)
+ POST /api/chat/agentic 200 in 3.6s (compile: 2ms, render: 3.6s)
+ ✓ Compiled in 27ms
+ POST /api/chat/agentic 200 in 2.3s (compile: 4ms, render: 2.3s)
+ ✓ Compiled in 34ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 157ms (compile: 69ms, render: 88ms)
+ POST /api/chat/agentic 200 in 4.6s (compile: 5ms, render: 4.6s)
+ ✓ Compiled in 77ms
+ ✓ Compiled in 27ms
+ ✓ Compiled in 32ms
+ POST /api/chat/agentic 200 in 2.9s (compile: 228ms, render: 2.7s)
+ ✓ Compiled in 32ms
+ ✓ Compiled in 26ms
+ POST /api/chat/agentic 200 in 4.1s (compile: 3ms, render: 4.1s)
+ ✓ Compiled in 127ms
+ ✓ Compiled in 28ms
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 95ms (compile: 76ms, render: 19ms)
+ ✓ Compiled in 29ms
+ ✓ Compiled in 30ms
+ POST /api/chat/agentic 200 in 19.0s (compile: 8ms, render: 19.0s)
+Screenshot capture error: Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://articos.com/
+Call log:
+[2m  - navigating to "https://articos.com/", waiting until "networkidle"[22m
+
+    at ScreenshotService.captureScreenshot (lib/screenshot-service.ts:38:20)
+    at async GET (app/api/screenshot/route.ts:23:24)
+  36 |
+  37 |         // Navigate to the URL with timeout
+> 38 |         await page.goto(url, {
+     |                    ^
+  39 |           waitUntil: 'networkidle',
+  40 |           timeout: 30000
+  41 |         })
+ GET /api/screenshot?url=https%3A%2F%2Farticos.com 200 in 5.6s (compile: 25ms, render: 5.6s)
+ ✓ Compiled in 31ms
+ ✓ Compiled in 29ms
+ ✓ Compiled in 33ms
+ ✓ Compiled in 29ms
+ ✓ Compiled in 33ms
+ ✓ Compiled in 62ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 186ms (compile: 72ms, render: 114ms)
+ POST /api/chat/agentic 200 in 3.4s (compile: 192ms, render: 3.2s)
+ POST /api/chat/agentic 200 in 17.4s (compile: 3ms, render: 17.4s)
+ GET /api/screenshot?url=https%3A%2F%2Farticos.com 200 in 7.2s (compile: 9ms, render: 7.2s)
+ ✓ Compiled in 36ms
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 87ms (compile: 65ms, render: 21ms)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 32ms
+ ⨯ ReferenceError: handleInputChange is not defined
+    at ChatPage (app/articos/chat/page.tsx:242:31)
+  240 |                     placeholder={placeholderText}
+  241 |                     value={inputText}
+> 242 |                     onChange={handleInputChange}
+      |                               ^
+  243 |                     onKeyPress={handleKeyPress}
+  244 |                     onPaste={handlePaste}
+  245 |                     disabled={isLoading} {
+  digest: '3591539534'
+}
+ GET /articos/chat?message=Test%20a%20Landing%20Page 500 in 185ms (compile: 56ms, render: 129ms)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 46ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 159ms (compile: 84ms, render: 74ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 132ms (compile: 118ms, render: 14ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 13ms (compile: 3ms, render: 10ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 10ms (compile: 1586µs, render: 9ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 14ms (compile: 1322µs, render: 13ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 10ms (compile: 1170µs, render: 8ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 18ms (compile: 1359µs, render: 17ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 1029µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 1012µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 10ms (compile: 1034µs, render: 9ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 1008µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 11ms (compile: 1192µs, render: 10ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 7ms (compile: 1013µs, render: 6ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 7ms (compile: 893µs, render: 6ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 902µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 7ms (compile: 1009µs, render: 6ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 9ms (compile: 922µs, render: 8ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 7ms (compile: 944µs, render: 6ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 6ms (compile: 979µs, render: 5ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 918µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 7ms (compile: 892µs, render: 6ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 882µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 7ms (compile: 1430µs, render: 6ms)
+ ✓ Compiled in 0ms
+ ✓ Compiled in 62ms
+ POST /api/chat/agentic 200 in 104s (compile: 13ms, render: 104s)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 187ms (compile: 101ms, render: 86ms)
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 180ms (compile: 74ms, render: 106ms)
+ ✓ Compiled in 33ms
+ ✓ Compiled in 30ms
+ ✓ Compiled in 31ms
+ ✓ Compiled in 26ms
+ ✓ Compiled in 35ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 183ms (compile: 88ms, render: 95ms)
+ ✓ Compiled in 52ms
+ ✓ Compiled in 30ms
+ ✓ Compiled in 27ms
+ ✓ Compiled in 37ms
+ POST /api/chat/agentic 200 in 2.4s (compile: 403ms, render: 1990ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 110ms (compile: 76ms, render: 34ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 43ms (compile: 29ms, render: 14ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 13ms (compile: 1183µs, render: 12ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 1017µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 9ms (compile: 1075µs, render: 8ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 9ms (compile: 3ms, render: 6ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 1012µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 962µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 1005µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 11ms (compile: 957µs, render: 10ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 1049µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 10ms (compile: 992µs, render: 9ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 9ms (compile: 1110µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 1203µs, render: 7ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 19ms (compile: 1591µs, render: 17ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 15ms (compile: 1934µs, render: 14ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 16ms (compile: 1333µs, render: 15ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 13ms (compile: 2ms, render: 11ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 15ms (compile: 1317µs, render: 14ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 9ms (compile: 1018µs, render: 8ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 8ms (compile: 1725µs, render: 6ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 9ms (compile: 933µs, render: 8ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 7ms (compile: 966µs, render: 6ms)
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 10ms (compile: 1045µs, render: 9ms)
+ ✓ Compiled in 31ms
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+}
+ ⚠ Fast Refresh had to perform a full reload when ./app/articos/chat/page.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ✓ Compiled in 35ms
+ ⨯ ./app/articos/chat/page.tsx:15:1
+Module not found: Can't resolve '@/components/chat-messages-list'
+[0m [90m 13 |[39m [36mimport[39m { useChat } [36mfrom[39m [32m"@/lib/hooks/use-chat"[39m
+ [90m 14 |[39m [36mimport[39m { useHydratedStore } [36mfrom[39m [32m"@/lib/hooks/use-hydrated-store"[39m
+[31m[1m>[22m[39m[90m 15 |[39m [36mimport[39m { [33mChatMessagesList[39m } [36mfrom[39m [32m"@/components/chat-messages-list"[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 16 |[39m
+ [90m 17 |[39m [36minterface[39m [33mChatMessageProps[39m {
+ [90m 18 |[39m   message[33m:[39m {[0m
+
+Import map: aliased to relative './components/chat-messages-list' inside of [project]/
+
+
+Import traces:
+  Client Component Browser:
+    ./app/articos/chat/page.tsx [Client Component Browser]
+    ./app/articos/chat/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/articos/chat/page.tsx [Client Component SSR]
+    ./app/articos/chat/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+ ⨯ ./app/articos/chat/page.tsx:15:1
+Module not found: Can't resolve '@/components/chat-messages-list'
+[0m [90m 13 |[39m [36mimport[39m { useChat } [36mfrom[39m [32m"@/lib/hooks/use-chat"[39m
+ [90m 14 |[39m [36mimport[39m { useHydratedStore } [36mfrom[39m [32m"@/lib/hooks/use-hydrated-store"[39m
+[31m[1m>[22m[39m[90m 15 |[39m [36mimport[39m { [33mChatMessagesList[39m } [36mfrom[39m [32m"@/components/chat-messages-list"[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 16 |[39m
+ [90m 17 |[39m [36minterface[39m [33mChatMessageProps[39m {
+ [90m 18 |[39m   message[33m:[39m {[0m
+
+Import map: aliased to relative './components/chat-messages-list' inside of [project]/
+
+
+Import traces:
+  Client Component Browser:
+    ./app/articos/chat/page.tsx [Client Component Browser]
+    ./app/articos/chat/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/articos/chat/page.tsx [Client Component SSR]
+    ./app/articos/chat/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+ ⨯ ./app/articos/chat/page.tsx:15:1
+Module not found: Can't resolve '@/components/chat-messages-list'
+[0m [90m 13 |[39m [36mimport[39m { useChat } [36mfrom[39m [32m"@/lib/hooks/use-chat"[39m
+ [90m 14 |[39m [36mimport[39m { useHydratedStore } [36mfrom[39m [32m"@/lib/hooks/use-hydrated-store"[39m
+[31m[1m>[22m[39m[90m 15 |[39m [36mimport[39m { [33mChatMessagesList[39m } [36mfrom[39m [32m"@/components/chat-messages-list"[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 16 |[39m
+ [90m 17 |[39m [36minterface[39m [33mChatMessageProps[39m {
+ [90m 18 |[39m   message[33m:[39m {[0m
+
+Import map: aliased to relative './components/chat-messages-list' inside of [project]/
+
+
+Import traces:
+  Client Component Browser:
+    ./app/articos/chat/page.tsx [Client Component Browser]
+    ./app/articos/chat/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/articos/chat/page.tsx [Client Component SSR]
+    ./app/articos/chat/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+ ⨯ ./app/articos/chat/page.tsx:15:1
+Module not found: Can't resolve '@/components/chat-messages-list'
+[0m [90m 13 |[39m [36mimport[39m { useChat } [36mfrom[39m [32m"@/lib/hooks/use-chat"[39m
+ [90m 14 |[39m [36mimport[39m { useHydratedStore } [36mfrom[39m [32m"@/lib/hooks/use-hydrated-store"[39m
+[31m[1m>[22m[39m[90m 15 |[39m [36mimport[39m { [33mChatMessagesList[39m } [36mfrom[39m [32m"@/components/chat-messages-list"[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 16 |[39m
+ [90m 17 |[39m [36minterface[39m [33mChatMessageProps[39m {
+ [90m 18 |[39m   message[33m:[39m {[0m
+
+Import map: aliased to relative './components/chat-messages-list' inside of [project]/
+
+
+Import traces:
+  Client Component Browser:
+    ./app/articos/chat/page.tsx [Client Component Browser]
+    ./app/articos/chat/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./app/articos/chat/page.tsx [Client Component SSR]
+    ./app/articos/chat/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+ ✓ Compiled in 24ms
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/articos/chat/page/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/chat/agentic/[__metadata_id__]/route/app-paths-manifest.json'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ ⨯ Error: Cannot find module '../../../chunks/[turbopack]_runtime.js'
+Require stack:
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/test/route.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/require.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/load-components.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/build/utils.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/build/swc/options.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/build/swc/index.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/build/next-config-ts/transpile-config.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/config.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/next.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/lib/start-server.js
+    at Object.<anonymous> (.next/dev/server/app/api/test/route.js:1:7) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array],
+  page: '/api/test'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: Cannot find module '../../../chunks/[turbopack]_runtime.js'
+Require stack:
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/app/api/test/route.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/require.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/load-components.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/build/utils.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/build/swc/options.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/build/swc/index.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/build/next-config-ts/transpile-config.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/config.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/next.js
+- /Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/node_modules/next/dist/server/lib/start-server.js
+    at Object.<anonymous> (.next/dev/server/app/api/test/route.js:1:7) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [Array],
+  page: '/api/test'
+}
+ ⨯ Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+Error: ENOENT: no such file or directory, open '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/ahmadbilal/Downloads/hobby/Schadcn ui test/shadcn-design-system/.next/dev/server/pages/_app/build-manifest.json'
+}
+ GET /api/test 500 in 130ms
+ GET /api/test 500 in 130ms
+[?25h

@@ -27,6 +27,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={notoSans.variable} suppressHydrationWarning>
+      <head>
+        {/* Preconnect to screenshot API for faster loading */}
+        <link rel="preconnect" href="https://api.screenshotone.com" />
+        <link rel="dns-prefetch" href="https://api.screenshotone.com" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

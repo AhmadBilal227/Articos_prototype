@@ -1,0 +1,276 @@
+
+> shadcn-design-system@0.1.0 dev
+> next dev
+
+   ▲ Next.js 16.0.10 (Turbopack)
+   - Local:         http://localhost:3000
+   - Network:       http://192.168.1.4:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 433ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 2.2s (compile: 2.0s, render: 140ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context] Proceeding with smart defaults {
+  input: 'I want to do Test a Landing Page',
+  appliedDefaults: {
+    researchSubject: 'landing page',
+    researchGoals: [ 'Analyze landing page effectiveness' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: []
+  }
+}
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "Great! I have all the information I need. Let's start your research.",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'research_ready',
+  totalDuration: 1926
+}
+ POST /api/chat/agentic 200 in 3.2s (compile: 1304ms, render: 1937ms)
+Received request: {
+  message: 'https://articos.com',
+  sessionId: 'smart-test-1765742270810',
+  state: {
+    phase: 'greeting',
+    context: {},
+    conversationHistory: [],
+    lastUserInput: '',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'https://articos.com',
+  sessionId: 'smart-test-1765742270810',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context] Proceeding with smart defaults {
+  input: 'https://articos.com',
+  appliedDefaults: {
+    researchGoals: [],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    isContextComplete: true,
+    missingInfo: [],
+    websiteUrl: 'https://articos.com',
+    researchType: 'landing-page-url',
+    researchSubject: 'https://articos.com',
+    targetAudience: 'Website visitors'
+  }
+}
+[API] Generated title: Evaluating Articos Landing Page Engagement
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "Great! I have all the information I need. Let's start your research.",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'research_ready',
+  totalDuration: 2784
+}
+ POST /api/chat/agentic 200 in 2.8s (compile: 3ms, render: 2.8s)
+Received request: {
+  message: 'User testing research',
+  sessionId: 'smart-test-1765742270810',
+  state: {
+    phase: 'research_ready',
+    context: {
+      researchGoals: [],
+      currentUnderstanding: 'minimal-sufficient',
+      keyQuestions: [],
+      constraints: [],
+      isContextComplete: true,
+      missingInfo: [],
+      websiteUrl: 'https://articos.com',
+      researchType: 'landing-page-url',
+      researchSubject: 'https://articos.com',
+      targetAudience: 'Website visitors'
+    },
+    conversationHistory: [ [Object], [Object], [Object] ],
+    lastUserInput: 'https://articos.com',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'User testing research',
+  sessionId: 'smart-test-1765742270810',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+Failed to parse research plan: Error [ZodError]: [
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "queries"
+    ],
+    "message": "Invalid input: expected array, received undefined"
+  },
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "focusAreas"
+    ],
+    "message": "Invalid input: expected array, received undefined"
+  },
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "deliverables"
+    ],
+    "message": "Invalid input: expected array, received undefined"
+  }
+]
+    at DeepResearchAgent.planResearch (lib/agents/deep-research-agent.ts:71:35)
+    at async DeepResearchAgent.conductDeepResearch (lib/agents/deep-research-agent.ts:218:26)
+    at async ConversationOrchestrator.processMessage (lib/agents/orchestrator.ts:1132:36)
+    at async POST (app/api/chat/agentic/route.ts:78:43)
+  69 |       if (jsonMatch) {
+  70 |         const parsed = JSON.parse(jsonMatch[0])
+> 71 |         return ResearchTaskSchema.parse(parsed)
+     |                                   ^
+  72 |       }
+  73 |     } catch (error) {
+  74 |       console.error('Failed to parse research plan:', error)
+[API] Generated title: Evaluating Articos Landing Page Effectiveness
+[PersonaPipeline:api_response] Response prepared {
+  responseType: '## Research Findings\n' +
+    '\n' +
+    'Artico Search is an innovative AI-driven executive search firm established in 2021, specializing in connecting top talent with venture capital and growth equity funds. It leverages a unique blend of scientific analysis and artistic engagement to identify and place individuals who can significantly contribute to business growth and development.\n' +
+    '\n' +
+    '### Key Insights\n' +
+    '\n' +
+    '1. Artico Search employs an AI-first research platform designed to enhance the hiring process for startups by incorporating real user understanding into the innovation process, optimizing for factors such as speed and emotional impact.\n' +
+    '2. The firm is recognized for its unique methodology that combines art and science, focusing on the scientific analysis of leader profiles and competency trade-offs, while also engaging candidates in a manner that emphasizes cultural fit, brand enhancement, and company needs fulfillment.\n' +
+    "3. Artico Search's team comprises globally known functional experts, indicating a high level of expertise and a broad network within the executive search domain, particularly in the venture capital and growth equity spheres.\n" +
+    '\n' +
+    '### Recommendations\n' +
+    '\n' +
+    "1. Startups and growth equity funds looking to hire top talent should consider leveraging Artico Search's AI-first approach to enhance their recruitment strategy and process.\n" +
+    '2. Organizations aiming to optimize their hiring for specific outcomes such as speed or emotional impact could benefit from consulting with Artico Search to understand how their methodology can be applied to meet these objectives.\n' +
+    "3. Companies interested in finding leaders who not only match the required skill set but also contribute significantly to the company culture and brand should explore Artico Search's services for a holistic approach to executive search.\n" +
+    '\n' +
+    '### Sources\n' +
+    '- [undefined](undefined)\n' +
+    '- [undefined](undefined)\n' +
+    '- [undefined](undefined)\n' +
+    '- [undefined](undefined)',
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'presenting_findings',
+  totalDuration: 32847
+}
+ POST /api/chat/agentic 200 in 32.9s (compile: 1587µs, render: 32.8s)
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 80ms (compile: 17ms, render: 63ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context] Proceeding with smart defaults {
+  input: 'I want to do Test a Landing Page',
+  appliedDefaults: {
+    researchSubject: 'landing page',
+    researchGoals: [ 'Analyze landing page effectiveness' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: []
+  }
+}
+[PersonaPipeline:api_error] Request failed {
+  error: "Cannot read properties of undefined (reading 'message')",
+  totalDuration: 2724
+}
+[API] Agentic chat error: TypeError: Cannot read properties of undefined (reading 'message')
+    at ConversationOrchestrator.processMessage (lib/agents/orchestrator.ts:1169:25)
+    at async POST (app/api/chat/agentic/route.ts:78:43)
+  1167 |     state.conversationHistory.push({
+  1168 |       role: 'assistant' as const,
+> 1169 |       content: response.message
+       |                         ^
+  1170 |     })
+  1171 |
+  1172 |     return { response, state }
+ POST /api/chat/agentic 500 in 3.2s (compile: 364ms, render: 2.8s)
+[?25h

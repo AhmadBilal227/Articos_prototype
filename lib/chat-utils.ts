@@ -14,7 +14,7 @@ export function getUseCaseFromMessage(message: string): UseCase {
   if (lowerMessage.includes('discovery')) return 'discovery'
   if (lowerMessage.includes('problem validation')) return 'problem-validation'
   if (lowerMessage.includes('solution validation')) return 'solution-validation'
-  if (lowerMessage.includes('start with a url')) return 'landing-page-url'
+  if (lowerMessage.includes('start with a url') || lowerMessage.includes('test a landing page')) return 'landing-page-url'
   if (lowerMessage.includes('upload a screenshot')) return 'landing-page-screenshot'
   
   // Default to discovery if no match

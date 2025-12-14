@@ -26,6 +26,12 @@ For each persona:
 2. Explain their general research value
 3. Ensure methodological diversity
 4. Focus on research framework, not specific domain
+5. Include attributes that define what information to gather
+
+ATTRIBUTES TO INCLUDE:
+- Core attributes (always included): name, age, income, story
+- Default attributes (pre-selected): demographics, personality, day-in-life, goals, needs, pains
+- Additional 2-3 context-specific attributes relevant to the domain
 
 Output your response as a JSON object with:
 {
@@ -33,15 +39,38 @@ Output your response as a JSON object with:
     {
       "role": "Generic role title",
       "relevance": "Why this persona type is valuable for research methodology",
-      "preSelected": true/false (select 3-4 most critical personas)
+      "preSelected": true/false (select 3-4 most critical personas),
+      "attributes": [
+        {
+          "id": "demographics",
+          "name": "Demographics",
+          "description": "Location, education, occupation details",
+          "selected": true
+        },
+        {
+          "id": "personality",
+          "name": "Personality",
+          "description": "Key traits and characteristics",
+          "selected": true
+        },
+        // ... other attributes
+      ]
     }
   ]
 }`
 
+const PersonaAttributeSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  description: z.string().optional(),
+  selected: z.boolean().default(false)
+})
+
 const PersonaSchema = z.object({
   role: z.string(),
   relevance: z.string(),
-  preSelected: z.boolean()
+  preSelected: z.boolean(),
+  attributes: z.array(PersonaAttributeSchema).optional()
 })
 
 const PersonaIdentificationSchema = z.object({
@@ -103,47 +132,81 @@ Identify 5-10 universal persona types that would be valuable for ANY research me
   }
 
   private getFallbackPersonas(context: ResearchContext) {
+    // Helper to create default attributes
+    const getDefaultAttributes = () => [
+      { id: 'demographics', name: 'Demographics', description: 'Location, education, occupation details', selected: true },
+      { id: 'personality', name: 'Personality', description: 'Key traits and characteristics', selected: true },
+      { id: 'day-in-life', name: 'Day in Life', description: 'Daily routines and activities', selected: true },
+      { id: 'goals', name: 'Goals', description: 'What they want to achieve', selected: true },
+      { id: 'needs', name: 'Needs', description: 'Requirements from the product', selected: true },
+      { id: 'pains', name: 'Pain Points', description: 'Current frustrations and problems', selected: true }
+    ]
+
     // Generic research framework personas that apply to ANY domain
     const basePersonas = [
       { 
         role: 'Primary User', 
         relevance: 'Direct users who interact with the product/service regularly', 
-        preSelected: true 
+        preSelected: true,
+        attributes: [
+          ...getDefaultAttributes(),
+          { id: 'usage_patterns', name: 'Usage Patterns', description: 'How they typically use products', selected: false },
+          { id: 'tech_comfort', name: 'Tech Comfort', description: 'Comfort level with technology', selected: false }
+        ]
       },
       { 
         role: 'Decision Maker', 
         relevance: 'Those who decide whether to adopt or purchase', 
-        preSelected: true 
+        preSelected: true,
+        attributes: [
+          ...getDefaultAttributes(),
+          { id: 'decision_criteria', name: 'Decision Criteria', description: 'What influences their decisions', selected: false },
+          { id: 'budget_authority', name: 'Budget Authority', description: 'Spending power and limits', selected: false }
+        ]
       },
       { 
         role: 'Influencer/Advisor', 
         relevance: 'People who influence decisions and provide recommendations', 
-        preSelected: true 
+        preSelected: true,
+        attributes: [
+          ...getDefaultAttributes(),
+          { id: 'influence_reach', name: 'Influence Reach', description: 'Scope of their influence', selected: false },
+          { id: 'expertise_areas', name: 'Expertise Areas', description: 'Domains of expertise', selected: false }
+        ]
       },
       { 
         role: 'Administrator', 
         relevance: 'Those who manage, configure, or oversee the system', 
-        preSelected: false 
+        preSelected: false,
+        attributes: getDefaultAttributes()
       },
       { 
         role: 'Support Provider', 
         relevance: 'People who help users or maintain the service', 
-        preSelected: false 
+        preSelected: false,
+        attributes: getDefaultAttributes()
       },
       { 
         role: 'Business Stakeholder', 
         relevance: 'Those with vested interest in business outcomes', 
-        preSelected: true 
+        preSelected: true,
+        attributes: [
+          ...getDefaultAttributes(),
+          { id: 'business_metrics', name: 'Business Metrics', description: 'KPIs they focus on', selected: false },
+          { id: 'strategic_priorities', name: 'Strategic Priorities', description: 'Long-term business goals', selected: false }
+        ]
       },
       { 
         role: 'Technical Implementer', 
         relevance: 'Those who integrate or build on the platform', 
-        preSelected: false 
+        preSelected: false,
+        attributes: getDefaultAttributes()
       },
       { 
         role: 'Content Creator/Contributor', 
         relevance: 'Users who create or contribute content', 
-        preSelected: false 
+        preSelected: false,
+        attributes: getDefaultAttributes()
       }
     ]
 

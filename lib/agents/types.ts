@@ -48,6 +48,8 @@ export const ConversationStateSchema = z.object({
     'context_gathering',
     'awaiting_comprehensive_response',
     'context_confirmation',
+    'persona_refinement_possible',
+    'persona_generation',
     'research_ready',
     'research_in_progress',
     'deep_research',
@@ -60,7 +62,28 @@ export const ConversationStateSchema = z.object({
   })),
   lastUserInput: z.string(),
   clarificationAttempts: z.number().default(0),
-  researchFindings: z.any().optional()
+  researchFindings: z.any().optional(),
+  selectedPersonas: z.array(z.string()).optional(),
+  personaConfirmedAt: z.number().optional(),
+  personaRefinementRequest: z.string().nullable().optional(),
+  domainResearch: z.any().optional(),
+  detailedPersonas: z.any().optional(),
+  personas: z.array(z.object({
+    role: z.string(),
+    relevance: z.string().optional(),
+    preSelected: z.boolean().optional(),
+    selected: z.boolean().optional(),
+    attributes: z.array(z.object({
+      id: z.string(),
+      name: z.string(),
+      description: z.string().optional(),
+      selected: z.boolean().optional(),
+      isCore: z.boolean().optional(),
+      category: z.string().optional(),
+      importance: z.string().optional()
+    })).optional()
+  })).optional(),
+  selectedAttributes: z.array(z.string()).optional()
 })
 
 export type ConversationState = z.infer<typeof ConversationStateSchema>
@@ -75,7 +98,30 @@ export interface AgentResponse {
     role: string
     relevance?: string
     preSelected?: boolean
+    attributes?: Array<{
+      id: string
+      name: string
+      description?: string
+      selected?: boolean
+    }>
   }>
+  detailedPersonas?: {
+    personas: Array<{
+      role: string
+      attributes: Record<string, string>
+      contextAttributes?: Array<{
+        id: string
+        name: string
+        value: string
+      }>
+    }>
+    suggestedAttributes?: Array<{
+      id: string
+      name: string
+      description: string
+      rationale: string
+    }>
+  }
 }
 
 // Intent classification result

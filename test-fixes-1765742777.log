@@ -1,0 +1,944 @@
+
+> shadcn-design-system@0.1.0 dev
+> next dev
+
+   ▲ Next.js 16.0.10 (Turbopack)
+   - Local:         http://localhost:3000
+   - Network:       http://192.168.1.4:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 428ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 2.2s (compile: 2.0s, render: 145ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context] Proceeding with smart defaults {
+  input: 'I want to do Test a Landing Page',
+  appliedDefaults: {
+    researchSubject: 'landing page',
+    researchGoals: [ 'Analyze landing page effectiveness' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: []
+  }
+}
+[Orchestrator] Response or message is undefined: { response: undefined }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'I encountered an issue processing your request. Please try again.',
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'context_confirmation',
+  totalDuration: 2381
+}
+ POST /api/chat/agentic 200 in 3.7s (compile: 1303ms, render: 2.4s)
+Received request: {
+  message: 'I want to test a landing page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to test a landing page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context] Proceeding with smart defaults {
+  input: 'I want to test a landing page',
+  appliedDefaults: {
+    researchSubject: 'landing page',
+    researchGoals: [ 'Analyze landing page effectiveness' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: []
+  }
+}
+[Orchestrator] Response or message is undefined: { response: undefined }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'I encountered an issue processing your request. Please try again.',
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'context_confirmation',
+  totalDuration: 1935
+}
+ POST /api/chat/agentic 200 in 1940ms (compile: 1659µs, render: 1938ms)
+Received request: { message: 'Test landing page personas', sessionId: null, state: null }
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'Test landing page personas',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context] Proceeding with smart defaults {
+  input: 'Test landing page personas',
+  appliedDefaults: {
+    researchSubject: 'landing page',
+    targetAudience: 'personas',
+    researchGoals: [],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    isContextComplete: true,
+    missingInfo: [],
+    researchType: 'discovery'
+  }
+}
+[Orchestrator] Executing persona generation after smart context proceeding
+[Orchestrator] Successfully generated personas: { count: 10, route: 'intelligent_personas' }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'persona_selection',
+  hasPersonas: true,
+  personaCount: 10,
+  phase: 'context_confirmation',
+  totalDuration: 58557
+}
+[PersonaPipeline:pipeline_complete] Persona pipeline completed {
+  success: true,
+  method: 'orchestrator',
+  personaCount: 10,
+  totalDuration: 58557,
+  personas: [
+    {
+      role: 'Digital Marketing Specialist',
+      preSelected: true,
+      attributeCount: 14
+    },
+    {
+      role: 'Senior UX Designer',
+      preSelected: true,
+      attributeCount: 14
+    },
+    {
+      role: 'Content Strategist',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'E-commerce Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    { role: 'SEO Specialist', preSelected: false, attributeCount: 14 },
+    { role: 'Product Manager', preSelected: true, attributeCount: 14 },
+    {
+      role: 'Conversion Rate Optimization (CRO) Specialist',
+      preSelected: true,
+      attributeCount: 14
+    },
+    { role: 'Web Developer', preSelected: false, attributeCount: 14 },
+    { role: 'Sales Director', preSelected: false, attributeCount: 14 },
+    {
+      role: 'Customer Insights Analyst',
+      preSelected: false,
+      attributeCount: 14
+    }
+  ]
+}
+ POST /api/chat/agentic 200 in 59s (compile: 213ms, render: 59s)
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 69ms (compile: 10ms, render: 58ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context] Proceeding with smart defaults {
+  input: 'I want to do Test a Landing Page',
+  appliedDefaults: {
+    researchSubject: 'landing page',
+    researchGoals: [ 'Analyze landing page effectiveness' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: []
+  }
+}
+[Orchestrator] Executing persona generation after smart context proceeding
+[Orchestrator] Successfully generated personas: { count: 10, route: 'intelligent_personas' }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'persona_selection',
+  hasPersonas: true,
+  personaCount: 10,
+  phase: 'context_confirmation',
+  totalDuration: 56601
+}
+[PersonaPipeline:pipeline_complete] Persona pipeline completed {
+  success: true,
+  method: 'orchestrator',
+  personaCount: 10,
+  totalDuration: 56601,
+  personas: [
+    {
+      role: 'Digital Marketing Specialist',
+      preSelected: true,
+      attributeCount: 14
+    },
+    {
+      role: 'Senior UX Designer',
+      preSelected: true,
+      attributeCount: 14
+    },
+    { role: 'Content Manager', preSelected: false, attributeCount: 14 },
+    {
+      role: 'Web Analytics Specialist',
+      preSelected: false,
+      attributeCount: 14
+    },
+    { role: 'SEO Specialist', preSelected: false, attributeCount: 14 },
+    { role: 'Product Manager', preSelected: true, attributeCount: 14 },
+    {
+      role: 'Customer Success Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'E-commerce Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Conversion Rate Optimization (CRO) Specialist',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'IT Project Manager',
+      preSelected: false,
+      attributeCount: 14
+    }
+  ]
+}
+ POST /api/chat/agentic 200 in 57s (compile: 19ms, render: 57s)
+ ✓ Compiled in 82ms
+Received request: {
+  message: 'I want to test a landing page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to test a landing page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "What's the URL of the landing page you'd like to test?",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'awaiting_comprehensive_response',
+  totalDuration: 3001
+}
+ POST /api/chat/agentic 200 in 3.2s (compile: 189ms, render: 3.0s)
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 199ms (compile: 70ms, render: 129ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "What's the URL of the landing page you'd like to test?",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'awaiting_comprehensive_response',
+  totalDuration: 3550
+}
+ POST /api/chat/agentic 200 in 3.6s (compile: 15ms, render: 3.6s)
+Received request: {
+  message: 'google.com',
+  sessionId: 'session-1765743287094-eeaw4xnqe',
+  state: {
+    phase: 'awaiting_comprehensive_response',
+    context: {
+      researchSubject: 'landing page',
+      researchGoals: [Array],
+      currentUnderstanding: 'none',
+      keyQuestions: [],
+      constraints: [],
+      researchType: 'landing-page-url',
+      isContextComplete: false,
+      missingInfo: []
+    },
+    conversationHistory: [ [Object] ],
+    lastUserInput: 'I want to do Test a Landing Page',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'google.com',
+  sessionId: 'session-1765743287094-eeaw4xnqe',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context_followup] Proceeding after clarification {
+  input: 'google.com',
+  finalContext: {
+    researchSubject: 'Google Search Engine',
+    targetAudience: 'General Internet Users',
+    researchGoals: [
+      'Analyze landing page effectiveness',
+      "Understanding user interaction with Google's search engine",
+      'Identifying key features that drive user satisfaction'
+    ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [
+      'What makes users choose Google over other search engines?',
+      "How do users perceive the accuracy and speed of Google's search results?"
+    ],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: [],
+    websiteUrl: 'https://google.com'
+  }
+}
+[WebsiteAnalyzer] Starting comprehensive analysis for: google.com
+[WebsiteAnalyzer] Attempting direct web scraping...
+[AdvancedWebScraper] Starting scrape for: https://google.com
+[AdvancedWebScraper] Scrape completed: {
+  url: 'https://google.com',
+  loadTime: 5293,
+  businessType: 'E-commerce',
+  industry: 'Technology',
+  features: 0,
+  ctas: 5
+}
+[WebsiteAnalyzer] Direct scraping successful: {
+  title: 'Google',
+  industry: 'Technology',
+  businessType: 'E-commerce',
+  featuresCount: 0
+}
+[PersonaPipeline:agent_availability] Checking agent availability {
+  enhancedResearchOrchestrator: true,
+  intelligentPersonaIdentifier: true,
+  dynamicPersonaIdentifier: true,
+  websiteAnalyzer: true,
+  deepResearchAgent: true,
+  totalAvailableAgents: 5
+}
+[PersonaPipeline:route_selection] Selected AI route: enhanced_research {
+  selectedRoute: 'enhanced_research',
+  availableRoutes: [
+    'enhanced_research',
+    'intelligent_personas',
+    'dynamic_fallback',
+    'basic_fallback'
+  ],
+  reason: 'Enhanced research orchestrator available with valid context',
+  hasEnhancedResearch: true,
+  hasIntelligentPersonas: true,
+  hasDynamicFallback: true,
+  hasBasicFallback: true,
+  context: {
+    hasOpenAI: true,
+    hasTavily: true,
+    hasUrl: true,
+    researchSubject: 'https://google.com'
+  }
+}
+[PersonaPipeline:route_attempt] Attempting enhanced_research route {
+  route: 'enhanced_research',
+  startTime: 1765743343287,
+  expectedCapabilities: [
+    'AI Research',
+    'Market Analysis',
+    'Competitive Intelligence',
+    'User Ecosystem Mapping'
+  ]
+}
+ ✓ Compiled in 58ms
+[PersonaPipeline:route_success] enhanced_research route succeeded {
+  route: 'enhanced_research',
+  duration: 58120,
+  personaCount: 10,
+  hasRationale: true,
+  primaryPersonas: [
+    'Digital Marketing Specialist',
+    'SEO Consultant',
+    'Mobile App Developer'
+  ]
+}
+[Orchestrator] Intelligent personas generated: {
+  count: 10,
+  primaryPersonas: [
+    'Digital Marketing Specialist',
+    'SEO Consultant',
+    'Mobile App Developer'
+  ]
+}
+[PersonaPipeline:persona_generation_complete] Persona generation pipeline completed {
+  finalRoute: 'enhanced_research',
+  success: true,
+  personaCount: 10,
+  routesTried: 3
+}
+[Orchestrator] URL submission - Generated personas: {
+  hasResult: true,
+  hasPersonas: true,
+  count: 10,
+  personas: [
+    {
+      role: 'Digital Marketing Specialist',
+      relevance: 'Utilizes Google Ads and Analytics to drive and measure campaign performance.',
+      userJourney: 'Discovers through online marketing forums, evaluates by comparing with competitors, and uses daily for campaign management.',
+      needsSolved: 'Effectively targets ads, monitors campaign ROI, and adjusts strategies in real-time.',
+      decisionFactors: 'Ad performance metrics, cost-effectiveness, ease of use.',
+      usagePattern: 'Daily monitoring of campaign performance and periodic adjustment of ad strategies.',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'SEO Consultant',
+      relevance: 'Depends heavily on Google Search Console for optimizing website visibility.',
+      userJourney: 'Learns from industry blogs, evaluates through trial and experimentation, and integrates into client strategies.',
+      needsSolved: 'Identifies website performance issues, improves search ranking, and tracks changes in search traffic.',
+      decisionFactors: 'Accuracy of search data, comprehensiveness of tools, integration with other analytics platforms.',
+      usagePattern: 'Weekly analysis of client websites for search performance and issues.',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'Mobile App Developer',
+      relevance: 'Uses Google Firebase for app development, analytics, and performance tracking.',
+      userJourney: 'Finds through developer forums, evaluates by comparing features with other platforms, and uses for ongoing app development.',
+      needsSolved: 'Streamlines app development, monitors user engagement, and optimizes app performance.',
+      decisionFactors: 'Range of development tools, scalability, cost.',
+      usagePattern: 'Regular use during development cycles and for monitoring post-launch app performance.',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'Content Creator',
+      relevance: 'Relies on YouTube for publishing and monetizing video content.',
+      userJourney: 'Discovers through social media, evaluates based on potential audience reach and monetization policies, and uses for content distribution.',
+      needsSolved: 'Widens audience reach, generates revenue through content, and engages with viewers.',
+      decisionFactors: 'Viewer demographics, monetization efficiency, platform popularity.',
+      usagePattern: 'Frequent content uploads and daily engagement with audience.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Small Business Owner',
+      relevance: 'Leverages Google My Business to attract local customers and manage online presence.',
+      userJourney: 'Learns from local business forums, evaluates by comparing with other local listing services, and uses for business listing management.',
+      needsSolved: 'Improves local search visibility, manages customer reviews, and updates business information.',
+      decisionFactors: 'Ease of listing management, impact on local search results, customer engagement tools.',
+      usagePattern: 'Periodic updates to business listing and regular monitoring of customer reviews.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Enterprise IT Architect',
+      relevance: 'Integrates Google Cloud Platform for organizational cloud computing needs.',
+      userJourney: 'Discovers through tech conferences, evaluates by comparing cloud services, and uses for enterprise IT solutions.',
+      needsSolved: 'Provides scalable cloud infrastructure, enhances data security, and optimizes IT costs.',
+      decisionFactors: 'Cloud service reliability, security features, cost-effectiveness.',
+      usagePattern: 'Ongoing management of cloud resources and periodic review of IT infrastructure.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Educational Technologist',
+      relevance: 'Employs Google Classroom and Google Workspace for Education to enhance teaching and learning experiences.',
+      userJourney: 'Learns from educational technology conferences, evaluates by piloting in classrooms, and uses for course management and collaboration.',
+      needsSolved: 'Facilitates online learning, enhances student engagement, and streamlines collaboration among educators.',
+      decisionFactors: 'Ease of use for students and teachers, integration with other educational tools, cost.',
+      usagePattern: 'Daily use for managing classes, assignments, and communication with students.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Data Scientist',
+      relevance: 'Utilizes Google Colab for machine learning projects and data analysis.',
+      userJourney: 'Finds through data science forums, evaluates by testing computational capabilities, and uses for complex data projects.',
+      needsSolved: 'Provides a platform for machine learning experimentation, facilitates data analysis, and offers collaborative project features.',
+      decisionFactors: 'Computational power, ease of sharing and collaboration, access to libraries and tools.',
+      usagePattern: 'Regular use for running experiments, data visualization, and collaborative research.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'User Experience Researcher',
+      relevance: 'Depends on Google Forms and Surveys for gathering user feedback and insights.',
+      userJourney: 'Learns from UX research communities, evaluates based on tool flexibility and ease of analysis, and uses for ongoing research projects.',
+      needsSolved: 'Efficiently collects user feedback, analyzes data for insights, and informs product design decisions.',
+      decisionFactors: 'Survey customization capabilities, ease of distribution and analysis, integration with data analysis tools.',
+      usagePattern: 'Frequent creation of surveys for various research studies and subsequent data analysis.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'E-commerce Manager',
+      relevance: 'Uses Google Shopping to list products and attract customers through Google search.',
+      userJourney: 'Discovers through e-commerce webinars, evaluates by comparing with other product listing platforms, and uses for product sales and promotions.',
+      needsSolved: 'Increases product visibility, drives sales through targeted search, and analyzes product performance.',
+      decisionFactors: 'Product listing visibility, integration with e-commerce platforms, cost of advertising.',
+      usagePattern: 'Regular updates to product listings and monitoring of sales performance.',
+      preSelected: false,
+      attributes: [Array]
+    }
+  ],
+  finalRoute: 'enhanced_research'
+}
+ ✓ Compiled in 40ms
+ ✓ Compiled in 38ms
+ GET /articos/chat?message=Test+a+Landing+Page 200 in 98ms (compile: 70ms, render: 28ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "What's the URL of the landing page you'd like to test?",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'awaiting_comprehensive_response',
+  totalDuration: 3732
+}
+ POST /api/chat/agentic 200 in 3.7s (compile: 2ms, render: 3.7s)
+[API] Generated title: Analyzing Google Search Landing Page Effectiveness
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'persona_selection',
+  hasPersonas: true,
+  personaCount: 10,
+  phase: 'context_confirmation',
+  totalDuration: 92639
+}
+[PersonaPipeline:pipeline_complete] Persona pipeline completed {
+  success: true,
+  method: 'orchestrator',
+  personaCount: 10,
+  totalDuration: 92639,
+  personas: [
+    {
+      role: 'Digital Marketing Specialist',
+      preSelected: true,
+      attributeCount: 14
+    },
+    { role: 'SEO Consultant', preSelected: true, attributeCount: 14 },
+    {
+      role: 'Mobile App Developer',
+      preSelected: true,
+      attributeCount: 14
+    },
+    { role: 'Content Creator', preSelected: false, attributeCount: 14 },
+    {
+      role: 'Small Business Owner',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Enterprise IT Architect',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Educational Technologist',
+      preSelected: false,
+      attributeCount: 14
+    },
+    { role: 'Data Scientist', preSelected: false, attributeCount: 14 },
+    {
+      role: 'User Experience Researcher',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'E-commerce Manager',
+      preSelected: false,
+      attributeCount: 14
+    }
+  ]
+}
+ POST /api/chat/agentic 200 in 93s (compile: 8ms, render: 93s)
+Received request: {
+  message: 'articos.com',
+  sessionId: 'session-1765743416537-qlsi74tt6',
+  state: {
+    phase: 'context_confirmation',
+    context: {
+      researchSubject: 'Google',
+      targetAudience: 'General Internet Users',
+      researchGoals: [Array],
+      currentUnderstanding: 'minimal-sufficient',
+      keyQuestions: [Array],
+      constraints: [],
+      researchType: 'landing-page-url',
+      isContextComplete: true,
+      missingInfo: [],
+      websiteUrl: 'https://google.com',
+      websiteDescription: 'No description available',
+      screenshotUrl: '/api/screenshot?url=https%3A%2F%2Fgoogle.com',
+      domainContext: 'No description available'
+    },
+    conversationHistory: [ [Object], [Object], [Object] ],
+    lastUserInput: 'google.com',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'articos.com',
+  sessionId: 'session-1765743416537-qlsi74tt6',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[Orchestrator] Executing persona generation after smart context proceeding
+[Orchestrator] Successfully generated personas: { count: 10, route: 'intelligent_personas' }
+[API] Generated title: Analyzing Google Search Landing Page Effectiveness
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'persona_selection',
+  hasPersonas: true,
+  personaCount: 10,
+  phase: 'context_confirmation',
+  totalDuration: 52583
+}
+[PersonaPipeline:pipeline_complete] Persona pipeline completed {
+  success: true,
+  method: 'orchestrator',
+  personaCount: 10,
+  totalDuration: 52583,
+  personas: [
+    {
+      role: 'Senior UX Researcher',
+      preSelected: true,
+      attributeCount: 14
+    },
+    { role: 'Product Manager', preSelected: true, attributeCount: 14 },
+    {
+      role: 'Marketing Director',
+      preSelected: true,
+      attributeCount: 14
+    },
+    { role: 'Data Analyst', preSelected: false, attributeCount: 14 },
+    {
+      role: 'Software Engineering Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Content Strategist',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Customer Success Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'User Interface Designer',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Digital Marketing Specialist',
+      preSelected: false,
+      attributeCount: 14
+    },
+    { role: 'SEO Specialist', preSelected: false, attributeCount: 14 }
+  ]
+}
+ POST /api/chat/agentic 200 in 53s (compile: 5ms, render: 53s)
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 172ms (compile: 7ms, render: 166ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "What's the URL of the landing page you'd like to test?",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'awaiting_comprehensive_response',
+  totalDuration: 3348
+}
+ POST /api/chat/agentic 200 in 3.4s (compile: 2ms, render: 3.4s)
+Received request: {
+  message: 'articos.com',
+  sessionId: 'session-1765743556880-054zdf57t',
+  state: {
+    phase: 'awaiting_comprehensive_response',
+    context: {
+      researchSubject: 'landing page',
+      researchGoals: [Array],
+      currentUnderstanding: 'none',
+      keyQuestions: [],
+      constraints: [],
+      researchType: 'landing-page-url',
+      isContextComplete: false,
+      missingInfo: []
+    },
+    conversationHistory: [ [Object] ],
+    lastUserInput: 'I want to do Test a Landing Page',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'articos.com',
+  sessionId: 'session-1765743556880-054zdf57t',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context_followup] Proceeding after clarification {
+  input: 'articos.com',
+  finalContext: {
+    researchSubject: 'articos.com',
+    targetAudience: 'not specified',
+    researchGoals: [ 'Analyze landing page effectiveness' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: [],
+    websiteUrl: 'https://articos.com'
+  }
+}
+[WebsiteAnalyzer] Starting comprehensive analysis for: articos.com
+[WebsiteAnalyzer] Attempting direct web scraping...
+[AdvancedWebScraper] Starting scrape for: https://articos.com
+[AdvancedWebScraper] Scrape completed: {
+  url: 'https://articos.com',
+  loadTime: 3654,
+  businessType: 'E-commerce',
+  industry: 'Finance',
+  features: 0,
+  ctas: 8
+}
+[WebsiteAnalyzer] Direct scraping successful: {
+  title: 'Evidence-First AI User Research and Testing - Articos',
+  industry: 'Finance',
+  businessType: 'E-commerce',
+  featuresCount: 0
+}
+[PersonaPipeline:agent_availability] Checking agent availability {
+  enhancedResearchOrchestrator: true,
+  intelligentPersonaIdentifier: true,
+  dynamicPersonaIdentifier: true,
+  websiteAnalyzer: true,
+  deepResearchAgent: true,
+  totalAvailableAgents: 5
+}
+[PersonaPipeline:route_selection] Selected AI route: enhanced_research {
+  selectedRoute: 'enhanced_research',
+  availableRoutes: [
+    'enhanced_research',
+    'intelligent_personas',
+    'dynamic_fallback',
+    'basic_fallback'
+  ],
+  reason: 'Enhanced research orchestrator available with valid context',
+  hasEnhancedResearch: true,
+  hasIntelligentPersonas: true,
+  hasDynamicFallback: true,
+  hasBasicFallback: true,
+  context: {
+    hasOpenAI: true,
+    hasTavily: true,
+    hasUrl: true,
+    researchSubject: 'https://articos.com'
+  }
+}
+[PersonaPipeline:route_attempt] Attempting enhanced_research route {
+  route: 'enhanced_research',
+  startTime: 1765743570277,
+  expectedCapabilities: [
+    'AI Research',
+    'Market Analysis',
+    'Competitive Intelligence',
+    'User Ecosystem Mapping'
+  ]
+}

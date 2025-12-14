@@ -207,3 +207,116 @@
 .articos-message > * {
   animation: fadeIn 0.2s ease-out;
 }
+
+/* Shimmer animation for loading states */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+/* Typewriter effect for AI generated content */
+@keyframes typewriter {
+  from {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.typewriter-text {
+  animation: typewriter 0.1s ease-out;
+}
+
+/* Scan animations for premium skeleton */
+@keyframes scan-vertical {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400px); }
+}
+
+@keyframes scan-horizontal {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(600px); }
+}
+
+.animate-scan-vertical {
+  animation: scan-vertical 3s ease-in-out infinite;
+}
+
+.animate-scan-horizontal {
+  animation: scan-horizontal 4s ease-in-out infinite;
+}
+
+/* Custom scrollbar with fade-in/out behavior */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.3s ease;
+}
+
+.custom-scrollbar:hover {
+  scrollbar-color: rgba(74, 74, 70, 0.6) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: rgba(74, 74, 70, 0.6);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 110, 105, 0.8);
+}
+
+/* Auto-hide scrollbar animation */
+@keyframes fadeInScrollbar {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOutScrollbar {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.scrolling .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(74, 74, 70, 0.6);
+  animation: fadeInScrollbar 0.2s ease;
+}
+
+.scroll-idle .custom-scrollbar::-webkit-scrollbar-thumb {
+  animation: fadeOutScrollbar 1s ease 2s forwards;
+}
+
+/* Chat input hover effect */
+.chat-input-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-input-card:hover {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
