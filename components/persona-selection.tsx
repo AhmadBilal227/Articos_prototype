@@ -20,6 +20,7 @@ interface PersonaAttribute {
 
 interface Persona {
   role: string
+  description?: string
   relevance?: string
   preSelected?: boolean
   selected?: boolean
@@ -291,7 +292,7 @@ export function PersonaSelection({
                     key={persona.role}
                     variant="outline"
                     className={cn(
-                      "h-9 px-3 py-2 rounded-lg cursor-pointer transition-colors",
+                      "h-auto px-3 py-2 rounded-lg cursor-pointer transition-colors",
                       "animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both",
                       isSelected 
                         ? "bg-primary/10 border-primary text-primary hover:bg-primary/20" 
@@ -300,9 +301,16 @@ export function PersonaSelection({
                     style={{ animationDelay: `${index * 100}ms` }}
                     onClick={() => togglePersona(persona.role)}
                   >
-                    <div className="flex items-center gap-1.5">
-                      {isSelected && <Check className="w-3.5 h-3.5" />}
-                      <span className="text-xs font-normal">{persona.role}</span>
+                    <div className="flex flex-col items-start gap-0.5">
+                      <div className="flex items-center gap-1.5">
+                        {isSelected && <Check className="w-3.5 h-3.5" />}
+                        <span className="text-xs font-medium">{persona.role}</span>
+                      </div>
+                      {persona.description && (
+                        <span className="text-[10px] text-muted-foreground ml-5">
+                          {persona.description}
+                        </span>
+                      )}
                     </div>
                   </Badge>
                 )
@@ -319,7 +327,7 @@ export function PersonaSelection({
                       key={persona.role}
                       variant="outline"
                       className={cn(
-                        "h-9 px-3 py-2 rounded-lg cursor-pointer transition-colors",
+                        "h-auto px-3 py-2 rounded-lg cursor-pointer transition-colors",
                         "animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both",
                         isSelected 
                           ? "bg-primary/10 border-primary text-primary hover:bg-primary/20" 
@@ -328,9 +336,16 @@ export function PersonaSelection({
                       style={{ animationDelay: `${(index + firstRowCount) * 100}ms` }}
                       onClick={() => togglePersona(persona.role)}
                     >
-                      <div className="flex items-center gap-1.5">
-                        {isSelected && <Check className="w-3.5 h-3.5" />}
-                        <span className="text-xs font-normal">{persona.role}</span>
+                      <div className="flex flex-col items-start gap-0.5">
+                        <div className="flex items-center gap-1.5">
+                          {isSelected && <Check className="w-3.5 h-3.5" />}
+                          <span className="text-xs font-medium">{persona.role}</span>
+                        </div>
+                        {persona.description && (
+                          <span className="text-[10px] text-muted-foreground ml-5">
+                            {persona.description}
+                          </span>
+                        )}
                       </div>
                     </Badge>
                   )

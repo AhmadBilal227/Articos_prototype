@@ -36,7 +36,7 @@ export class DeepResearchAgent {
     
     this.model = new ChatOpenAI({
       openAIApiKey: openaiApiKey,
-      modelName: 'gpt-4-turbo-preview',
+      modelName: 'gpt-5.2',
       temperature: 0.5,
     })
   }

@@ -1,0 +1,64 @@
+{
+  "testCase": "Figma (Design Tool)",
+  "url": "figma.com",
+  "personaCount": 10,
+  "personas": [
+    {
+      "role": "Senior Product Designer - B2C Mobile App Startup (20–80 employees)",
+      "preSelected": true,
+      "relevance": "Core hands-on user who designs high-iteration mobile UI and needs real-time collaboration with PMs/engineers to ship quickly."
+    },
+    {
+      "role": "UX/UI Designer - Digital Product Agency (10–50 employees)",
+      "preSelected": true,
+      "relevance": "Agency designers juggle multiple client workstreams and need shareable prototypes, structured files, and client-friendly review workflows."
+    },
+    {
+      "role": "Design Systems Lead - Enterprise SaaS Company (5,000+ employees)",
+      "preSelected": true,
+      "relevance": "Owns consistency across many product teams; needs scalable component governance, versioning, and cross-functional adoption mechanisms."
+    },
+    {
+      "role": "Product Design Manager - Mid-Market Fintech (200–800 employees)",
+      "preSelected": true,
+      "relevance": "Decision maker and champion who standardizes tools, improves throughput, and coordinates design across squads with measurable outcomes."
+    },
+    {
+      "role": "Freelance UI/UX Designer - Solo Contractor Serving SaaS & E-commerce Clients",
+      "preSelected": false,
+      "relevance": "High-frequency individual creator who needs a professional workflow, quick client approvals, and easy handoff without heavy infrastructure."
+    },
+    {
+      "role": "Front-End Engineer - React Design System Team (100–500 employees)",
+      "preSelected": false,
+      "relevance": "Consumes designs and design system specs; needs accurate measurements, states, and component intent to reduce back-and-forth and rework."
+    },
+    {
+      "role": "Product Manager - Consumer Web Platform (50–300 employees)",
+      "preSelected": false,
+      "relevance": "Key stakeholder who validates scope and UX decisions; uses prototypes to align cross-functional teams and reduce miscommunication."
+    },
+    {
+      "role": "UX Researcher - Healthcare Software Company (200–1,000 employees)",
+      "preSelected": false,
+      "relevance": "Needs testable prototypes and a collaborative space to synthesize findings with design/product while maintaining traceability of changes."
+    },
+    {
+      "role": "Marketing Designer - DTC E-commerce Brand (10–80 employees)",
+      "preSelected": false,
+      "relevance": "Creates landing pages and campaign creatives that must align with product UI and brand system; collaborates with growth and web teams."
+    },
+    {
+      "role": "Computer Science Student - HCI/UX Track (University)",
+      "preSelected": false,
+      "relevance": "Common entry-level user learning interface design and collaboration; uses Figma for coursework, portfolios, and team projects."
+    }
+  ],
+  "scores": {
+    "specificity": 10,
+    "relevance": 4,
+    "diversity": 5,
+    "accuracy": 10
+  },
+  "timestamp": "2025-12-14T21:15:19.236Z"
+}

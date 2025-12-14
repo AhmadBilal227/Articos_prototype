@@ -57,7 +57,8 @@ OUTPUT RULES:
 - Be precise: "Computer Science Student" ✅ not "Student User" ❌`
 
 const IntelligentPersonaSchema = z.object({
-  role: z.string().describe('Specific role title (not generic)'),
+  role: z.string().describe('Specific role title only (e.g. "VP of Sales", "Product Manager")'),
+  description: z.string().describe('Context and company type (e.g. "Enterprise SaaS Company (2,000+ employees)")'),
   relevance: z.string().describe('Why this persona matters for this specific product'),
   userJourney: z.string().describe('Their journey with the product'),
   needsSolved: z.string().describe('What problems/needs the product addresses for them'),
@@ -137,15 +138,16 @@ PRIMARY PERSONA CRITERIA (mark 3-4 as preSelected=true):
 - Power users who extract most value
 
 REAL-WORLD EXAMPLES BY CATEGORY:
-Payment: "Startup Founder - B2B SaaS", "E-commerce Developer", "Small Business Owner - Online Retail"
-Productivity: "Computer Science Student", "Product Manager - Tech Startup", "Knowledge Worker - Consulting"
-Design: "Freelance UI Designer", "Design Team Lead - Agency", "Product Designer - Enterprise"
+Payment: Role: "Startup Founder" | Description: "B2B SaaS (10-50 employees)"
+Productivity: Role: "Product Manager" | Description: "Tech Startup (Series A, 20-80 employees)"
+Design: Role: "Freelance UI Designer" | Description: "Solo contractor serving SMB clients"
 
 OUTPUT: Return valid JSON with this exact structure:
 {
   "personas": [
     {
-      "role": "Specific Job Title with Context",
+      "role": "VP of Sales",
+      "description": "Enterprise SaaS Company (2,000+ employees)",
       "relevance": "Why this exact role needs this product",
       "userJourney": "Discovery → Evaluation → Adoption → Usage pattern",
       "needsSolved": "Specific problems addressed for this role",
@@ -155,7 +157,9 @@ OUTPUT: Return valid JSON with this exact structure:
     }
   ],
   "rationale": "Data-driven explanation matching research findings"
-}`
+}
+
+IMPORTANT: Split the role and description - role is ONLY the job title, description contains company size/type/context`
 
     try {
       const response = await this.model.invoke([
@@ -212,13 +216,57 @@ OUTPUT: Return valid JSON with this exact structure:
 
   private getDefaultAttributes() {
     return [
-      { id: 'demographics', name: 'Demographics', description: 'Location, education, occupation details', selected: true },
-      { id: 'personality', name: 'Personality', description: 'Key traits and characteristics', selected: true },
-      { id: 'day-in-life', name: 'Day in Life', description: 'Daily routines and activities', selected: true },
-      { id: 'goals', name: 'Goals', description: 'What they want to achieve', selected: true },
-      { id: 'needs', name: 'Needs', description: 'Requirements from the product', selected: true },
-      { id: 'pains', name: 'Pain Points', description: 'Current frustrations and problems', selected: true }
+      // Core attributes (always included, marked as isCore)
+      { id: 'age', name: 'Age Range', description: 'Typical age bracket for this persona', selected: true, isCore: true },
+      { id: 'income', name: 'Income Level', description: 'Salary range or budget authority', selected: true, isCore: true },
+      { id: 'name', name: 'Persona Name', description: 'A fictional name to humanize the persona', selected: true, isCore: true },
+      { id: 'story', name: 'User Story', description: 'As a [role], I want [goal] so that [benefit]', selected: true, isCore: true },
+      
+      // Primary attributes (pre-selected)
+      { id: 'demographics', name: 'Demographics', description: 'Location, education, company size, industry', selected: true, importance: 'high' },
+      { id: 'personality', name: 'Personality Traits', description: 'Work style, decision-making approach, tech-savviness', selected: true },
+      { id: 'day-in-life', name: 'Day in Life', description: 'Typical workday, meetings, tools used, workflows', selected: true },
+      { id: 'goals', name: 'Goals & Objectives', description: 'Career goals, KPIs, success metrics', selected: true, importance: 'high' },
+      { id: 'needs', name: 'Product Needs', description: 'Must-have features, integration requirements', selected: true, importance: 'high' },
+      { id: 'pains', name: 'Pain Points', description: 'Current frustrations, inefficiencies, blockers', selected: true, importance: 'high' },
+      
+      // Secondary attributes (optional)
+      { id: 'tech-stack', name: 'Tech Stack', description: 'Current tools, software, platforms used', selected: false },
+      { id: 'decision-process', name: 'Decision Process', description: 'How they evaluate and choose solutions', selected: false },
+      { id: 'influences', name: 'Influences', description: 'What/who influences their decisions', selected: false },
+      { id: 'objections', name: 'Common Objections', description: 'Typical concerns or hesitations', selected: false },
+      { id: 'quotes', name: 'Quotes & Language', description: 'How they describe their needs in their own words', selected: false },
+      { id: 'metrics', name: 'Success Metrics', description: 'How they measure success with the product', selected: false }
     ]
+  }
+
+  private splitRoleAndContext(fullRole: string): { roleTitle: string; context: string } {
+    // Split role at common separators like -, –, or :
+    const separators = [' - ', ' – ', ': ', ' — ', ', ']
+    for (const sep of separators) {
+      if (fullRole.includes(sep)) {
+        const parts = fullRole.split(sep)
+        return {
+          roleTitle: parts[0].trim(),
+          context: parts.slice(1).join(sep).trim()
+        }
+      }
+    }
+    
+    // If no separator found, check if there are parentheses
+    const parenMatch = fullRole.match(/^([^(]+)\s*\(([^)]+)\)/)
+    if (parenMatch) {
+      return {
+        roleTitle: parenMatch[1].trim(),
+        context: parenMatch[2].trim()
+      }
+    }
+    
+    // No context found, return the whole string as role
+    return {
+      roleTitle: fullRole,
+      context: ''
+    }
   }
 
   private createFallbackPersonas(researchAnalysis: any, context: ResearchContext) {
@@ -228,8 +276,10 @@ OUTPUT: Return valid JSON with this exact structure:
     if (researchAnalysis?.userEcosystem?.directUsers?.length > 0) {
       // Use research findings to create specific personas
       researchAnalysis.userEcosystem.directUsers.slice(0, 4).forEach((user: any, index: number) => {
+        const { roleTitle, context } = this.splitRoleAndContext(user.role)
         personas.push({
-          role: this.ensureSpecificRole(user.role, 'User'),
+          role: this.ensureSpecificRole(roleTitle, 'User'),
+          description: context || user.description || 'Professional user',
           relevance: user.description,
           userJourney: 'Direct product usage and interaction',
           needsSolved: 'Core functionality and efficiency needs',
@@ -243,8 +293,10 @@ OUTPUT: Return valid JSON with this exact structure:
       // Add decision makers
       if (researchAnalysis.userEcosystem.decisionMakers?.length > 0) {
         researchAnalysis.userEcosystem.decisionMakers.slice(0, 2).forEach((dm: any) => {
+          const { roleTitle, context } = this.splitRoleAndContext(dm.role)
           personas.push({
-            role: this.ensureSpecificRole(dm.role, 'Manager'),
+            role: this.ensureSpecificRole(roleTitle, 'Manager'),
+            description: context || dm.description || 'Enterprise decision maker',
             relevance: dm.description,
             userJourney: 'Evaluation, approval, and purchase decision',
             needsSolved: 'Business value, ROI, and strategic alignment',
@@ -263,8 +315,10 @@ OUTPUT: Return valid JSON with this exact structure:
       ]
       
       others.slice(0, 4).forEach((party: any) => {
+        const { roleTitle, context } = this.splitRoleAndContext(party.role)
         personas.push({
-          role: this.ensureSpecificRole(party.role, 'Professional'),
+          role: this.ensureSpecificRole(roleTitle, 'Professional'),
+          description: context || party.description || 'Industry professional',
           relevance: party.description,
           userJourney: party.influence ? 'Advisory and recommendation' : 'Integration and workflow',
           needsSolved: party.influence ? 'Best solutions for stakeholders' : 'Smooth workflow integration',
@@ -287,6 +341,7 @@ OUTPUT: Return valid JSON with this exact structure:
         // Final fallback - but still specific roles
         personas.push({
           role: `Domain Expert`,
+          description: 'Industry-specific consultant',
           relevance: 'Subject matter expertise relevant to the product domain',
           userJourney: 'Consultative engagement and evaluation',
           needsSolved: 'Industry-specific requirements and standards',
@@ -335,22 +390,22 @@ OUTPUT: Return valid JSON with this exact structure:
     
     if (domain.includes('testing') || domain.includes('research') || domain.includes('ux')) {
       return [
-        { role: 'UX Researcher', relevance: 'Conducts user research and usability testing', userJourney: 'Research planning to insight delivery', needsSolved: 'Efficient user research and data collection', decisionFactors: 'Research quality and participant management', usagePattern: 'Regular research project usage', preSelected: false, attributes: this.getDefaultAttributes() },
-        { role: 'Product Designer', relevance: 'Designs user experiences and interfaces', userJourney: 'Design process and user validation', needsSolved: 'User feedback and design validation', decisionFactors: 'Design iteration speed and user insights', usagePattern: 'Design validation and testing', preSelected: false, attributes: this.getDefaultAttributes() }
+        { role: 'UX Researcher', description: 'Enterprise software company', relevance: 'Conducts user research and usability testing', userJourney: 'Research planning to insight delivery', needsSolved: 'Efficient user research and data collection', decisionFactors: 'Research quality and participant management', usagePattern: 'Regular research project usage', preSelected: false, attributes: this.getDefaultAttributes() },
+        { role: 'Product Designer', description: 'Digital agency', relevance: 'Designs user experiences and interfaces', userJourney: 'Design process and user validation', needsSolved: 'User feedback and design validation', decisionFactors: 'Design iteration speed and user insights', usagePattern: 'Design validation and testing', preSelected: false, attributes: this.getDefaultAttributes() }
       ]
     }
     
     if (domain.includes('marketing') || domain.includes('analytics')) {
       return [
-        { role: 'Marketing Manager', relevance: 'Manages marketing campaigns and strategies', userJourney: 'Campaign planning to performance analysis', needsSolved: 'Marketing effectiveness and ROI tracking', decisionFactors: 'Data accuracy and actionable insights', usagePattern: 'Campaign monitoring and optimization', preSelected: false, attributes: this.getDefaultAttributes() },
-        { role: 'Growth Analyst', relevance: 'Analyzes user behavior and growth metrics', userJourney: 'Data analysis to growth recommendations', needsSolved: 'User behavior insights and growth opportunities', decisionFactors: 'Data depth and analytical capabilities', usagePattern: 'Regular analysis and reporting', preSelected: false, attributes: this.getDefaultAttributes() }
+        { role: 'Marketing Manager', description: 'B2B Tech Company (200-1000 employees)', relevance: 'Manages marketing campaigns and strategies', userJourney: 'Campaign planning to performance analysis', needsSolved: 'Marketing effectiveness and ROI tracking', decisionFactors: 'Data accuracy and actionable insights', usagePattern: 'Campaign monitoring and optimization', preSelected: false, attributes: this.getDefaultAttributes() },
+        { role: 'Growth Analyst', description: 'E-commerce startup', relevance: 'Analyzes user behavior and growth metrics', userJourney: 'Data analysis to growth recommendations', needsSolved: 'User behavior insights and growth opportunities', decisionFactors: 'Data depth and analytical capabilities', usagePattern: 'Regular analysis and reporting', preSelected: false, attributes: this.getDefaultAttributes() }
       ]
     }
     
     // Default personas for general business tools
     return [
-      { role: 'Business Operations Manager', relevance: 'Manages business operations and processes', userJourney: 'Process evaluation to implementation', needsSolved: 'Operational efficiency and process improvement', decisionFactors: 'ROI and operational impact', usagePattern: 'Strategic implementation and monitoring', preSelected: false, attributes: this.getDefaultAttributes() },
-      { role: 'Team Coordinator', relevance: 'Coordinates team activities and projects', userJourney: 'Team coordination and project management', needsSolved: 'Team collaboration and project efficiency', decisionFactors: 'Ease of use and team adoption', usagePattern: 'Daily coordination and communication', preSelected: false, attributes: this.getDefaultAttributes() }
+      { role: 'Business Operations Manager', description: 'Mid-market company (100-500 employees)', relevance: 'Manages business operations and processes', userJourney: 'Process evaluation to implementation', needsSolved: 'Operational efficiency and process improvement', decisionFactors: 'ROI and operational impact', usagePattern: 'Strategic implementation and monitoring', preSelected: false, attributes: this.getDefaultAttributes() },
+      { role: 'Team Coordinator', description: 'Professional services firm', relevance: 'Coordinates team activities and projects', userJourney: 'Team coordination and project management', needsSolved: 'Team collaboration and project efficiency', decisionFactors: 'Ease of use and team adoption', usagePattern: 'Daily coordination and communication', preSelected: false, attributes: this.getDefaultAttributes() }
     ]
   }
 }

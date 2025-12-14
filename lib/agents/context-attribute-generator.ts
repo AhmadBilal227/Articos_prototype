@@ -63,7 +63,7 @@ export class ContextAttributeGenerator {
   constructor(apiKey: string) {
     this.model = new ChatOpenAI({
       openAIApiKey: apiKey,
-      modelName: 'gpt-4-turbo-preview',
+      modelName: 'gpt-5.2',
       temperature: 0.7,
     })
   }

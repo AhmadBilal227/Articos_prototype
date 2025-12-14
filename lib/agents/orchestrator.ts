@@ -57,7 +57,7 @@ export class ConversationOrchestrator {
     
     this.openaiModel = new ChatOpenAI({
       openAIApiKey: apiKey,
-      modelName: 'gpt-4-turbo-preview',
+      modelName: 'gpt-5.2',
       temperature: 0.3,
     })
     

@@ -1,0 +1,64 @@
+{
+  "testCase": "Salesforce (Enterprise CRM)",
+  "url": "salesforce.com",
+  "personaCount": 10,
+  "personas": [
+    {
+      "role": "VP of Sales - Enterprise SaaS Company (2,000+ employees)",
+      "preSelected": true,
+      "relevance": "Owns revenue targets and pipeline health; needs standardized sales process, forecasting, and visibility across regions/segments—core strengths of Salesforce Sales Cloud."
+    },
+    {
+      "role": "Sales Operations Manager - Mid-Market B2B Services Firm (250–750 employees)",
+      "preSelected": true,
+      "relevance": "Primary system owner for CRM process, data quality, and reporting; Salesforce is the operational backbone for territory rules, lead routing, and KPI dashboards."
+    },
+    {
+      "role": "Salesforce Administrator - Global Manufacturing Enterprise (5,000+ employees)",
+      "preSelected": true,
+      "relevance": "Hands-on power user responsible for configuration, permissions, governance, and release management; Salesforce success depends on this role’s daily execution."
+    },
+    {
+      "role": "Customer Service Director - Telecom Enterprise Contact Center (10,000+ employees)",
+      "preSelected": true,
+      "relevance": "Accountable for CSAT, AHT, and deflection; Salesforce Service Cloud is used to unify case management, knowledge, omni-channel routing, and service analytics."
+    },
+    {
+      "role": "IT Director - CRM Platforms (Enterprise Financial Services, 3,000–15,000 employees)",
+      "preSelected": false,
+      "relevance": "Owns platform strategy, vendor risk, integrations, and governance; Salesforce is a strategic system requiring enterprise architecture, security, and lifecycle management."
+    },
+    {
+      "role": "Marketing Operations Manager - B2B Tech Company (500–2,000 employees)",
+      "preSelected": false,
+      "relevance": "Needs clean lead lifecycle, attribution, and alignment with sales; Salesforce is the system of record for lead/contact/account data and campaign influence reporting."
+    },
+    {
+      "role": "Account Executive - Mid-Market SaaS (50–500 employees)",
+      "preSelected": false,
+      "relevance": "Frontline seller relying on Salesforce to manage pipeline, activities, next steps, and forecasting—high-frequency daily user impacting data quality and adoption."
+    },
+    {
+      "role": "Customer Success Operations Analyst - Subscription Business (200–1,000 employees)",
+      "preSelected": false,
+      "relevance": "Uses Salesforce to operationalize renewals, health scoring inputs, and success workflows; needs reliable reporting across accounts and lifecycle stages."
+    },
+    {
+      "role": "Salesforce Developer - System Integrator / Consulting Partner (50–500 employees)",
+      "preSelected": false,
+      "relevance": "Builds and extends Salesforce implementations for multiple clients; heavy user of platform APIs, Apex, Lightning Web Components, and integration patterns."
+    },
+    {
+      "role": "Revenue Operations Director - High-Growth Startup (Series B–C, 150–600 employees)",
+      "preSelected": false,
+      "relevance": "Owns end-to-end revenue systems (sales + marketing + CS) and standardization; Salesforce becomes the central data model for pipeline, renewals, and GTM reporting as the company scales."
+    }
+  ],
+  "scores": {
+    "specificity": 10,
+    "relevance": 1,
+    "diversity": 2,
+    "accuracy": 10
+  },
+  "timestamp": "2025-12-14T21:12:25.919Z"
+}
