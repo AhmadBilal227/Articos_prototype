@@ -148,8 +148,7 @@ export class WebsiteAnalyzer {
   }
 
   private generateScreenshotUrl(url: string): string {
-    // In a real implementation, this would capture an actual screenshot
-    // For now, we'll use a placeholder that could be replaced with a real screenshot service
+    // Use our screenshot API endpoint
     return `/api/screenshot?url=${encodeURIComponent(url)}`
   }
 }

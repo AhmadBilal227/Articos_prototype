@@ -359,3 +359,9 @@ Intent classification error: Error [ZodError]: [
  GET /articos/chat?message=Start+with+a+URL 200 in 18ms (compile: 5ms, render: 12ms)
  POST /api/chat/agentic 200 in 9.8s (compile: 486ms, render: 9.3s)
  POST /api/chat/agentic 200 in 9.1s (compile: 6ms, render: 9.1s)
+ GET /articos/chat?message=Start%20with%20a%20URL 200 in 53ms (compile: 11ms, render: 42ms)
+ POST /api/chat/agentic 200 in 2.0s (compile: 198ms, render: 1826ms)
+ POST /api/chat/agentic 200 in 17.2s (compile: 4ms, render: 17.2s)
+ GET /api/screenshot?url=https%3A%2F%2Farticos.com 307 in 145ms (compile: 141ms, render: 3ms)
+ ✓ Compiled in 69ms
+ ✓ Compiled in 28ms
