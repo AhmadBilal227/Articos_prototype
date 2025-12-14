@@ -77,6 +77,15 @@ export class IntelligentPersonaIdentifier {
     context: ResearchContext,
     researchAnalysis: any
   ): Promise<{ personas: any[], rationale: string }> {
+    console.log('\n🎯 [IntelligentPersonaIdentifier] Starting persona generation with analysis:', {
+      researchSubject: context.researchSubject,
+      hasProductAnalysis: !!researchAnalysis.productAnalysis,
+      hasMarketAnalysis: !!researchAnalysis.marketAnalysis,
+      hasUserEcosystem: !!researchAnalysis.userEcosystem,
+      corePurpose: researchAnalysis.productAnalysis?.corePurpose,
+      industry: researchAnalysis.marketAnalysis?.industry
+    })
+    
     const prompt = `Based on this comprehensive analysis, create exactly 10 specific personas for ${context.researchSubject}. 
 
 PRODUCT CONTEXT:
@@ -152,6 +161,16 @@ OUTPUT FORMAT: Return valid JSON with exactly this structure:
             ...persona,
             attributes: persona.attributes || this.getDefaultAttributes()
           }))
+          
+          console.log('\n✅ [IntelligentPersonaIdentifier] Generated personas:', {
+            count: personasWithAttributes.length,
+            personas: personasWithAttributes.map(p => ({
+              role: p.role,
+              preSelected: p.preSelected,
+              relevance: p.relevance?.substring(0, 100) + '...'
+            })),
+            rationale: validated.rationale?.substring(0, 200) + '...'
+          })
 
           return {
             personas: personasWithAttributes,
@@ -163,7 +182,13 @@ OUTPUT FORMAT: Return valid JSON with exactly this structure:
         }
       }
     } catch (error) {
-      console.error('Intelligent persona identification error:', error)
+      console.error('\n❌ [IntelligentPersonaIdentifier] AI persona generation failed:', {
+        error: error.message,
+        researchSubject: context.researchSubject,
+        hasProductAnalysis: !!researchAnalysis.productAnalysis,
+        industry: researchAnalysis.marketAnalysis?.industry
+      })
+      console.error('Full error:', error)
     }
 
     // Fallback to basic personas based on research

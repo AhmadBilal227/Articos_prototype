@@ -712,8 +712,28 @@ export class ConversationOrchestrator {
         try {
           // Update context with website info if available
           if (websiteInfo && websiteInfo.success) {
-            state.context.researchSubject = websiteInfo.title || state.context.websiteUrl || 'Unknown product'
+            // Clean and validate the title to prevent HTML from being used
+            const cleanTitle = websiteInfo.title && typeof websiteInfo.title === 'string' 
+              ? websiteInfo.title.trim().substring(0, 200) // Limit length
+              : null
+            
+            // Only use title if it's reasonable (not HTML, not too long)
+            const isValidTitle = cleanTitle && 
+              cleanTitle.length < 100 && 
+              !cleanTitle.includes('<') && 
+              !cleanTitle.includes('>')
+            
+            state.context.researchSubject = isValidTitle 
+              ? cleanTitle 
+              : (state.context.websiteUrl || 'Unknown product')
             state.context.domainContext = websiteInfo.description || ''
+            
+            console.log('[Orchestrator] Updated research context:', {
+              originalTitle: websiteInfo.title?.substring(0, 50) + '...',
+              cleanTitle,
+              isValidTitle,
+              finalResearchSubject: state.context.researchSubject
+            })
           }
           
           // Conduct parallel research

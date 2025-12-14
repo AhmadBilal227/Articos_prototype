@@ -81,6 +81,13 @@ export class EnhancedResearchOrchestrator {
     analysis: any
     rawResearch: any[]
   }> {
+    console.log('\n🔍 [EnhancedResearchOrchestrator] Starting parallel research:', {
+      researchSubject: context.researchSubject,
+      websiteUrl: context.websiteUrl,
+      researchGoals: context.researchGoals,
+      researchType: context.researchType
+    })
+    
     // Conduct parallel research on multiple aspects
     const researchPromises = []
 
@@ -131,11 +138,46 @@ export class EnhancedResearchOrchestrator {
       )
     }
 
-    // Execute all research in parallel
-    const researchResults = await Promise.all(researchPromises)
+    // Execute all research in parallel with error handling
+    let researchResults = []
+    try {
+      researchResults = await Promise.all(researchPromises.map(promise => 
+        promise.catch(error => {
+          console.error('\n❌ [EnhancedResearchOrchestrator] Research query failed:', {
+            error: error.message,
+            queryLength: context.researchSubject?.length,
+            researchSubject: context.researchSubject
+          })
+          return { results: [], answer: null, error: error.message }
+        })
+      ))
+    } catch (error) {
+      console.error('\n❌ [EnhancedResearchOrchestrator] All research queries failed:', error)
+      throw error
+    }
+    
+    console.log('\n📊 [EnhancedResearchOrchestrator] Raw research results:', {
+      totalQueries: researchResults.length,
+      resultsPerQuery: researchResults.map((r, idx) => ({
+        queryIndex: idx,
+        resultsCount: r.results?.length || 0,
+        hasAnswer: !!r.answer,
+        answerSnippet: r.answer?.substring(0, 100) + '...'
+      }))
+    })
 
     // Analyze the combined research
     const analysis = await this.analyzeResearch(context, researchResults)
+    
+    console.log('\n🧠 [EnhancedResearchOrchestrator] Analysis complete:', {
+      hasProductAnalysis: !!analysis.productAnalysis,
+      hasMarketAnalysis: !!analysis.marketAnalysis,
+      hasUserEcosystem: !!analysis.userEcosystem,
+      directUsersCount: analysis.userEcosystem?.directUsers?.length || 0,
+      decisionMakersCount: analysis.userEcosystem?.decisionMakers?.length || 0,
+      industry: analysis.marketAnalysis?.industry,
+      corePurpose: analysis.productAnalysis?.corePurpose
+    })
 
     return {
       analysis,
