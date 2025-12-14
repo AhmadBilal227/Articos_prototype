@@ -7119,3 +7119,484 @@ Received request: {
  ✓ Compiled in 31ms
  ✓ Compiled in 89ms
  ✓ Compiled in 29ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 223ms (compile: 85ms, render: 138ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+Intent classification error: Error [ZodError]: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "extractedInfo",
+      "targetAudience"
+    ],
+    "message": "Invalid input: expected string, received null"
+  }
+]
+    at IntentClassifierAgent.classifyIntent (lib/agents/intent-classifier.ts:75:46)
+    at async ConversationOrchestrator.processMessage (lib/agents/orchestrator.ts:450:30)
+    at async POST (app/api/chat/agentic/route.ts:78:43)
+  73 |
+  74 |       const parsed = JSON.parse(jsonMatch[0])
+> 75 |       const validated = IntentResponseSchema.parse(parsed)
+     |                                              ^
+  76 |
+  77 |       return {
+  78 |         intent: validated.intent,
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'What’s the URL of the landing page you’d like to test, and what’s the main goal of the page (e.g., sign-ups, purchases, demo requests)?',
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'awaiting_comprehensive_response',
+  totalDuration: 3767
+}
+ POST /api/chat/agentic 200 in 4.1s (compile: 342ms, render: 3.8s)
+Received request: {
+  message: 'google.com',
+  sessionId: 'session-1765748234412-bc6az8r18',
+  state: {
+    phase: 'awaiting_comprehensive_response',
+    context: {
+      researchGoals: [Array],
+      currentUnderstanding: 'none',
+      keyQuestions: [],
+      constraints: [],
+      researchType: 'landing-page-url',
+      isContextComplete: false,
+      missingInfo: []
+    },
+    conversationHistory: [ [Object] ],
+    lastUserInput: 'I want to do Test a Landing Page',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'google.com',
+  sessionId: 'session-1765748234412-bc6az8r18',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context_followup] Proceeding after clarification {
+  input: 'google.com',
+  finalContext: {
+    researchSubject: 'google.com (Google website/search engine)',
+    targetAudience: 'Not specified',
+    researchGoals: [ 'Analyze landing page effectiveness' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: [],
+    websiteUrl: 'https://google.com'
+  }
+}
+[WebsiteAnalyzer] Starting comprehensive analysis for: google.com
+[WebsiteAnalyzer] Attempting direct web scraping...
+[AdvancedWebScraper] Starting scrape for: https://google.com
+[AdvancedWebScraper] Scrape completed: {
+  url: 'https://google.com',
+  loadTime: 4715,
+  businessType: 'E-commerce',
+  industry: 'Technology',
+  features: 0,
+  ctas: 5
+}
+[WebsiteAnalyzer] Direct scraping successful: {
+  title: 'Google',
+  industry: 'Technology',
+  businessType: 'E-commerce',
+  featuresCount: 0
+}
+[PersonaPipeline:agent_availability] Checking agent availability {
+  enhancedResearchOrchestrator: true,
+  intelligentPersonaIdentifier: true,
+  dynamicPersonaIdentifier: true,
+  websiteAnalyzer: true,
+  deepResearchAgent: true,
+  totalAvailableAgents: 5
+}
+[PersonaPipeline:route_selection] Selected AI route: enhanced_research {
+  selectedRoute: 'enhanced_research',
+  availableRoutes: [
+    'enhanced_research',
+    'intelligent_personas',
+    'dynamic_fallback',
+    'basic_fallback'
+  ],
+  reason: 'Enhanced research orchestrator available with valid context',
+  hasEnhancedResearch: true,
+  hasIntelligentPersonas: true,
+  hasDynamicFallback: true,
+  hasBasicFallback: true,
+  context: {
+    hasOpenAI: true,
+    hasTavily: true,
+    hasUrl: true,
+    researchSubject: 'https://google.com'
+  }
+}
+[PersonaPipeline:route_attempt] Attempting enhanced_research route {
+  route: 'enhanced_research',
+  startTime: 1765748250677,
+  expectedCapabilities: [
+    'AI Research',
+    'Market Analysis',
+    'Competitive Intelligence',
+    'User Ecosystem Mapping'
+  ]
+}
+[Orchestrator] Updated research context: {
+  originalTitle: 'Google...',
+  cleanTitle: 'Google',
+  isValidTitle: true,
+  finalResearchSubject: 'Google'
+}
+
+🔍 [EnhancedResearchOrchestrator] Starting multi-step research: {
+  researchSubject: 'Google',
+  websiteUrl: 'https://google.com',
+  researchGoals: [ 'Analyze landing page effectiveness' ],
+  researchType: 'landing-page-url'
+}
+
+📊 [EnhancedResearchOrchestrator] Initial research complete, analyzing for follow-up queries...
+
+🔄 [EnhancedResearchOrchestrator] Generated follow-up queries: [
+  'Google One who uses it job titles persona "IT admin" "office manager" "freelancer" "photographer" "student"',
+  'Google One business adoption company size "SMB" "mid-market" "enterprise" "Google Workspace" "Google One" bundle',
+  'site:reddit.com "Google One" "worth it" workflow "backup" "photos" "Gmail" "Drive" "family plan"',
+  '"Google One" use cases "extra storage" "device backup" "VPN" "dark web" "family sharing" "Google Photos"',
+  '"Google One" decision factors "pricing" "storage tiers" "family plan" "VPN" "support" "compared to iCloud" "Dropbox"'
+]
+
+📊 [EnhancedResearchOrchestrator] Combined research results: {
+  initialQueries: 2,
+  followUpQueries: 8,
+  totalResults: 10,
+  weightedResultsCount: 10
+}
+
+🧠 [EnhancedResearchOrchestrator] Analysis complete: {
+  hasProductAnalysis: true,
+  hasMarketAnalysis: true,
+  hasUserEcosystem: true,
+  directUsersCount: 0,
+  decisionMakersCount: 0,
+  industry: 'To be determined',
+  corePurpose: 'Google - Product/Service'
+}
+
+🎯 [IntelligentPersonaIdentifier] Starting persona generation with analysis: {
+  researchSubject: 'Google',
+  hasProductAnalysis: true,
+  hasMarketAnalysis: true,
+  hasUserEcosystem: true,
+  corePurpose: 'Google - Product/Service',
+  industry: 'To be determined'
+}
+
+✅ [IntelligentPersonaIdentifier] Generated personas: {
+  count: 10,
+  personas: [
+    {
+      role: 'Small Business Owner',
+      preSelected: true,
+      relevance: 'Google is the primary customer acquisition channel via Search and Maps; they manage their Business P...'
+    },
+    {
+      role: 'E-commerce Store Owner',
+      preSelected: true,
+      relevance: 'Google captures high-intent product demand (Search/Shopping/YouTube); Merchant Center + Ads can beco...'
+    },
+    {
+      role: 'Marketing Manager',
+      preSelected: true,
+      relevance: 'Google’s ecosystem (Search/YouTube/Display/Analytics) is central for demand capture, brand reach, me...'
+    },
+    {
+      role: 'IT Administrator',
+      preSelected: true,
+      relevance: 'They control identity, device policy, email security, data governance, and collaboration tooling—cor...'
+    },
+    {
+      role: 'Computer Science Student',
+      preSelected: false,
+      relevance: 'Google Search/YouTube are core learning channels; Workspace is the default for assignments; some ado...'
+    },
+    {
+      role: 'YouTube Content Creator',
+      preSelected: false,
+      relevance: 'YouTube (Google) is their distribution and revenue engine; they rely on analytics, search discovery,...'
+    },
+    {
+      role: 'Freelance Web Designer',
+      preSelected: false,
+      relevance: 'Uses Google Search/Trends for research, Workspace for client collaboration, and Google Business Prof...'
+    },
+    {
+      role: 'Mobile App Developer',
+      preSelected: false,
+      relevance: 'Android ecosystem (Play Console) and Google Ads/Analytics can be core to growth; may use Firebase fo...'
+    },
+    {
+      role: 'Chief Financial Officer',
+      preSelected: false,
+      relevance: 'Approves or influences large Google spend areas (Google Ads budgets, Workspace contracts, Google Clo...'
+    },
+    {
+      role: 'Procurement Manager',
+      preSelected: false,
+      relevance: 'Controls vendor selection process, contract terms, and renewal negotiations for Google services; sha...'
+    }
+  ],
+  rationale: 'Google’s user ecosystem is unusually broad, spanning consumers, creators, SMBs, developers, and enterprises. To reflect real-world distribution, the personas overweight high-frequency, high-volume seg...'
+}
+[PersonaPipeline:route_success] enhanced_research route succeeded {
+  route: 'enhanced_research',
+  duration: 146635,
+  personaCount: 10,
+  hasRationale: true,
+  primaryPersonas: [
+    'Small Business Owner',
+    'E-commerce Store Owner',
+    'Marketing Manager',
+    'IT Administrator'
+  ]
+}
+[Orchestrator] Intelligent personas generated: {
+  count: 10,
+  primaryPersonas: [
+    'Small Business Owner',
+    'E-commerce Store Owner',
+    'Marketing Manager',
+    'IT Administrator'
+  ]
+}
+[PersonaPipeline:persona_generation_complete] Persona generation pipeline completed {
+  finalRoute: 'enhanced_research',
+  success: true,
+  personaCount: 10,
+  routesTried: 3
+}
+[Orchestrator] URL submission - Generated personas: {
+  hasResult: true,
+  hasPersonas: true,
+  count: 10,
+  personas: [
+    {
+      role: 'Small Business Owner',
+      description: 'Owner-operator of a local service business (1–5 employees) such as a plumbing/HVAC company; relies on Google Search/Maps for lead flow',
+      relevance: 'Google is the primary customer acquisition channel via Search and Maps; they manage their Business Profile, reputation, and basic ads to generate calls and bookings.',
+      userJourney: "Discovery (searches 'how to get more local leads') → Evaluation (compares Google Business Profile, Local Services Ads, basic Google Ads, reviews tools) → Adoption (claims Business Profile, sets hours/services, connects calls) → Usage pattern (checks calls/directions, posts updates, responds to reviews, occasional ad boosts).",
+      needsSolved: 'Be found for local intent searches; convert searches into calls; manage reviews/reputation; communicate hours/services accurately; measure which queries drive leads.',
+      decisionFactors: 'Cost predictability (CPC/LSA budget), ease of setup, proof of ROI (calls/leads), support quality, fraud/invalid lead protection, ability to pause quickly during slow/peak seasons.',
+      usagePattern: 'Daily/Weekly: Google Business Profile, Google Search, Google Maps, Reviews, occasional Google Ads/Local Services Ads; monthly performance checks in Analytics/Ads.',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'E-commerce Store Owner',
+      description: 'Founder of a Shopify/WooCommerce DTC brand (2–20 employees) selling consumer goods; depends on Google Shopping and Search demand capture',
+      relevance: 'Google captures high-intent product demand (Search/Shopping/YouTube); Merchant Center + Ads can become a top revenue driver alongside email and marketplaces.',
+      userJourney: 'Discovery (sees competitors in Shopping results) → Evaluation (tests Performance Max/Shopping vs social) → Adoption (sets up Merchant Center feed, conversion tracking, product taxonomy) → Usage pattern (monitors ROAS, fixes feed issues, runs seasonal campaigns).',
+      needsSolved: 'Acquire purchase-ready traffic; get products approved and visible; attribute conversions accurately; manage feed health; scale campaigns profitably during peaks.',
+      decisionFactors: 'ROAS/CPA, feed and policy reliability, attribution quality, integration with Shopify/WooCommerce, creative requirements, automation vs control, support for disapprovals.',
+      usagePattern: 'Daily: Google Ads + Merchant Center alerts; weekly: bid/budget adjustments and search term insights; monthly: YouTube creative refresh and landing page tests.',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'Marketing Manager',
+      description: 'In-house marketer at a small-to-mid-sized company (20–200 employees) in SaaS or local multi-location retail; owns pipeline or revenue targets',
+      relevance: 'Google’s ecosystem (Search/YouTube/Display/Analytics) is central for demand capture, brand reach, measurement, and reporting to leadership.',
+      userJourney: 'Discovery (needs predictable pipeline) → Evaluation (compares Google Ads vs LinkedIn/Meta; evaluates GA4 + Tag Manager) → Adoption (launches campaigns, configures conversion events, dashboards) → Usage pattern (optimizes weekly, reports monthly, iterates creatives/landing pages).',
+      needsSolved: 'Generate qualified leads; measure cross-channel performance; reduce wasted spend; coordinate creative and landing pages; ensure tracking governance.',
+      decisionFactors: 'Measurement fidelity (GA4/attribution), targeting and intent strength (Search), brand safety, automation transparency, integrations (CRM), reporting ease, support/agency ecosystem.',
+      usagePattern: 'Daily/Weekly: Google Ads, GA4, Tag Manager; monthly: Looker Studio reporting; quarterly: YouTube/brand lift experiments.',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'IT Administrator',
+      description: 'Google Workspace Administrator at a mid-market organization (200–2,000 employees) in education, healthcare, or professional services',
+      relevance: 'They control identity, device policy, email security, data governance, and collaboration tooling—core to how the org uses Google services safely and reliably.',
+      userJourney: 'Discovery (security/compliance or cost pressure) → Evaluation (compares Workspace vs Microsoft 365; reviews admin/security features) → Adoption (migrates mail/files, configures SSO/MFA, sets DLP/retention) → Usage pattern (ongoing admin, incident response, onboarding/offboarding).',
+      needsSolved: 'Secure access (MFA/SSO), manage devices, prevent data loss, ensure uptime and support, simplify collaboration, reduce shadow IT.',
+      decisionFactors: 'Security controls, compliance (retention/eDiscovery), admin automation, migration tooling, total cost, vendor support, interoperability with existing systems.',
+      usagePattern: 'Daily: Admin console monitoring, user provisioning, security alerts; weekly: policy updates and audit reviews; quarterly: access reviews and training rollouts.',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'Computer Science Student',
+      description: 'Undergraduate at a public university; uses Google daily for learning, docs, and entry-level cloud/developer tooling',
+      relevance: 'Google Search/YouTube are core learning channels; Workspace is the default for assignments; some adopt Google Cloud/Firebase for projects.',
+      userJourney: 'Discovery (coursework requires collaboration and research) → Evaluation (chooses Docs/Drive vs alternatives; tries Colab/Firebase) → Adoption (organizes Drive, shares docs, uses Meet) → Usage pattern (heavy daily usage; occasional cloud experiments).',
+      needsSolved: 'Fast information retrieval; collaboration on assignments; file storage; presentations; lightweight coding environments and demos.',
+      decisionFactors: 'Free/low cost, ease of sharing, cross-device sync, reliability, privacy controls, integration with school accounts.',
+      usagePattern: 'Daily: Search, YouTube, Docs/Drive; weekly: Meet for group work; monthly: Colab/Firebase or Cloud credits for projects.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'YouTube Content Creator',
+      description: 'Solo creator or small creator studio (1–5 people) monetizing via ads, sponsorships, and affiliates; operates as a small business',
+      relevance: 'YouTube (Google) is their distribution and revenue engine; they rely on analytics, search discovery, and monetization tooling.',
+      userJourney: 'Discovery (starts channel to build audience) → Evaluation (tests niches, formats, upload cadence) → Adoption (optimizes titles/thumbnails, joins Partner Program, uses Studio analytics) → Usage pattern (publishes weekly, iterates based on retention/CTR).',
+      needsSolved: 'Audience growth via search/recommendations; monetization; copyright/claims handling; performance analytics; community engagement.',
+      decisionFactors: 'Monetization stability, analytics depth, policy clarity, copyright tooling, creator support, discoverability, brand safety for sponsors.',
+      usagePattern: 'Daily/Weekly: YouTube Studio, Analytics, comments; weekly: uploads and A/B testing (where available); monthly: revenue and audience cohort reviews.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Freelance Web Designer',
+      description: 'Independent contractor building sites for local SMBs; uses Google tools for research, collaboration, and client acquisition',
+      relevance: 'Uses Google Search/Trends for research, Workspace for client collaboration, and Google Business Profile/Ads to market their own services; often sets up clients’ analytics and tags.',
+      userJourney: 'Discovery (needs leads + efficient client workflow) → Evaluation (chooses Workspace, GA4, Tag Manager templates) → Adoption (standardizes Drive folder structure, reporting dashboards) → Usage pattern (project-based but frequent).',
+      needsSolved: 'Find prospects; collaborate on content; manage files; set up measurement; prove ROI to clients with simple reporting.',
+      decisionFactors: 'Ease of sharing and permissions, low cost, client familiarity, integration with CMS/e-commerce, reporting templates, reliability.',
+      usagePattern: 'Daily: Gmail/Drive/Docs; weekly: GA4/Tag Manager setups; monthly: Looker Studio reports for clients.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Mobile App Developer',
+      description: 'Developer at a small consumer app company (10–50 employees) using Android tooling and Google services for acquisition/analytics',
+      relevance: 'Android ecosystem (Play Console) and Google Ads/Analytics can be core to growth; may use Firebase for auth, messaging, analytics, and crash reporting.',
+      userJourney: 'Discovery (needs to ship and grow Android app) → Evaluation (chooses Firebase modules, evaluates Play distribution and policies) → Adoption (implements SDKs, sets up release tracks, configures analytics events) → Usage pattern (release cycles + growth experiments).',
+      needsSolved: 'App distribution and updates; crash/performance visibility; user acquisition; attribution; push messaging; compliance with store policies.',
+      decisionFactors: 'SDK stability, documentation, policy clarity, review times, cost at scale, ad network performance, privacy requirements (consent, data handling).',
+      usagePattern: 'Weekly: Play Console releases/metrics; daily during launches: crash/ANR monitoring; monthly: acquisition and retention analysis.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Chief Financial Officer',
+      description: 'CFO at a mid-market company (200–1,000 employees) overseeing SaaS spend, cloud commitments, and marketing efficiency',
+      relevance: 'Approves or influences large Google spend areas (Google Ads budgets, Workspace contracts, Google Cloud commitments) and demands measurable ROI and governance.',
+      userJourney: 'Discovery (cost growth or audit findings) → Evaluation (benchmarks vendor spend; reviews contracts, security posture, and ROI) → Adoption (negotiates terms, sets budget controls, requires reporting cadence) → Usage pattern (quarterly business reviews, monthly spend monitoring).',
+      needsSolved: 'Spend control and forecasting; vendor risk management; ROI validation for marketing; contract governance; chargeback/showback for cloud and tools.',
+      decisionFactors: 'Total cost of ownership, contract flexibility, auditability, financial controls, measurable ROI, vendor reliability, compliance risk.',
+      usagePattern: 'Monthly: spend and performance dashboards; quarterly: renewal/commitment reviews; ad-hoc: approvals for large campaign or cloud spikes.',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Procurement Manager',
+      description: 'Strategic sourcing lead at an enterprise (5,000+ employees) negotiating Workspace/Cloud agreements and ensuring compliance with purchasing policy',
+      relevance: 'Controls vendor selection process, contract terms, and renewal negotiations for Google services; shapes adoption through approved vendors and terms.',
+      userJourney: 'Discovery (renewal cycle or new initiative) → Evaluation (RFP, security/legal review, compares Microsoft/AWS and other vendors) → Adoption (negotiates MSA/DPA/SLA, sets purchasing channels) → Usage pattern (ongoing vendor management and renewals).',
+      needsSolved: 'Standardize purchasing; reduce risk; secure favorable pricing; ensure SLAs and data processing terms; manage vendor performance.',
+      decisionFactors: 'Pricing and discount structure, SLA/uptime, data processing and residency terms, security certifications, exit clauses, support tiers, implementation partners.',
+      usagePattern: 'Quarterly: vendor performance reviews; annually: renewals and true-ups; ongoing: stakeholder alignment and compliance checks.',
+      preSelected: false,
+      attributes: [Array]
+    }
+  ],
+  finalRoute: 'enhanced_research'
+}
+[API] Generated title: Analyzing Google Landing Page Effectiveness
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'persona_selection',
+  hasPersonas: true,
+  personaCount: 10,
+  phase: 'context_confirmation',
+  totalDuration: 196317
+}
+[PersonaPipeline:pipeline_complete] Persona pipeline completed {
+  success: true,
+  method: 'orchestrator',
+  personaCount: 10,
+  totalDuration: 196317,
+  personas: [
+    {
+      role: 'Small Business Owner',
+      preSelected: true,
+      attributeCount: 14
+    },
+    {
+      role: 'E-commerce Store Owner',
+      preSelected: true,
+      attributeCount: 14
+    },
+    {
+      role: 'Marketing Manager',
+      preSelected: true,
+      attributeCount: 14
+    },
+    { role: 'IT Administrator', preSelected: true, attributeCount: 14 },
+    {
+      role: 'Computer Science Student',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'YouTube Content Creator',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Freelance Web Designer',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Mobile App Developer',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Chief Financial Officer',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Procurement Manager',
+      preSelected: false,
+      attributeCount: 14
+    }
+  ]
+}
+ POST /api/chat/agentic 200 in 3.3min (compile: 2ms, render: 3.3min)
+ GET /api/screenshot?url=https%3A%2F%2Fgoogle.com 200 in 600ms
+ ✓ Compiled in 84ms
+ ✓ Compiled in 28ms

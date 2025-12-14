@@ -86,6 +86,7 @@ export class IntelligentPersonaIdentifier {
       openAIApiKey: apiKey,
       modelName: 'gpt-5.2',
       temperature: 0.7,
+      maxTokens: 1500, // Limit response size for speed
     })
   }
 
@@ -126,10 +127,11 @@ ${researchAnalysis.userEcosystem?.decisionMakers?.length > 0
   : 'Identifying decision makers'}
 
 CRITICAL INSTRUCTIONS:
-1. Study the product category (payment/productivity/design/CRM/no-code) to apply correct patterns
-2. If research shows "71% small businesses", ensure 7/10 personas reflect this
-3. Include BOTH individual users (students, freelancers) AND enterprise roles
-4. Use SPECIFIC titles with context: "Small Business Owner - E-commerce" not just "Business Owner"
+1. Keep responses CONCISE - one line for relevance, needsSolved, etc.
+2. Study the product category to apply correct patterns
+3. Match research proportions (e.g., 71% small businesses = 7/10 personas)
+4. Use SPECIFIC titles: "Small Business Owner" not just "Business Owner"
+5. Keep descriptions SHORT: company type + size only
 
 PRIMARY PERSONA CRITERIA (mark 3-4 as preSelected=true):
 - Highest usage frequency or largest user segment
@@ -148,12 +150,12 @@ OUTPUT: Return valid JSON with this exact structure:
     {
       "role": "VP of Sales",
       "description": "Enterprise SaaS Company (2,000+ employees)",
-      "relevance": "Why this exact role needs this product",
-      "userJourney": "Discovery → Evaluation → Adoption → Usage pattern",
-      "needsSolved": "Specific problems addressed for this role",
-      "decisionFactors": "What drives their choice (price, features, support)",
-      "usagePattern": "Daily/Weekly/Monthly, Core features used",
-      "preSelected": true/false
+      "relevance": "Owns revenue pipeline and needs sales visibility",
+      "userJourney": "Evaluation → Trial → Purchase → Daily use",
+      "needsSolved": "Pipeline tracking, team performance, forecasting",
+      "decisionFactors": "ROI, integrations, team adoption",
+      "usagePattern": "Daily dashboards and reports",
+      "preSelected": true
     }
   ],
   "rationale": "Data-driven explanation matching research findings"

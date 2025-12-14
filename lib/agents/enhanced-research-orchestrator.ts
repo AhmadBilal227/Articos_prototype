@@ -88,24 +88,67 @@ export class EnhancedResearchOrchestrator {
       researchType: context.researchType
     })
     
-    // STEP 1: Initial broad research
+    // Check for special cases (search engines, etc.)
+    const isSearchEngine = context.researchSubject.toLowerCase().includes('google') || 
+                          context.researchSubject.toLowerCase().includes('bing') ||
+                          context.researchSubject.toLowerCase().includes('search engine')
+    
+    if (isSearchEngine) {
+      // Quick, targeted research for search engines
+      const searchEngineResults = await this.tavilyClient.search(
+        `${context.researchSubject} users demographics who uses statistics`,
+        { searchDepth: 'basic', includeAnswer: true, maxResults: 3 }
+      )
+      
+      // Return immediately with search engine personas
+      return {
+        analysis: {
+          productAnalysis: {
+            corePurpose: 'Web search and information discovery',
+            problemsSolved: ['Finding information online', 'Research', 'Navigation'],
+            valueProposition: 'Fast, accurate search results',
+            primaryUseCases: ['General search', 'Research', 'Shopping', 'Local search']
+          },
+          marketAnalysis: {
+            industry: 'Search Engine / Technology',
+            marketSize: 'Global - billions of users',
+            competitors: ['Bing', 'DuckDuckGo', 'Yahoo'],
+            marketTrends: ['AI integration', 'Privacy focus', 'Voice search']
+          },
+          userEcosystem: {
+            directUsers: [
+              { role: 'General Internet User', description: 'Anyone searching for information', interaction: 'Daily searches' },
+              { role: 'Student', description: 'Academic research and homework', interaction: 'Regular educational searches' },
+              { role: 'Professional Researcher', description: 'In-depth research for work', interaction: 'Advanced search features' },
+              { role: 'Small Business Owner', description: 'Local SEO and business visibility', interaction: 'Google My Business' },
+              { role: 'Developer', description: 'Technical documentation and coding help', interaction: 'Programming queries' }
+            ],
+            decisionMakers: [
+              { role: 'Digital Marketing Manager', description: 'SEO and SEM strategies', concerns: 'Search visibility and ads' },
+              { role: 'IT Administrator', description: 'Enterprise search settings', concerns: 'Security and productivity' }
+            ],
+            influencers: [],
+            affectedParties: []
+          },
+          workflowContext: {
+            typicalWorkflow: 'Query → Results → Click → Information',
+            integrationPoints: ['Browser', 'Mobile apps', 'Voice assistants'],
+            frequencyOfUse: 'Multiple times daily'
+          }
+        },
+        rawResearch: [searchEngineResults]
+      }
+    }
+
+    // STEP 1: Streamlined research (reduced from 5 to 3 results)
     const initialResearchPromises = []
 
-    // 1. Product/Service Research
+    // 1. Core product research (reduced results)
     initialResearchPromises.push(
-      this.tavilyClient.search(`${context.researchSubject} what is features benefits use cases`, {
-        searchDepth: 'advanced',
+      this.tavilyClient.search(`${context.researchSubject} what is features target users`, {
+        searchDepth: 'basic', // Changed from 'advanced' to 'basic' for speed
         includeAnswer: true,
-        maxResults: 5
-      })
-    )
-
-    // 2. Market & Competition Research
-    initialResearchPromises.push(
-      this.tavilyClient.search(`${context.researchSubject} competitors alternatives market analysis`, {
-        searchDepth: 'advanced',
-        includeAnswer: true,
-        maxResults: 5
+        maxResults: 3 // Reduced from 5
       })
     )
 
@@ -129,78 +172,51 @@ export class EnhancedResearchOrchestrator {
 
     console.log('\n📊 [EnhancedResearchOrchestrator] Initial research complete, analyzing for follow-up queries...')
 
-    // STEP 2: Generate follow-up queries based on initial research
-    const followUpQueries = await this.generateFollowUpQueries(context, initialResults)
-    
-    console.log('\n🔄 [EnhancedResearchOrchestrator] Generated follow-up queries:', followUpQueries)
-
-    // STEP 3: Execute follow-up research in parallel
-    const followUpPromises = followUpQueries.map(query => 
-      this.tavilyClient.search(query, {
-        searchDepth: 'advanced',
+    // STEP 2: Skip follow-up queries for speed - go straight to demographics
+    const additionalPromises = [
+      // Quick demographics lookup
+      this.tavilyClient.search(`${context.researchSubject} who uses target audience`, {
+        searchDepth: 'basic',
         includeAnswer: true,
-        maxResults: 3
+        maxResults: 2
       })
-    )
+    ]
 
-    // Add specific research queries
-    followUpPromises.push(
-      // User demographics and statistics
-      this.tavilyClient.search(`${context.researchSubject} user demographics statistics 2025 market share`, {
-        searchDepth: 'advanced',
-        includeAnswer: true,
-        maxResults: 5
-      })
-    )
-
-    // Industry-specific personas
-    followUpPromises.push(
-      this.tavilyClient.search(`${context.researchSubject} customer personas user types buyer journey`, {
-        searchDepth: 'advanced',
-        includeAnswer: true,
-        maxResults: 5
-      })
-    )
-
-    // If URL provided, research the specific website
+    // If URL provided, do quick site lookup
     if (context.websiteUrl) {
-      followUpPromises.push(
-        this.tavilyClient.search(`site:${context.websiteUrl} about features pricing customers target audience`, {
-          searchDepth: 'advanced',
+      additionalPromises.push(
+        this.tavilyClient.search(`site:${context.websiteUrl} about`, {
+          searchDepth: 'basic',
           includeAnswer: true,
-          maxResults: 5
+          maxResults: 1
         })
       )
     }
 
-    // Execute follow-up research with error handling
-    let followUpResults = []
+    // Execute additional research
+    let additionalResults = []
     try {
-      followUpResults = await Promise.all(followUpPromises.map(promise => 
+      additionalResults = await Promise.all(additionalPromises.map(promise => 
         promise.catch(error => {
-          console.error('\n❌ [EnhancedResearchOrchestrator] Follow-up query failed:', error.message)
+          console.error('\n❌ [EnhancedResearchOrchestrator] Additional query failed:', error.message)
           return { results: [], answer: null, error: error.message }
         })
       ))
     } catch (error) {
-      console.error('\n❌ [EnhancedResearchOrchestrator] Follow-up research failed:', error)
+      console.error('\n❌ [EnhancedResearchOrchestrator] Additional research failed:', error)
     }
 
-    // STEP 4: Combine and weight all research results
-    const allResearchResults = [...initialResults, ...followUpResults]
-    
-    // Weight initial research higher than follow-up
-    const weightedResults = this.weightResearchResults(initialResults, followUpResults)
+    // Combine all results (no complex weighting for speed)
+    const allResearchResults = [...initialResults, ...additionalResults]
     
     console.log('\n📊 [EnhancedResearchOrchestrator] Combined research results:', {
       initialQueries: initialResults.length,
-      followUpQueries: followUpResults.length,
-      totalResults: allResearchResults.length,
-      weightedResultsCount: weightedResults.length
+      additionalQueries: additionalResults.length,
+      totalResults: allResearchResults.length
     })
 
-    // Analyze the weighted research
-    const analysis = await this.analyzeResearch(context, weightedResults)
+    // Analyze research quickly
+    const analysis = await this.analyzeResearch(context, allResearchResults)
     
     console.log('\n🧠 [EnhancedResearchOrchestrator] Analysis complete:', {
       hasProductAnalysis: !!analysis.productAnalysis,

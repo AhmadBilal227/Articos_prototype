@@ -307,8 +307,15 @@ export function PersonaSelection({
                         <span className="text-xs font-medium">{persona.role}</span>
                       </div>
                       {persona.description && (
-                        <span className="text-[10px] text-muted-foreground ml-5">
-                          {persona.description}
+                        <span className="text-[10px] text-muted-foreground ml-5 leading-tight">
+                          {persona.description.split(/[,()]/)
+                            .filter(part => part.trim())
+                            .slice(0, 3)
+                            .map((part, i) => (
+                              <span key={i} className="block">
+                                {part.trim()}
+                              </span>
+                            ))}
                         </span>
                       )}
                     </div>
@@ -342,8 +349,15 @@ export function PersonaSelection({
                           <span className="text-xs font-medium">{persona.role}</span>
                         </div>
                         {persona.description && (
-                          <span className="text-[10px] text-muted-foreground ml-5">
-                            {persona.description}
+                          <span className="text-[10px] text-muted-foreground ml-5 leading-tight">
+                            {persona.description.split(/[,()]/)
+                              .filter(part => part.trim())
+                              .slice(0, 3)
+                              .map((part, i) => (
+                                <span key={i} className="block">
+                                  {part.trim()}
+                                </span>
+                              ))}
                           </span>
                         )}
                       </div>
