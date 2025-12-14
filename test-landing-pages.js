@@ -46,6 +46,36 @@ const TEST_CASES = [
       'Enterprise' // Large companies with in-house teams
     ],
     context: 'Primary: freelance web designers, Secondary: agencies, marketers, businesses'
+  },
+  {
+    name: 'Salesforce (Enterprise CRM)',
+    url: 'salesforce.com',
+    expectedKeyPersonas: [
+      'Sales Manager', // Core sales persona
+      'Customer Success Manager', // Service cloud user
+      'Marketing Manager', // Marketing cloud user
+      'IT Administrator', // System configuration
+      'VP Sales', // Executive decision maker
+      'Business Analyst', // Process optimization
+      'Developer', // Platform customization
+      'Enterprise Executive' // Large enterprise focus
+    ],
+    context: 'Mainly large enterprises (1000+ employees), tech-savvy professionals, aspirers/succeeders'
+  },
+  {
+    name: 'Figma (Design Tool)',
+    url: 'figma.com',
+    expectedKeyPersonas: [
+      'UI/UX Designer', // 75% consider it primary tool
+      'Product Designer', // Core user base
+      'Design Team Lead', // Team collaboration
+      'Product Manager', // Cross-functional user
+      'Developer', // Handoff and collaboration
+      'Design Agency', // Agency teams
+      'Freelance Designer', // Individual users
+      'Enterprise Design' // 95% of Fortune 500
+    ],
+    context: '13M active users, 65% under 35, used by Microsoft, Twitter, Dropbox'
   }
 ];
 

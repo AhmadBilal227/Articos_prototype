@@ -3,43 +3,58 @@ import { HumanMessage, SystemMessage } from '@langchain/core/messages'
 import { z } from 'zod'
 import type { ResearchContext } from './types'
 
-const INTELLIGENT_PERSONA_PROMPT = `You are an expert in user segmentation and persona development specializing in creating specific, actionable personas based on detailed product research.
+const INTELLIGENT_PERSONA_PROMPT = `You are an expert in user segmentation and persona development specializing in creating specific, actionable personas based on detailed product research and real market data.
 
-CRITICAL: Never use generic titles like "Stakeholder 1", "User Type", "Primary User", or "General User". Always create specific, role-based titles.
+CRITICAL RULES:
+1. ALWAYS use specific job titles or roles that real people have
+2. Base personas on actual user demographics and market research
+3. Consider company size distribution (solo → small → medium → enterprise)
+4. Include both decision makers AND hands-on users
+5. Match the actual user base proportions from research
 
-Your approach:
-1. Analyze the product's core purpose and value proposition
-2. Identify the specific industry/vertical and business model
-3. Map all stakeholders in the ecosystem with their specific roles
-4. Create personas with specific job titles and roles
-5. Score personas by importance (primary = most critical to success)
-6. Focus on actionable, specific personas that real people can identify with
+INDUSTRY-SPECIFIC PATTERNS (2025 Data):
 
-EXAMPLES OF GOOD PERSONA ROLES:
-- "UX Researcher" (not "Primary User")
-- "Product Manager" (not "Decision Maker") 
-- "Marketing Director" (not "Business User")
-- "Software Engineer" (not "Technical User")
-- "Customer Success Manager" (not "Support User")
-- "Sales Representative" (not "Sales User")
-- "Data Analyst" (not "Analytics User")
+PAYMENT/FINTECH (e.g., Stripe):
+- 71% small businesses, 87% e-commerce
+- Key: Startup Founders, E-commerce Developers, Small Business Owners, Platform Marketplace Owners
+- Include: CFO/Finance roles, DevOps Engineers, Mobile Developers
 
-EXAMPLES OF BAD PERSONA ROLES (NEVER USE):
-- "Stakeholder 1-10"
-- "Primary User" 
-- "Secondary User"
-- "General User"
-- "Main Visitor"
-- "Target Customer"
+PRODUCTIVITY/COLLABORATION (e.g., Notion):
+- Wide age range, 50% Fortune 500 + students
+- Key: Students, Knowledge Workers, Product Managers, Content Creators
+- Include: Team Leads, Startups, Creative Professionals
 
-For each persona, ensure:
-- Specific job title or role (e.g., "Senior UX Designer", "VP of Marketing")
-- Clear relevance to THIS specific product
-- Distinct needs and goals
-- Realistic usage patterns
-- Proper primary/secondary classification (3-4 primary, 6-7 secondary)
+NO-CODE/WEBSITE BUILDERS (e.g., Webflow):
+- Primary: Freelance designers
+- Key: Freelance Web Designers, Digital Agencies, Marketing Managers
+- Include: Small Business Owners, UX Designers
 
-Output exactly 10 personas with specific, meaningful role titles.`
+ENTERPRISE CRM (e.g., Salesforce):
+- Mainly large enterprises (1000+ employees)
+- Key: Sales Managers, Customer Success, IT Administrators
+- Include: VPs, Business Analysts, Developers
+
+DESIGN TOOLS (e.g., Figma):
+- 65% under 35, design professionals
+- Key: UI/UX Designers, Product Designers, Design Teams
+- Include: Product Managers, Developers, Agencies
+
+CRITICAL CONTEXT AWARENESS:
+- For SMALL BUSINESS focused: Include solopreneurs, freelancers, small team owners
+- For ENTERPRISE focused: Include executives, managers, administrators
+- For DEVELOPER tools: Include hobbyists, open source contributors, not just enterprise
+- For CREATIVE tools: Include individual creators, agencies, in-house teams
+
+PERSONA REQUIREMENTS:
+1. Create exactly 10 personas
+2. 3-4 PRIMARY (highest value/frequency users)
+3. 6-7 SECONDARY (important but less critical)
+4. Match research proportions (e.g., if 71% small business, 7/10 should reflect this)
+
+OUTPUT RULES:
+- Use SPECIFIC titles: "Freelance Graphic Designer" ✅ not "Creative Professional" ❌
+- Include company context: "Small Business Owner - Online Boutique" ✅
+- Be precise: "Computer Science Student" ✅ not "Student User" ❌`
 
 const IntelligentPersonaSchema = z.object({
   role: z.string().describe('Specific role title (not generic)'),
@@ -68,7 +83,7 @@ export class IntelligentPersonaIdentifier {
   constructor(apiKey: string) {
     this.model = new ChatOpenAI({
       openAIApiKey: apiKey,
-      modelName: 'gpt-4-turbo-preview',
+      modelName: 'gpt-5.2',
       temperature: 0.7,
     })
   }
@@ -86,60 +101,60 @@ export class IntelligentPersonaIdentifier {
       industry: researchAnalysis.marketAnalysis?.industry
     })
     
-    const prompt = `Based on this comprehensive analysis, create exactly 10 specific personas for ${context.researchSubject}. 
+    const prompt = `Create exactly 10 specific personas for ${context.researchSubject} based on comprehensive market research and real user data. 
 
-PRODUCT CONTEXT:
+PRODUCT ANALYSIS:
 - Core Purpose: ${researchAnalysis.productAnalysis?.corePurpose || 'Product analysis in progress'}
 - Problems Solved: ${researchAnalysis.productAnalysis?.problemsSolved?.join(', ') || 'Identifying problems'}
 - Value Proposition: ${researchAnalysis.productAnalysis?.valueProposition || 'Analyzing value proposition'}
 - Use Cases: ${researchAnalysis.productAnalysis?.primaryUseCases?.join(', ') || 'Identifying use cases'}
 
-MARKET & INDUSTRY:
+MARKET CONTEXT:
 - Industry: ${researchAnalysis.marketAnalysis?.industry || 'Industry analysis in progress'}
 - Competitors: ${researchAnalysis.marketAnalysis?.competitors?.join(', ') || 'Analyzing competition'}
-- Market Trends: ${researchAnalysis.marketAnalysis?.marketTrends?.join(', ') || 'Researching trends'}
+- Market Size/Focus: ${researchAnalysis.marketAnalysis?.marketSize || 'Analyzing market'}
+- Trends: ${researchAnalysis.marketAnalysis?.marketTrends?.join(', ') || 'Researching trends'}
 
-USER ECOSYSTEM RESEARCH:
+RESEARCH-BASED USER ECOSYSTEM:
 ${researchAnalysis.userEcosystem?.directUsers?.length > 0 
-  ? `Direct Users Identified:\n${researchAnalysis.userEcosystem.directUsers.map((u: any) => `- ${u.role}: ${u.description}`).join('\n')}`
-  : 'Direct users being analyzed'}
+  ? `Direct Users:\n${researchAnalysis.userEcosystem.directUsers.map((u: any) => `- ${u.role}: ${u.description}`).join('\n')}`
+  : 'Analyzing direct users'}
 
 ${researchAnalysis.userEcosystem?.decisionMakers?.length > 0 
   ? `\nDecision Makers:\n${researchAnalysis.userEcosystem.decisionMakers.map((d: any) => `- ${d.role}: ${d.description}`).join('\n')}`
-  : '\nDecision makers being identified'}
+  : 'Identifying decision makers'}
 
-PERSONA CREATION REQUIREMENTS:
-1. Create 10 SPECIFIC job titles/roles (never "Stakeholder", "User", "Visitor")
-2. Base roles on the research findings above
-3. Mark exactly 3-4 personas as preSelected=true (most critical to product success)
-4. Each persona must be a real, specific role someone would have
+CRITICAL INSTRUCTIONS:
+1. Study the product category (payment/productivity/design/CRM/no-code) to apply correct patterns
+2. If research shows "71% small businesses", ensure 7/10 personas reflect this
+3. Include BOTH individual users (students, freelancers) AND enterprise roles
+4. Use SPECIFIC titles with context: "Small Business Owner - E-commerce" not just "Business Owner"
 
-SCORING CRITERIA FOR PRIMARY PERSONAS (preSelected=true):
-- Direct product users with high usage frequency
-- Decision makers with budget/purchase authority  
-- Roles critical to product adoption/success
-- Users who drive conversion or key business metrics
+PRIMARY PERSONA CRITERIA (mark 3-4 as preSelected=true):
+- Highest usage frequency or largest user segment
+- Budget authority for purchasing decisions
+- Champions who drive adoption
+- Power users who extract most value
 
-PERSONA EXAMPLES FOR INSPIRATION (adapt to your specific product):
-- "Senior UX Designer" instead of "Design User"
-- "Marketing Operations Manager" instead of "Marketing User"  
-- "Software Engineering Manager" instead of "Technical User"
-- "VP of Sales" instead of "Sales Leader"
+REAL-WORLD EXAMPLES BY CATEGORY:
+Payment: "Startup Founder - B2B SaaS", "E-commerce Developer", "Small Business Owner - Online Retail"
+Productivity: "Computer Science Student", "Product Manager - Tech Startup", "Knowledge Worker - Consulting"
+Design: "Freelance UI Designer", "Design Team Lead - Agency", "Product Designer - Enterprise"
 
-OUTPUT FORMAT: Return valid JSON with exactly this structure:
+OUTPUT: Return valid JSON with this exact structure:
 {
   "personas": [
     {
-      "role": "Specific Job Title",
-      "relevance": "Why this role matters for this specific product",
-      "userJourney": "How they discover, evaluate, and use the product",
-      "needsSolved": "What problems the product solves for them",
-      "decisionFactors": "What influences their decisions",
-      "usagePattern": "How they interact with the product",
+      "role": "Specific Job Title with Context",
+      "relevance": "Why this exact role needs this product",
+      "userJourney": "Discovery → Evaluation → Adoption → Usage pattern",
+      "needsSolved": "Specific problems addressed for this role",
+      "decisionFactors": "What drives their choice (price, features, support)",
+      "usagePattern": "Daily/Weekly/Monthly, Core features used",
       "preSelected": true/false
     }
   ],
-  "rationale": "Explanation of persona selection and scoring logic"
+  "rationale": "Data-driven explanation matching research findings"
 }`
 
     try {

@@ -3432,3 +3432,177 @@ Received request: {
     { role: 'Product Manager', preSelected: true, attributeCount: 14 }
   ]
 }
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 80ms (compile: 12ms, render: 67ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:api_response] Response prepared {
+  responseType: "What's the URL of the landing page you'd like to test?",
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'awaiting_comprehensive_response',
+  totalDuration: 3075
+}
+ POST /api/chat/agentic 200 in 3.6s (compile: 514ms, render: 3.1s)
+Received request: {
+  message: 'articos.com',
+  sessionId: 'session-1765745539361-7dt7suh4k',
+  state: {
+    phase: 'awaiting_comprehensive_response',
+    context: {
+      researchSubject: 'landing page',
+      researchGoals: [Array],
+      currentUnderstanding: 'none',
+      keyQuestions: [],
+      constraints: [],
+      researchType: 'landing-page-url',
+      isContextComplete: false,
+      missingInfo: []
+    },
+    conversationHistory: [ [Object] ],
+    lastUserInput: 'I want to do Test a Landing Page',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'articos.com',
+  sessionId: 'session-1765745539361-7dt7suh4k',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context_followup] Proceeding after clarification {
+  input: 'articos.com',
+  finalContext: {
+    researchSubject: 'articos.com',
+    targetAudience: 'not specified',
+    researchGoals: [ 'Analyze landing page effectiveness', 'not specified' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [ 'not specified' ],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: [],
+    websiteUrl: 'https://articos.com'
+  }
+}
+[WebsiteAnalyzer] Starting comprehensive analysis for: articos.com
+[WebsiteAnalyzer] Attempting direct web scraping...
+[AdvancedWebScraper] Starting scrape for: https://articos.com
+[AdvancedWebScraper] Scrape completed: {
+  url: 'https://articos.com',
+  loadTime: 3351,
+  businessType: 'E-commerce',
+  industry: 'Finance',
+  features: 0,
+  ctas: 8
+}
+[WebsiteAnalyzer] Direct scraping successful: {
+  title: 'Evidence-First AI User Research and Testing - Articos',
+  industry: 'Finance',
+  businessType: 'E-commerce',
+  featuresCount: 0
+}
+[PersonaPipeline:agent_availability] Checking agent availability {
+  enhancedResearchOrchestrator: true,
+  intelligentPersonaIdentifier: true,
+  dynamicPersonaIdentifier: true,
+  websiteAnalyzer: true,
+  deepResearchAgent: true,
+  totalAvailableAgents: 5
+}
+[PersonaPipeline:route_selection] Selected AI route: enhanced_research {
+  selectedRoute: 'enhanced_research',
+  availableRoutes: [
+    'enhanced_research',
+    'intelligent_personas',
+    'dynamic_fallback',
+    'basic_fallback'
+  ],
+  reason: 'Enhanced research orchestrator available with valid context',
+  hasEnhancedResearch: true,
+  hasIntelligentPersonas: true,
+  hasDynamicFallback: true,
+  hasBasicFallback: true,
+  context: {
+    hasOpenAI: true,
+    hasTavily: true,
+    hasUrl: true,
+    researchSubject: 'https://articos.com'
+  }
+}
+[PersonaPipeline:route_attempt] Attempting enhanced_research route {
+  route: 'enhanced_research',
+  startTime: 1765745553911,
+  expectedCapabilities: [
+    'AI Research',
+    'Market Analysis',
+    'Competitive Intelligence',
+    'User Ecosystem Mapping'
+  ]
+}
+[Orchestrator] Updated research context: {
+  originalTitle: 'Evidence-First AI User Research and Testing - Arti...',
+  cleanTitle: 'Evidence-First AI User Research and Testing - Articos',
+  isValidTitle: true,
+  finalResearchSubject: 'Evidence-First AI User Research and Testing - Articos'
+}
+
+🔍 [EnhancedResearchOrchestrator] Starting multi-step research: {
+  researchSubject: 'Evidence-First AI User Research and Testing - Articos',
+  websiteUrl: 'https://articos.com',
+  researchGoals: [ 'Analyze landing page effectiveness', 'not specified' ],
+  researchType: 'landing-page-url'
+}
+
+📊 [EnhancedResearchOrchestrator] Initial research complete, analyzing for follow-up queries...
+
+🔄 [EnhancedResearchOrchestrator] Generated follow-up queries: [
+  'Articos AI user research platform "who is it for" UX researcher product manager designer',
+  'site:articos.com ("Product Manager" OR "UX Researcher" OR "Designer" OR "Growth" OR "Customer Insights" OR "Marketing") Articos',
+  '"Articos" ("case study" OR "customer story" OR testimonial) "user research" role title',
+  '"Articos" "synthetic users" use cases workflow "prototype" "concept testing" "usability testing"',
+  '"Articos" pricing plans team size "startup" "SMB" "enterprise" "mid-market"'
+]
+
+📊 [EnhancedResearchOrchestrator] Combined research results: {
+  initialQueries: 2,
+  followUpQueries: 8,
+  totalResults: 10,
+  weightedResultsCount: 10
+}

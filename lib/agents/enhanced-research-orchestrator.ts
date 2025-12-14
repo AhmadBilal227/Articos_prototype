@@ -67,7 +67,7 @@ export class EnhancedResearchOrchestrator {
   constructor(apiKey: string, tavilyApiKey: string) {
     this.model = new ChatOpenAI({
       openAIApiKey: apiKey,
-      modelName: 'gpt-4-turbo-preview',
+      modelName: 'gpt-5.2',
       temperature: 0.7,
     })
     this.tavilyClient = tavily({ 
@@ -81,18 +81,18 @@ export class EnhancedResearchOrchestrator {
     analysis: any
     rawResearch: any[]
   }> {
-    console.log('\n🔍 [EnhancedResearchOrchestrator] Starting parallel research:', {
+    console.log('\n🔍 [EnhancedResearchOrchestrator] Starting multi-step research:', {
       researchSubject: context.researchSubject,
       websiteUrl: context.websiteUrl,
       researchGoals: context.researchGoals,
       researchType: context.researchType
     })
     
-    // Conduct parallel research on multiple aspects
-    const researchPromises = []
+    // STEP 1: Initial broad research
+    const initialResearchPromises = []
 
     // 1. Product/Service Research
-    researchPromises.push(
+    initialResearchPromises.push(
       this.tavilyClient.search(`${context.researchSubject} what is features benefits use cases`, {
         searchDepth: 'advanced',
         includeAnswer: true,
@@ -101,7 +101,7 @@ export class EnhancedResearchOrchestrator {
     )
 
     // 2. Market & Competition Research
-    researchPromises.push(
+    initialResearchPromises.push(
       this.tavilyClient.search(`${context.researchSubject} competitors alternatives market analysis`, {
         searchDepth: 'advanced',
         includeAnswer: true,
@@ -109,41 +109,12 @@ export class EnhancedResearchOrchestrator {
       })
     )
 
-    // 3. User & Customer Research
-    researchPromises.push(
-      this.tavilyClient.search(`${context.researchSubject} users customers testimonials reviews who uses`, {
-        searchDepth: 'advanced',
-        includeAnswer: true,
-        maxResults: 5
-      })
-    )
-
-    // 4. Industry & Workflow Research
-    researchPromises.push(
-      this.tavilyClient.search(`${context.researchSubject} industry workflow integration how it works`, {
-        searchDepth: 'advanced',
-        includeAnswer: true,
-        maxResults: 5
-      })
-    )
-
-    // If URL provided, research the specific website
-    if (context.websiteUrl) {
-      researchPromises.push(
-        this.tavilyClient.search(`site:${context.websiteUrl} about features pricing customers`, {
-          searchDepth: 'advanced',
-          includeAnswer: true,
-          maxResults: 5
-        })
-      )
-    }
-
-    // Execute all research in parallel with error handling
-    let researchResults = []
+    // Execute initial research with error handling
+    let initialResults = []
     try {
-      researchResults = await Promise.all(researchPromises.map(promise => 
+      initialResults = await Promise.all(initialResearchPromises.map(promise => 
         promise.catch(error => {
-          console.error('\n❌ [EnhancedResearchOrchestrator] Research query failed:', {
+          console.error('\n❌ [EnhancedResearchOrchestrator] Initial research query failed:', {
             error: error.message,
             queryLength: context.researchSubject?.length,
             researchSubject: context.researchSubject
@@ -152,22 +123,84 @@ export class EnhancedResearchOrchestrator {
         })
       ))
     } catch (error) {
-      console.error('\n❌ [EnhancedResearchOrchestrator] All research queries failed:', error)
+      console.error('\n❌ [EnhancedResearchOrchestrator] Initial research failed:', error)
       throw error
     }
+
+    console.log('\n📊 [EnhancedResearchOrchestrator] Initial research complete, analyzing for follow-up queries...')
+
+    // STEP 2: Generate follow-up queries based on initial research
+    const followUpQueries = await this.generateFollowUpQueries(context, initialResults)
     
-    console.log('\n📊 [EnhancedResearchOrchestrator] Raw research results:', {
-      totalQueries: researchResults.length,
-      resultsPerQuery: researchResults.map((r, idx) => ({
-        queryIndex: idx,
-        resultsCount: r.results?.length || 0,
-        hasAnswer: !!r.answer,
-        answerSnippet: r.answer?.substring(0, 100) + '...'
-      }))
+    console.log('\n🔄 [EnhancedResearchOrchestrator] Generated follow-up queries:', followUpQueries)
+
+    // STEP 3: Execute follow-up research in parallel
+    const followUpPromises = followUpQueries.map(query => 
+      this.tavilyClient.search(query, {
+        searchDepth: 'advanced',
+        includeAnswer: true,
+        maxResults: 3
+      })
+    )
+
+    // Add specific research queries
+    followUpPromises.push(
+      // User demographics and statistics
+      this.tavilyClient.search(`${context.researchSubject} user demographics statistics 2025 market share`, {
+        searchDepth: 'advanced',
+        includeAnswer: true,
+        maxResults: 5
+      })
+    )
+
+    // Industry-specific personas
+    followUpPromises.push(
+      this.tavilyClient.search(`${context.researchSubject} customer personas user types buyer journey`, {
+        searchDepth: 'advanced',
+        includeAnswer: true,
+        maxResults: 5
+      })
+    )
+
+    // If URL provided, research the specific website
+    if (context.websiteUrl) {
+      followUpPromises.push(
+        this.tavilyClient.search(`site:${context.websiteUrl} about features pricing customers target audience`, {
+          searchDepth: 'advanced',
+          includeAnswer: true,
+          maxResults: 5
+        })
+      )
+    }
+
+    // Execute follow-up research with error handling
+    let followUpResults = []
+    try {
+      followUpResults = await Promise.all(followUpPromises.map(promise => 
+        promise.catch(error => {
+          console.error('\n❌ [EnhancedResearchOrchestrator] Follow-up query failed:', error.message)
+          return { results: [], answer: null, error: error.message }
+        })
+      ))
+    } catch (error) {
+      console.error('\n❌ [EnhancedResearchOrchestrator] Follow-up research failed:', error)
+    }
+
+    // STEP 4: Combine and weight all research results
+    const allResearchResults = [...initialResults, ...followUpResults]
+    
+    // Weight initial research higher than follow-up
+    const weightedResults = this.weightResearchResults(initialResults, followUpResults)
+    
+    console.log('\n📊 [EnhancedResearchOrchestrator] Combined research results:', {
+      initialQueries: initialResults.length,
+      followUpQueries: followUpResults.length,
+      totalResults: allResearchResults.length,
+      weightedResultsCount: weightedResults.length
     })
 
-    // Analyze the combined research
-    const analysis = await this.analyzeResearch(context, researchResults)
+    // Analyze the weighted research
+    const analysis = await this.analyzeResearch(context, weightedResults)
     
     console.log('\n🧠 [EnhancedResearchOrchestrator] Analysis complete:', {
       hasProductAnalysis: !!analysis.productAnalysis,
@@ -181,8 +214,85 @@ export class EnhancedResearchOrchestrator {
 
     return {
       analysis,
-      rawResearch: researchResults
+      rawResearch: allResearchResults
     }
+  }
+
+  private async generateFollowUpQueries(
+    context: ResearchContext, 
+    initialResults: any[]
+  ): Promise<string[]> {
+    try {
+      // Extract key insights from initial research
+      const combinedAnswers = initialResults
+        .filter(r => r.answer)
+        .map(r => r.answer)
+        .join('\n')
+      
+      const prompt = `Based on initial research about ${context.researchSubject}, generate 3-5 specific follow-up search queries to identify:
+      
+1. Specific user roles and job titles who use this product
+2. Market segments and company sizes
+3. Use cases and workflows
+4. Pain points and needs addressed
+5. Decision-making factors
+
+Initial research findings:
+${combinedAnswers.substring(0, 1000)}...
+
+Generate focused queries that will help identify specific personas. Return as a JSON array of strings.`
+
+      const response = await this.model.invoke([
+        new SystemMessage('You are a research query generator. Generate specific, targeted search queries.'),
+        new HumanMessage(prompt)
+      ])
+
+      const content = response.content.toString()
+      const jsonMatch = content.match(/\[[\s\S]*\]/)
+      
+      if (jsonMatch) {
+        const queries = JSON.parse(jsonMatch[0])
+        return queries.slice(0, 5) // Limit to 5 queries
+      }
+    } catch (error) {
+      console.error('[EnhancedResearchOrchestrator] Failed to generate follow-up queries:', error)
+    }
+
+    // Fallback queries
+    return [
+      `${context.researchSubject} small business vs enterprise users`,
+      `${context.researchSubject} job roles titles who uses`,
+      `${context.researchSubject} customer success stories case studies`
+    ]
+  }
+
+  private weightResearchResults(initialResults: any[], followUpResults: any[]): any[] {
+    // Weight initial results 2x more than follow-up
+    const weighted = []
+    
+    // Add initial results with higher weight
+    initialResults.forEach(result => {
+      if (result.answer || result.results?.length > 0) {
+        weighted.push({
+          ...result,
+          weight: 2,
+          source: 'initial'
+        })
+      }
+    })
+    
+    // Add follow-up results with standard weight
+    followUpResults.forEach(result => {
+      if (result.answer || result.results?.length > 0) {
+        weighted.push({
+          ...result,
+          weight: 1,
+          source: 'followup'
+        })
+      }
+    })
+    
+    return weighted
   }
 
   private async analyzeResearch(
