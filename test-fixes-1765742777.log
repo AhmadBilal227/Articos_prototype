@@ -7600,3 +7600,447 @@ Received request: {
  GET /api/screenshot?url=https%3A%2F%2Fgoogle.com 200 in 600ms
  ✓ Compiled in 84ms
  ✓ Compiled in 28ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 211ms (compile: 78ms, render: 133ms)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+Intent classification error: Error [ZodError]: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "extractedInfo",
+      "targetAudience"
+    ],
+    "message": "Invalid input: expected string, received null"
+  }
+]
+    at IntentClassifierAgent.classifyIntent (lib/agents/intent-classifier.ts:75:46)
+    at async ConversationOrchestrator.processMessage (lib/agents/orchestrator.ts:450:30)
+    at async POST (app/api/chat/agentic/route.ts:78:43)
+  73 |
+  74 |       const parsed = JSON.parse(jsonMatch[0])
+> 75 |       const validated = IntentResponseSchema.parse(parsed)
+     |                                              ^
+  76 |
+  77 |       return {
+  78 |         intent: validated.intent,
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'What’s the URL of the landing page you’d like to test, and what’s the main goal of the page (e.g., sign-ups, purchases, demo requests)?',
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'awaiting_comprehensive_response',
+  totalDuration: 3289
+}
+ POST /api/chat/agentic 200 in 3.7s (compile: 398ms, render: 3.3s)
+Received request: {
+  message: 'articos.com',
+  sessionId: 'session-1765748764270-k2kh7xsds',
+  state: {
+    phase: 'awaiting_comprehensive_response',
+    context: {
+      researchGoals: [Array],
+      currentUnderstanding: 'none',
+      keyQuestions: [],
+      constraints: [],
+      researchType: 'landing-page-url',
+      isContextComplete: false,
+      missingInfo: []
+    },
+    conversationHistory: [ [Object] ],
+    lastUserInput: 'I want to do Test a Landing Page',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'articos.com',
+  sessionId: 'session-1765748764270-k2kh7xsds',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context_followup] Proceeding after clarification {
+  input: 'articos.com',
+  finalContext: {
+    researchSubject: 'articos.com (website)',
+    targetAudience: 'Not specified',
+    researchGoals: [ 'Analyze landing page effectiveness' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: [],
+    websiteUrl: 'https://articos.com'
+  }
+}
+[WebsiteAnalyzer] Starting comprehensive analysis for: articos.com
+[WebsiteAnalyzer] Attempting direct web scraping...
+[AdvancedWebScraper] Starting scrape for: https://articos.com
+[AdvancedWebScraper] Scrape completed: {
+  url: 'https://articos.com',
+  loadTime: 3455,
+  businessType: 'E-commerce',
+  industry: 'Finance',
+  features: 0,
+  ctas: 8
+}
+[WebsiteAnalyzer] Direct scraping successful: {
+  title: 'Evidence-First AI User Research and Testing - Articos',
+  industry: 'Finance',
+  businessType: 'E-commerce',
+  featuresCount: 0
+}
+[PersonaPipeline:agent_availability] Checking agent availability {
+  enhancedResearchOrchestrator: true,
+  intelligentPersonaIdentifier: true,
+  dynamicPersonaIdentifier: true,
+  websiteAnalyzer: true,
+  deepResearchAgent: true,
+  totalAvailableAgents: 5
+}
+[PersonaPipeline:route_selection] Selected AI route: enhanced_research {
+  selectedRoute: 'enhanced_research',
+  availableRoutes: [
+    'enhanced_research',
+    'intelligent_personas',
+    'dynamic_fallback',
+    'basic_fallback'
+  ],
+  reason: 'Enhanced research orchestrator available with valid context',
+  hasEnhancedResearch: true,
+  hasIntelligentPersonas: true,
+  hasDynamicFallback: true,
+  hasBasicFallback: true,
+  context: {
+    hasOpenAI: true,
+    hasTavily: true,
+    hasUrl: true,
+    researchSubject: 'https://articos.com'
+  }
+}
+[PersonaPipeline:route_attempt] Attempting enhanced_research route {
+  route: 'enhanced_research',
+  startTime: 1765748776519,
+  expectedCapabilities: [
+    'AI Research',
+    'Market Analysis',
+    'Competitive Intelligence',
+    'User Ecosystem Mapping'
+  ]
+}
+[Orchestrator] Updated research context: {
+  originalTitle: 'Evidence-First AI User Research and Testing - Arti...',
+  cleanTitle: 'Evidence-First AI User Research and Testing - Articos',
+  isValidTitle: true,
+  finalResearchSubject: 'Evidence-First AI User Research and Testing - Articos'
+}
+
+🔍 [EnhancedResearchOrchestrator] Starting multi-step research: {
+  researchSubject: 'Evidence-First AI User Research and Testing - Articos',
+  websiteUrl: 'https://articos.com',
+  researchGoals: [ 'Analyze landing page effectiveness' ],
+  researchType: 'landing-page-url'
+}
+
+📊 [EnhancedResearchOrchestrator] Initial research complete, analyzing for follow-up queries...
+ ✓ Compiled in 69ms
+
+📊 [EnhancedResearchOrchestrator] Combined research results: { initialQueries: 1, additionalQueries: 2, totalResults: 3 }
+ ✓ Compiled in 29ms
+ ✓ Compiled in 54ms
+ ✓ Compiled in 70ms
+ ✓ Compiled in 27ms
+
+🧠 [EnhancedResearchOrchestrator] Analysis complete: {
+  hasProductAnalysis: true,
+  hasMarketAnalysis: true,
+  hasUserEcosystem: true,
+  directUsersCount: 0,
+  decisionMakersCount: 0,
+  industry: 'To be determined',
+  corePurpose: 'Evidence-First AI User Research and Testing - Articos - Product/Service'
+}
+
+🎯 [IntelligentPersonaIdentifier] Starting persona generation with analysis: {
+  researchSubject: 'Evidence-First AI User Research and Testing - Articos',
+  hasProductAnalysis: true,
+  hasMarketAnalysis: true,
+  hasUserEcosystem: true,
+  corePurpose: 'Evidence-First AI User Research and Testing - Articos - Product/Service',
+  industry: 'To be determined'
+}
+ ✓ Compiled in 67ms
+
+✅ [IntelligentPersonaIdentifier] Generated personas: {
+  count: 10,
+  personas: [
+    {
+      role: 'Head of Product',
+      preSelected: true,
+      relevance: 'Owns product outcomes and needs evidence-backed user insights to prioritize roadmap....'
+    },
+    {
+      role: 'UX Researcher',
+      preSelected: true,
+      relevance: 'Runs continuous research and needs faster recruitment, analysis, and defensible findings....'
+    },
+    {
+      role: 'UX Designer',
+      preSelected: true,
+      relevance: 'Iterates UI quickly and needs lightweight testing to validate designs before dev....'
+    },
+    {
+      role: 'Founder',
+      preSelected: true,
+      relevance: 'Needs proof of product-market fit and clear evidence to choose what to build next....'
+    },
+    {
+      role: 'Marketing Manager',
+      preSelected: false,
+      relevance: 'Optimizes acquisition funnels and needs evidence on messaging and landing-page performance....'
+    },
+    {
+      role: 'Product Marketing Manager',
+      preSelected: false,
+      relevance: 'Owns positioning and needs defensible customer evidence for narratives and launches....'
+    },
+    {
+      role: 'Customer Success Manager',
+      preSelected: false,
+      relevance: 'Needs to understand user friction to reduce churn and improve onboarding outcomes....'
+    },
+    {
+      role: 'Product Analyst',
+      preSelected: false,
+      relevance: 'Triangulates quant + qual and needs a faster path from data to user-validated hypotheses....'
+    },
+    {
+      role: 'UX Writer',
+      preSelected: false,
+      relevance: 'Validates microcopy and flows and needs evidence that language improves comprehension and trust....'
+    },
+    {
+      role: 'Research Operations Manager',
+      preSelected: false,
+      relevance: 'Standardizes research practice and needs governance, repeatability, and audit-ready evidence....'
+    }
+  ],
+  rationale: 'Personas reflect the dominant buyer/user mix in AI user research/testing: majority SMB and mid-market product teams (7/10 across startups, e-commerce, and small SaaS) where speed-to-insight and budget...'
+}
+[PersonaPipeline:route_success] enhanced_research route succeeded {
+  route: 'enhanced_research',
+  duration: 83969,
+  personaCount: 10,
+  hasRationale: true,
+  primaryPersonas: [ 'Head of Product', 'UX Researcher', 'UX Designer', 'Founder' ]
+}
+[Orchestrator] Intelligent personas generated: {
+  count: 10,
+  primaryPersonas: [ 'Head of Product', 'UX Researcher', 'UX Designer', 'Founder' ]
+}
+[PersonaPipeline:persona_generation_complete] Persona generation pipeline completed {
+  finalRoute: 'enhanced_research',
+  success: true,
+  personaCount: 10,
+  routesTried: 3
+}
+[Orchestrator] URL submission - Generated personas: {
+  hasResult: true,
+  hasPersonas: true,
+  count: 10,
+  personas: [
+    {
+      role: 'Head of Product',
+      description: 'B2B SaaS Startup (20-80 employees)',
+      relevance: 'Owns product outcomes and needs evidence-backed user insights to prioritize roadmap.',
+      userJourney: 'Problem framing → Study setup → Synthesis → Roadmap decisions',
+      needsSolved: 'Rapid discovery, prioritization evidence, usability risk reduction',
+      decisionFactors: 'Insight quality, speed, tool integrations, stakeholder trust',
+      usagePattern: 'Weekly research cycles; heavy use around launches',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'UX Researcher',
+      description: 'Consumer App Scale-up (80-300 employees)',
+      relevance: 'Runs continuous research and needs faster recruitment, analysis, and defensible findings.',
+      userJourney: 'Recruit → Moderate/unmoderate tests → Analyze → Share repository',
+      needsSolved: 'Participant ops, analysis acceleration, insight traceability',
+      decisionFactors: 'Method support, rigor/validity, collaboration, governance',
+      usagePattern: 'Daily during active studies; recurring reporting',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'UX Designer',
+      description: 'E-commerce Brand (10-50 employees)',
+      relevance: 'Iterates UI quickly and needs lightweight testing to validate designs before dev.',
+      userJourney: 'Prototype → Test → Iterate → Handoff',
+      needsSolved: 'Usability feedback, conversion lift, design confidence',
+      decisionFactors: 'Ease of setup, prototype support, actionable outputs',
+      usagePattern: 'Ad-hoc tests per feature/design sprint',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'Founder',
+      description: 'Bootstrapped SaaS (1-10 employees)',
+      relevance: 'Needs proof of product-market fit and clear evidence to choose what to build next.',
+      userJourney: 'Hypothesis → Customer interviews/tests → Learnings → Build/iterate',
+      needsSolved: 'PMF validation, messaging clarity, churn reduction drivers',
+      decisionFactors: 'Price, time-to-insight, simplicity, credibility of results',
+      usagePattern: 'Burst usage around pivots, launches, fundraising',
+      preSelected: true,
+      attributes: [Array]
+    },
+    {
+      role: 'Marketing Manager',
+      description: 'DTC E-commerce Company (10-50 employees)',
+      relevance: 'Optimizes acquisition funnels and needs evidence on messaging and landing-page performance.',
+      userJourney: 'Concepts → Message tests → Landing experiments → Reporting',
+      needsSolved: 'Message validation, conversion insights, audience understanding',
+      decisionFactors: 'Speed, audience targeting, shareable outputs, cost',
+      usagePattern: 'Campaign-based, monthly testing cadence',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Product Marketing Manager',
+      description: 'B2B SaaS Company (200-1,000 employees)',
+      relevance: 'Owns positioning and needs defensible customer evidence for narratives and launches.',
+      userJourney: 'Research brief → Message testing → Synthesis → Enablement',
+      needsSolved: 'Positioning proof, persona refinement, launch readiness',
+      decisionFactors: 'Insight credibility, stakeholder-ready artifacts, compliance',
+      usagePattern: 'Quarterly planning and launch cycles',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Customer Success Manager',
+      description: 'SaaS Company (50-200 employees)',
+      relevance: 'Needs to understand user friction to reduce churn and improve onboarding outcomes.',
+      userJourney: 'Feedback capture → Issue validation → Recommendations → Follow-up',
+      needsSolved: 'Churn drivers, onboarding friction, feature adoption blockers',
+      decisionFactors: 'Ease of sharing, linkage to customer segments, speed',
+      usagePattern: 'Weekly insights reviews; escalations during churn spikes',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Product Analyst',
+      description: 'Mobile App Company (50-200 employees)',
+      relevance: 'Triangulates quant + qual and needs a faster path from data to user-validated hypotheses.',
+      userJourney: 'Data signal → Hypothesis → Test → Insight report',
+      needsSolved: 'Experiment targeting, root-cause validation, prioritization support',
+      decisionFactors: 'Data integrations, methodological clarity, reproducibility',
+      usagePattern: 'Weekly deep-dives; heavy around KPI dips',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'UX Writer',
+      description: 'Fintech Company (200-1,000 employees)',
+      relevance: 'Validates microcopy and flows and needs evidence that language improves comprehension and trust.',
+      userJourney: 'Draft → Comprehension test → Iterate → Release',
+      needsSolved: 'Clarity testing, tone validation, error-state comprehension',
+      decisionFactors: 'Test templates, segmentation, stakeholder-friendly outputs',
+      usagePattern: 'Per feature release; frequent lightweight tests',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Research Operations Manager',
+      description: 'Enterprise Software Company (1,000+ employees)',
+      relevance: 'Standardizes research practice and needs governance, repeatability, and audit-ready evidence.',
+      userJourney: 'Vendor eval → Rollout → Governance → Ongoing enablement',
+      needsSolved: 'Compliance, participant management, repository consistency',
+      decisionFactors: 'Security, admin controls, scalability, procurement fit',
+      usagePattern: 'Ongoing administration; periodic audits and training',
+      preSelected: false,
+      attributes: [Array]
+    }
+  ],
+  finalRoute: 'enhanced_research'
+}
+[API] Generated title: Analyzing Articos Landing Page Effectiveness
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'persona_selection',
+  hasPersonas: true,
+  personaCount: 10,
+  phase: 'context_confirmation',
+  totalDuration: 126369
+}
+[PersonaPipeline:pipeline_complete] Persona pipeline completed {
+  success: true,
+  method: 'orchestrator',
+  personaCount: 10,
+  totalDuration: 126369,
+  personas: [
+    { role: 'Head of Product', preSelected: true, attributeCount: 14 },
+    { role: 'UX Researcher', preSelected: true, attributeCount: 14 },
+    { role: 'UX Designer', preSelected: true, attributeCount: 14 },
+    { role: 'Founder', preSelected: true, attributeCount: 14 },
+    {
+      role: 'Marketing Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Product Marketing Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Customer Success Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    { role: 'Product Analyst', preSelected: false, attributeCount: 14 },
+    { role: 'UX Writer', preSelected: false, attributeCount: 14 },
+    {
+      role: 'Research Operations Manager',
+      preSelected: false,
+      attributeCount: 14
+    }
+  ]
+}
+ POST /api/chat/agentic 200 in 2.1min (compile: 1406µs, render: 2.1min)
+ GET /api/screenshot?url=https%3A%2F%2Farticos.com 200 in 527ms
+ ✓ Compiled in 28ms
+ ✓ Compiled in 64ms

@@ -60,6 +60,7 @@ const IntelligentPersonaSchema = z.object({
   role: z.string().describe('Specific role title only (e.g. "VP of Sales", "Product Manager")'),
   description: z.string().describe('Context and company type (e.g. "Enterprise SaaS Company (2,000+ employees)")'),
   relevance: z.string().describe('Why this persona matters for this specific product'),
+  summary: z.string().describe('Two-line summary: Line 1: What they do. Line 2: Their main goal with this product.'),
   userJourney: z.string().describe('Their journey with the product'),
   needsSolved: z.string().describe('What problems/needs the product addresses for them'),
   decisionFactors: z.string().describe('What influences their decisions'),
@@ -132,6 +133,9 @@ CRITICAL INSTRUCTIONS:
 3. Match research proportions (e.g., 71% small businesses = 7/10 personas)
 4. Use SPECIFIC titles: "Small Business Owner" not just "Business Owner"
 5. Keep descriptions SHORT: company type + size only
+6. Summary MUST be exactly 2 sentences - no more, no less
+7. First sentence: What they do/their role
+8. Second sentence: What they need from this product
 
 PRIMARY PERSONA CRITERIA (mark 3-4 as preSelected=true):
 - Highest usage frequency or largest user segment
@@ -151,6 +155,7 @@ OUTPUT: Return valid JSON with this exact structure:
       "role": "VP of Sales",
       "description": "Enterprise SaaS Company (2,000+ employees)",
       "relevance": "Owns revenue pipeline and needs sales visibility",
+      "summary": "Leads sales teams and drives revenue growth in enterprise tech. Needs real-time pipeline visibility and accurate forecasting.",
       "userJourney": "Evaluation → Trial → Purchase → Daily use",
       "needsSolved": "Pipeline tracking, team performance, forecasting",
       "decisionFactors": "ROI, integrations, team adoption",
@@ -161,7 +166,10 @@ OUTPUT: Return valid JSON with this exact structure:
   "rationale": "Data-driven explanation matching research findings"
 }
 
-IMPORTANT: Split the role and description - role is ONLY the job title, description contains company size/type/context`
+IMPORTANT: 
+- Role is ONLY the job title
+- Description contains company context
+- Summary is EXACTLY 2 sentences: what they do + their main goal`
 
     try {
       const response = await this.model.invoke([
@@ -219,26 +227,26 @@ IMPORTANT: Split the role and description - role is ONLY the job title, descript
   private getDefaultAttributes() {
     return [
       // Core attributes (always included, marked as isCore)
-      { id: 'age', name: 'Age Range', description: 'Typical age bracket for this persona', selected: true, isCore: true },
-      { id: 'income', name: 'Income Level', description: 'Salary range or budget authority', selected: true, isCore: true },
-      { id: 'name', name: 'Persona Name', description: 'A fictional name to humanize the persona', selected: true, isCore: true },
-      { id: 'story', name: 'User Story', description: 'As a [role], I want [goal] so that [benefit]', selected: true, isCore: true },
+      { id: 'age', name: 'Age Range', description: 'Typical age bracket', selected: true, isCore: true },
+      { id: 'income', name: 'Budget Authority', description: 'Spending power', selected: true, isCore: true },
+      { id: 'name', name: 'Persona Name', description: 'Example name', selected: true, isCore: true },
+      { id: 'story', name: 'User Story', description: 'Their main goal', selected: true, isCore: true },
       
       // Primary attributes (pre-selected)
-      { id: 'demographics', name: 'Demographics', description: 'Location, education, company size, industry', selected: true, importance: 'high' },
-      { id: 'personality', name: 'Personality Traits', description: 'Work style, decision-making approach, tech-savviness', selected: true },
-      { id: 'day-in-life', name: 'Day in Life', description: 'Typical workday, meetings, tools used, workflows', selected: true },
-      { id: 'goals', name: 'Goals & Objectives', description: 'Career goals, KPIs, success metrics', selected: true, importance: 'high' },
-      { id: 'needs', name: 'Product Needs', description: 'Must-have features, integration requirements', selected: true, importance: 'high' },
-      { id: 'pains', name: 'Pain Points', description: 'Current frustrations, inefficiencies, blockers', selected: true, importance: 'high' },
+      { id: 'demographics', name: 'Background', description: 'Location, education, company', selected: true, importance: 'high' },
+      { id: 'personality', name: 'Work Style', description: 'How they approach work', selected: true },
+      { id: 'day-in-life', name: 'Typical Day', description: 'Daily activities and tools', selected: true },
+      { id: 'goals', name: 'Goals', description: 'What they want to achieve', selected: true, importance: 'high' },
+      { id: 'needs', name: 'Must-Haves', description: 'Essential features they need', selected: true, importance: 'high' },
+      { id: 'pains', name: 'Frustrations', description: 'Current problems they face', selected: true, importance: 'high' },
       
       // Secondary attributes (optional)
-      { id: 'tech-stack', name: 'Tech Stack', description: 'Current tools, software, platforms used', selected: false },
-      { id: 'decision-process', name: 'Decision Process', description: 'How they evaluate and choose solutions', selected: false },
-      { id: 'influences', name: 'Influences', description: 'What/who influences their decisions', selected: false },
-      { id: 'objections', name: 'Common Objections', description: 'Typical concerns or hesitations', selected: false },
-      { id: 'quotes', name: 'Quotes & Language', description: 'How they describe their needs in their own words', selected: false },
-      { id: 'metrics', name: 'Success Metrics', description: 'How they measure success with the product', selected: false }
+      { id: 'tech-stack', name: 'Current Tools', description: 'Software they use now', selected: false },
+      { id: 'decision-process', name: 'How They Buy', description: 'Decision-making process', selected: false },
+      { id: 'influences', name: 'Influencers', description: 'Who affects their choices', selected: false },
+      { id: 'objections', name: 'Concerns', description: 'Common hesitations', selected: false },
+      { id: 'quotes', name: 'In Their Words', description: 'How they talk about needs', selected: false },
+      { id: 'metrics', name: 'Success Measures', description: 'How they track success', selected: false }
     ]
   }
 
@@ -282,6 +290,7 @@ IMPORTANT: Split the role and description - role is ONLY the job title, descript
         personas.push({
           role: this.ensureSpecificRole(roleTitle, 'User'),
           description: context || user.description || 'Professional user',
+          summary: `${user.role} responsible for daily operations. Needs efficient tools to streamline their workflow.`,
           relevance: user.description,
           userJourney: 'Direct product usage and interaction',
           needsSolved: 'Core functionality and efficiency needs',
@@ -299,6 +308,7 @@ IMPORTANT: Split the role and description - role is ONLY the job title, descript
           personas.push({
             role: this.ensureSpecificRole(roleTitle, 'Manager'),
             description: context || dm.description || 'Enterprise decision maker',
+            summary: `Evaluates and approves technology investments. Focuses on ROI and alignment with business goals.`,
             relevance: dm.description,
             userJourney: 'Evaluation, approval, and purchase decision',
             needsSolved: 'Business value, ROI, and strategic alignment',
@@ -321,6 +331,9 @@ IMPORTANT: Split the role and description - role is ONLY the job title, descript
         personas.push({
           role: this.ensureSpecificRole(roleTitle, 'Professional'),
           description: context || party.description || 'Industry professional',
+          summary: party.influence 
+            ? `Advises on technology selection and best practices. Influences purchasing decisions through expertise.`
+            : `Works with the product as part of their workflow. Needs seamless integration with existing tools.`,
           relevance: party.description,
           userJourney: party.influence ? 'Advisory and recommendation' : 'Integration and workflow',
           needsSolved: party.influence ? 'Best solutions for stakeholders' : 'Smooth workflow integration',
@@ -344,6 +357,7 @@ IMPORTANT: Split the role and description - role is ONLY the job title, descript
         personas.push({
           role: `Domain Expert`,
           description: 'Industry-specific consultant',
+          summary: `Provides specialized knowledge and best practices. Helps organizations implement industry standards.`,
           relevance: 'Subject matter expertise relevant to the product domain',
           userJourney: 'Consultative engagement and evaluation',
           needsSolved: 'Industry-specific requirements and standards',
@@ -392,22 +406,88 @@ IMPORTANT: Split the role and description - role is ONLY the job title, descript
     
     if (domain.includes('testing') || domain.includes('research') || domain.includes('ux')) {
       return [
-        { role: 'UX Researcher', description: 'Enterprise software company', relevance: 'Conducts user research and usability testing', userJourney: 'Research planning to insight delivery', needsSolved: 'Efficient user research and data collection', decisionFactors: 'Research quality and participant management', usagePattern: 'Regular research project usage', preSelected: false, attributes: this.getDefaultAttributes() },
-        { role: 'Product Designer', description: 'Digital agency', relevance: 'Designs user experiences and interfaces', userJourney: 'Design process and user validation', needsSolved: 'User feedback and design validation', decisionFactors: 'Design iteration speed and user insights', usagePattern: 'Design validation and testing', preSelected: false, attributes: this.getDefaultAttributes() }
+        { 
+          role: 'UX Researcher', 
+          description: 'Enterprise software company', 
+          summary: 'Plans and conducts user research studies. Needs tools to gather insights and validate decisions.',
+          relevance: 'Conducts user research and usability testing', 
+          userJourney: 'Research planning to insight delivery', 
+          needsSolved: 'Efficient user research and data collection', 
+          decisionFactors: 'Research quality and participant management', 
+          usagePattern: 'Regular research project usage', 
+          preSelected: false, 
+          attributes: this.getDefaultAttributes() 
+        },
+        { 
+          role: 'Product Designer', 
+          description: 'Digital agency', 
+          summary: 'Creates user interfaces and experiences. Requires feedback tools to validate design decisions.',
+          relevance: 'Designs user experiences and interfaces', 
+          userJourney: 'Design process and user validation', 
+          needsSolved: 'User feedback and design validation', 
+          decisionFactors: 'Design iteration speed and user insights', 
+          usagePattern: 'Design validation and testing', 
+          preSelected: false, 
+          attributes: this.getDefaultAttributes() 
+        }
       ]
     }
     
     if (domain.includes('marketing') || domain.includes('analytics')) {
       return [
-        { role: 'Marketing Manager', description: 'B2B Tech Company (200-1000 employees)', relevance: 'Manages marketing campaigns and strategies', userJourney: 'Campaign planning to performance analysis', needsSolved: 'Marketing effectiveness and ROI tracking', decisionFactors: 'Data accuracy and actionable insights', usagePattern: 'Campaign monitoring and optimization', preSelected: false, attributes: this.getDefaultAttributes() },
-        { role: 'Growth Analyst', description: 'E-commerce startup', relevance: 'Analyzes user behavior and growth metrics', userJourney: 'Data analysis to growth recommendations', needsSolved: 'User behavior insights and growth opportunities', decisionFactors: 'Data depth and analytical capabilities', usagePattern: 'Regular analysis and reporting', preSelected: false, attributes: this.getDefaultAttributes() }
+        { 
+          role: 'Marketing Manager', 
+          description: 'B2B Tech Company (200-1000 employees)', 
+          summary: 'Leads marketing campaigns and brand strategy. Needs tools to track performance and optimize ROI.',
+          relevance: 'Manages marketing campaigns and strategies', 
+          userJourney: 'Campaign planning to performance analysis', 
+          needsSolved: 'Marketing effectiveness and ROI tracking', 
+          decisionFactors: 'Data accuracy and actionable insights', 
+          usagePattern: 'Campaign monitoring and optimization', 
+          preSelected: false, 
+          attributes: this.getDefaultAttributes() 
+        },
+        { 
+          role: 'Growth Analyst', 
+          description: 'E-commerce startup', 
+          summary: 'Analyzes user data to drive growth. Requires insights to identify opportunities and optimize conversions.',
+          relevance: 'Analyzes user behavior and growth metrics', 
+          userJourney: 'Data analysis to growth recommendations', 
+          needsSolved: 'User behavior insights and growth opportunities', 
+          decisionFactors: 'Data depth and analytical capabilities', 
+          usagePattern: 'Regular analysis and reporting', 
+          preSelected: false, 
+          attributes: this.getDefaultAttributes() 
+        }
       ]
     }
     
     // Default personas for general business tools
     return [
-      { role: 'Business Operations Manager', description: 'Mid-market company (100-500 employees)', relevance: 'Manages business operations and processes', userJourney: 'Process evaluation to implementation', needsSolved: 'Operational efficiency and process improvement', decisionFactors: 'ROI and operational impact', usagePattern: 'Strategic implementation and monitoring', preSelected: false, attributes: this.getDefaultAttributes() },
-      { role: 'Team Coordinator', description: 'Professional services firm', relevance: 'Coordinates team activities and projects', userJourney: 'Team coordination and project management', needsSolved: 'Team collaboration and project efficiency', decisionFactors: 'Ease of use and team adoption', usagePattern: 'Daily coordination and communication', preSelected: false, attributes: this.getDefaultAttributes() }
+      { 
+        role: 'Business Operations Manager', 
+        description: 'Mid-market company (100-500 employees)', 
+        summary: 'Oversees business processes and efficiency. Seeks tools to streamline operations and improve productivity.',
+        relevance: 'Manages business operations and processes', 
+        userJourney: 'Process evaluation to implementation', 
+        needsSolved: 'Operational efficiency and process improvement', 
+        decisionFactors: 'ROI and operational impact', 
+        usagePattern: 'Strategic implementation and monitoring', 
+        preSelected: false, 
+        attributes: this.getDefaultAttributes() 
+      },
+      { 
+        role: 'Team Coordinator', 
+        description: 'Professional services firm', 
+        summary: 'Manages team schedules and project timelines. Needs collaboration tools to keep everyone aligned.',
+        relevance: 'Coordinates team activities and projects', 
+        userJourney: 'Team coordination and project management', 
+        needsSolved: 'Team collaboration and project efficiency', 
+        decisionFactors: 'Ease of use and team adoption', 
+        usagePattern: 'Daily coordination and communication', 
+        preSelected: false, 
+        attributes: this.getDefaultAttributes() 
+      }
     ]
   }
 }

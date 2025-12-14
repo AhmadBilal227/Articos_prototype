@@ -21,6 +21,7 @@ interface PersonaAttribute {
 interface Persona {
   role: string
   description?: string
+  summary?: string
   relevance?: string
   preSelected?: boolean
   selected?: boolean
@@ -144,10 +145,7 @@ export function PersonaSelection({
     onContinue(Array.from(selectedPersonas))
   }
 
-  // Split personas into rows for display
-  const firstRowCount = Math.ceil(personas.length / 2)
-  const firstRow = personas.slice(0, firstRowCount)
-  const secondRow = personas.slice(firstRowCount)
+  // No need to split personas anymore with grid layout
 
   // Get all unique attributes from selected personas
   const getAttributesForSelectedPersonas = () => {
@@ -281,101 +279,115 @@ export function PersonaSelection({
             <span className="animate-pulse">|</span>
           </p>
 
-          {/* Persona selection */}
-          <div className="space-y-3">
-            {/* First row */}
-            <div className="flex flex-wrap gap-3">
-              {firstRow.map((persona, index) => {
-                const isSelected = selectedPersonas.has(persona.role)
-                return (
-                  <Badge
-                    key={persona.role}
-                    variant="outline"
-                    className={cn(
-                      "h-auto px-3 py-2 rounded-lg cursor-pointer transition-colors",
-                      "animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both",
-                      isSelected 
-                        ? "bg-primary/10 border-primary text-primary hover:bg-primary/20" 
-                        : "bg-muted border-muted-foreground/20 hover:bg-muted/80"
-                    )}
-                    style={{ animationDelay: `${index * 100}ms` }}
-                    onClick={() => togglePersona(persona.role)}
-                  >
-                    <div className="flex flex-col items-start gap-0.5">
-                      <div className="flex items-center gap-1.5">
-                        {isSelected && <Check className="w-3.5 h-3.5" />}
-                        <span className="text-xs font-medium">{persona.role}</span>
-                      </div>
-                      {persona.description && (
-                        <span className="text-[10px] text-muted-foreground ml-5 leading-tight">
-                          {persona.description.split(/[,()]/)
-                            .filter(part => part.trim())
-                            .slice(0, 3)
-                            .map((part, i) => (
-                              <span key={i} className="block">
-                                {part.trim()}
-                              </span>
-                            ))}
-                        </span>
-                      )}
-                    </div>
-                  </Badge>
-                )
-              })}
-            </div>
+          {/* Persona selection - Improved grid layout */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+            {personas.map((persona, index) => {
+              const isSelected = selectedPersonas.has(persona.role)
+              const isPreSelected = persona.preSelected
+              return (
+                <div
+                  key={persona.role}
+                  className={cn(
+                    "group relative p-3 rounded-xl border-2 cursor-pointer transition-all duration-200",
+                    "animate-in fade-in slide-in-from-bottom-4 duration-500 fill-mode-both",
+                    "hover:shadow-md hover:-translate-y-0.5",
+                    isSelected 
+                      ? "bg-primary/5 border-primary shadow-sm" 
+                      : "bg-card border-border hover:border-muted-foreground/30"
+                  )}
+                  style={{ animationDelay: `${index * 50}ms` }}
+                  onClick={() => togglePersona(persona.role)}
+                >
+                  {/* Selection indicator */}
+                  <div className={cn(
+                    "absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center transition-all",
+                    isSelected 
+                      ? "bg-primary text-primary-foreground scale-100" 
+                      : "bg-muted scale-0"
+                  )}>
+                    <Check className="w-3.5 h-3.5" />
+                  </div>
 
-            {/* Second row */}
-            {secondRow.length > 0 && (
-              <div className="flex flex-wrap gap-3">
-                {secondRow.map((persona, index) => {
-                  const isSelected = selectedPersonas.has(persona.role)
-                  return (
-                    <Badge
-                      key={persona.role}
-                      variant="outline"
-                      className={cn(
-                        "h-auto px-3 py-2 rounded-lg cursor-pointer transition-colors",
-                        "animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both",
-                        isSelected 
-                          ? "bg-primary/10 border-primary text-primary hover:bg-primary/20" 
-                          : "bg-muted border-muted-foreground/20 hover:bg-muted/80"
-                      )}
-                      style={{ animationDelay: `${(index + firstRowCount) * 100}ms` }}
-                      onClick={() => togglePersona(persona.role)}
-                    >
-                      <div className="flex flex-col items-start gap-0.5">
-                        <div className="flex items-center gap-1.5">
-                          {isSelected && <Check className="w-3.5 h-3.5" />}
-                          <span className="text-xs font-medium">{persona.role}</span>
-                        </div>
-                        {persona.description && (
-                          <span className="text-[10px] text-muted-foreground ml-5 leading-tight">
-                            {persona.description.split(/[,()]/)
-                              .filter(part => part.trim())
-                              .slice(0, 3)
-                              .map((part, i) => (
-                                <span key={i} className="block">
-                                  {part.trim()}
-                                </span>
-                              ))}
-                          </span>
-                        )}
+                  {/* Pre-selected badge */}
+                  {isPreSelected && !isSelected && (
+                    <div className="absolute -top-2 -left-2">
+                      <Badge variant="secondary" className="h-5 text-[10px] px-1.5">
+                        Recommended
+                      </Badge>
+                    </div>
+                  )}
+
+                  {/* Content */}
+                  <div className="space-y-2">
+                    <div className="font-medium text-sm leading-tight">
+                      {persona.role}
+                    </div>
+                    
+                    {/* Show summary if available, otherwise show description */}
+                    {persona.summary ? (
+                      <div className="space-y-0.5 text-[11px] text-muted-foreground">
+                        {persona.summary.split('. ')
+                          .filter(sentence => sentence.trim())
+                          .slice(0, 2)
+                          .map((sentence, i) => (
+                            <div key={i} className="leading-tight">
+                              {sentence.trim()}{sentence.trim().endsWith('.') ? '' : '.'}
+                            </div>
+                          ))}
                       </div>
-                    </Badge>
-                  )
-                })}
-              </div>
-            )}
+                    ) : persona.description ? (
+                      <div className="space-y-0.5 text-[11px] text-muted-foreground">
+                        {persona.description.split(/[,()]/)
+                          .filter(part => part.trim())
+                          .slice(0, 2)
+                          .map((part, i) => (
+                            <div key={i} className="leading-tight">
+                              {part.trim()}
+                            </div>
+                          ))}
+                      </div>
+                    ) : null}
+
+                    {/* Quick stats or indicators */}
+                    <div className="flex items-center gap-2 pt-1">
+                      <div className={cn(
+                        "h-1 flex-1 rounded-full bg-muted overflow-hidden",
+                        isSelected && "bg-primary/20"
+                      )}>
+                        <div 
+                          className={cn(
+                            "h-full bg-gradient-to-r transition-all duration-300",
+                            isSelected 
+                              ? "from-primary to-primary/70 w-full" 
+                              : "from-muted-foreground/20 to-muted-foreground/10 w-0"
+                          )}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
           </div>
 
-          {/* Simple Attribute Toggle Buttons */}
+          {/* Attribute Selection Section */}
           {selectedPersonas.size > 0 && (
-            <div className="space-y-4 animate-in fade-in duration-500" style={{ animationDelay: '300ms' }}>
-              <div className="text-sm font-medium text-foreground">
-                Select persona attributes to include
+            <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500" style={{ animationDelay: '400ms' }}>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-medium text-foreground">
+                    Persona Attributes
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Choose which attributes to include in your personas
+                  </p>
+                </div>
+                <Badge variant="secondary" className="text-xs">
+                  {getAttributesForSelectedPersonas().filter(a => !a.isCore && (attributeSelections[a.id] ?? a.selected)).length} selected
+                </Badge>
               </div>
               
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                 {getAttributesForSelectedPersonas()
                   .filter(attr => !attr.isCore) // Hide core attributes completely
                   .map((attr) => {
@@ -386,34 +398,53 @@ export function PersonaSelection({
                     : attr.selected
                   
                   return (
-                    <Badge
+                    <button
                       key={attr.id}
-                      variant="outline"
-                      className={cn(
-                        "h-8 px-3 py-1.5 rounded-md cursor-pointer transition-all",
-                        isSelected
-                          ? "bg-primary/10 border-primary text-primary hover:bg-primary/20"
-                          : "bg-background border-muted-foreground/20 hover:bg-muted/50",
-                        attr.importance === 'high' && "font-semibold"
-                      )}
                       onClick={() => toggleAttribute(attr.id)}
-                      title={attr.description}
+                      className={cn(
+                        "group relative flex items-center justify-between p-2.5 rounded-lg border transition-all",
+                        "hover:shadow-sm",
+                        isSelected
+                          ? "bg-primary/5 border-primary text-foreground"
+                          : "bg-card border-border hover:border-muted-foreground/30"
+                      )}
                     >
-                      <div className="flex items-center gap-1.5">
-                        {isSelected && <Check className="w-3 h-3" />}
-                        <span className="text-xs">{attr.name}</span>
-                        {attr.importance === 'high' && (
-                          <span className="text-[10px] opacity-60">●</span>
-                        )}
+                      <div className="flex items-start gap-2 text-left">
+                        <div className={cn(
+                          "mt-0.5 w-4 h-4 rounded flex items-center justify-center flex-shrink-0 transition-all",
+                          isSelected 
+                            ? "bg-primary text-primary-foreground" 
+                            : "bg-muted"
+                        )}>
+                          {isSelected && <Check className="w-2.5 h-2.5" />}
+                        </div>
+                        <div className="space-y-0.5">
+                          <div className="flex items-center gap-1">
+                            <span className="text-xs font-medium leading-none">
+                              {attr.name}
+                            </span>
+                            {attr.importance === 'high' && (
+                              <Badge variant="secondary" className="h-3.5 px-1 text-[9px]">
+                                Key
+                              </Badge>
+                            )}
+                          </div>
+                          <span className="text-[10px] text-muted-foreground leading-tight line-clamp-1">
+                            {attr.description}
+                          </span>
+                        </div>
                       </div>
-                    </Badge>
+                    </button>
                   )
                 })}
               </div>
               
-              <p className="text-xs text-muted-foreground">
-                Core attributes (age, income, name, story) are automatically included. {getAttributesForSelectedPersonas().filter(a => !a.isCore).some(a => a.importance === 'high') && 'Attributes marked with ● are high importance.'} Select additional context-specific attributes below.
-              </p>
+              <div className="flex items-center gap-2 p-3 rounded-lg bg-muted/50">
+                <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <p className="text-xs text-muted-foreground">
+                  Core attributes (age, income, name, story) are automatically included for all personas
+                </p>
+              </div>
             </div>
           )}
         </div>
@@ -423,24 +454,70 @@ export function PersonaSelection({
         <>
           <Separator className="bg-border" />
 
-          {/* Action buttons */}
-          <div className="flex items-center gap-4 animate-in fade-in duration-500" style={{ animationDelay: '400ms' }}>
-            <Button 
-              onClick={handleContinue}
-              disabled={selectedPersonas.size === 0 || isProcessing}
-              className="min-w-32"
-            >
-              {isProcessing ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                'Continue'
-              )}
-            </Button>
-            
-            {isProcessing && (
-              <div className="flex items-center gap-1.5 text-muted-foreground">
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span className="text-xs">Awaiting User Response</span>
+          {/* Action section with summary */}
+          <div className="space-y-4">
+            {/* Selection summary */}
+            {selectedPersonas.size > 0 && (
+              <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                <div className="flex items-center gap-3">
+                  <div className="flex -space-x-2">
+                    {Array.from(selectedPersonas).slice(0, 3).map((role, i) => (
+                      <div
+                        key={role}
+                        className="w-8 h-8 rounded-full bg-primary/10 border-2 border-background flex items-center justify-center"
+                        style={{ zIndex: 3 - i }}
+                      >
+                        <span className="text-[10px] font-medium text-primary">
+                          {role.charAt(0)}
+                        </span>
+                      </div>
+                    ))}
+                    {selectedPersonas.size > 3 && (
+                      <div className="w-8 h-8 rounded-full bg-muted border-2 border-background flex items-center justify-center">
+                        <span className="text-[10px] font-medium text-muted-foreground">
+                          +{selectedPersonas.size - 3}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium">
+                      {selectedPersonas.size} persona{selectedPersonas.size !== 1 ? 's' : ''} selected
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      Ready to generate detailed profiles
+                    </p>
+                  </div>
+                </div>
+                <Button 
+                  onClick={handleContinue}
+                  disabled={isProcessing}
+                  size="sm"
+                  className="min-w-28"
+                >
+                  {isProcessing ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                      Processing
+                    </>
+                  ) : (
+                    <>
+                      Continue
+                      <svg className="w-3.5 h-3.5 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </>
+                  )}
+                </Button>
+              </div>
+            )}
+
+            {/* Empty state */}
+            {selectedPersonas.size === 0 && (
+              <div className="text-center p-6 rounded-lg border-2 border-dashed border-muted-foreground/20">
+                <p className="text-sm text-muted-foreground">
+                  Select at least one persona to continue
+                </p>
               </div>
             )}
           </div>
