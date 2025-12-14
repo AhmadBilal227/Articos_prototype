@@ -8044,3 +8044,410 @@ Received request: {
  GET /api/screenshot?url=https%3A%2F%2Farticos.com 200 in 527ms
  ✓ Compiled in 28ms
  ✓ Compiled in 64ms
+ GET /articos/chat?message=Test%20a%20Landing%20Page 200 in 219ms (compile: 80ms, render: 139ms)
+(node:10568) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 exit listeners added to [process]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+Received request: {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  state: null
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'I want to do Test a Landing Page',
+  sessionId: null,
+  hasState: false
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+Intent classification error: Error [ZodError]: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "extractedInfo",
+      "targetAudience"
+    ],
+    "message": "Invalid input: expected string, received null"
+  }
+]
+    at IntentClassifierAgent.classifyIntent (lib/agents/intent-classifier.ts:75:46)
+    at async ConversationOrchestrator.processMessage (lib/agents/orchestrator.ts:450:30)
+    at async POST (app/api/chat/agentic/route.ts:78:43)
+  73 |
+  74 |       const parsed = JSON.parse(jsonMatch[0])
+> 75 |       const validated = IntentResponseSchema.parse(parsed)
+     |                                              ^
+  76 |
+  77 |       return {
+  78 |         intent: validated.intent,
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'What’s the URL of the landing page you’d like to test, and what’s the main goal of the page (e.g., sign-ups, purchases, demo requests)?',
+  hasPersonas: false,
+  personaCount: undefined,
+  phase: 'awaiting_comprehensive_response',
+  totalDuration: 4284
+}
+ POST /api/chat/agentic 200 in 4.6s (compile: 353ms, render: 4.3s)
+Received request: {
+  message: 'articos.com',
+  sessionId: 'session-1765749235739-n33rslco6',
+  state: {
+    phase: 'awaiting_comprehensive_response',
+    context: {
+      researchGoals: [Array],
+      currentUnderstanding: 'none',
+      keyQuestions: [],
+      constraints: [],
+      researchType: 'landing-page-url',
+      isContextComplete: false,
+      missingInfo: []
+    },
+    conversationHistory: [ [Object] ],
+    lastUserInput: 'I want to do Test a Landing Page',
+    clarificationAttempts: 0
+  }
+}
+[PersonaPipeline:api_request] Processing chat request {
+  message: 'articos.com',
+  sessionId: 'session-1765749235739-n33rslco6',
+  hasState: true
+}
+[PersonaPipeline:api_validation] API key validation completed {
+  openai: true,
+  tavily: true,
+  screenshot: false,
+  capabilities: [
+    'Enhanced Research',
+    'Intelligent Personas',
+    'Dynamic Personas',
+    'Web Research',
+    'Market Analysis',
+    'Web Scraping',
+    'Fallback Templates'
+  ]
+}
+[API] Initializing orchestrator with: { hasOpenAI: true, hasTavily: true }
+[PersonaPipeline:smart_context_followup] Proceeding after clarification {
+  input: 'articos.com',
+  finalContext: {
+    researchSubject: 'articos.com (website)',
+    targetAudience: 'Not specified',
+    researchGoals: [ 'Analyze landing page effectiveness', 'Not specified' ],
+    currentUnderstanding: 'minimal-sufficient',
+    keyQuestions: [
+      'What is articos.com and what does it offer?',
+      'Who is the intended audience for articos.com?'
+    ],
+    constraints: [],
+    researchType: 'landing-page-url',
+    isContextComplete: true,
+    missingInfo: [],
+    websiteUrl: 'https://articos.com'
+  }
+}
+[WebsiteAnalyzer] Starting comprehensive analysis for: articos.com
+[WebsiteAnalyzer] Attempting direct web scraping...
+[AdvancedWebScraper] Starting scrape for: https://articos.com
+[AdvancedWebScraper] Scrape completed: {
+  url: 'https://articos.com',
+  loadTime: 3074,
+  businessType: 'E-commerce',
+  industry: 'Finance',
+  features: 0,
+  ctas: 8
+}
+[WebsiteAnalyzer] Direct scraping successful: {
+  title: 'Evidence-First AI User Research and Testing - Articos',
+  industry: 'Finance',
+  businessType: 'E-commerce',
+  featuresCount: 0
+}
+[PersonaPipeline:agent_availability] Checking agent availability {
+  enhancedResearchOrchestrator: true,
+  intelligentPersonaIdentifier: true,
+  dynamicPersonaIdentifier: true,
+  websiteAnalyzer: true,
+  deepResearchAgent: true,
+  totalAvailableAgents: 5
+}
+[PersonaPipeline:route_selection] Selected AI route: enhanced_research {
+  selectedRoute: 'enhanced_research',
+  availableRoutes: [
+    'enhanced_research',
+    'intelligent_personas',
+    'dynamic_fallback',
+    'basic_fallback'
+  ],
+  reason: 'Enhanced research orchestrator available with valid context',
+  hasEnhancedResearch: true,
+  hasIntelligentPersonas: true,
+  hasDynamicFallback: true,
+  hasBasicFallback: true,
+  context: {
+    hasOpenAI: true,
+    hasTavily: true,
+    hasUrl: true,
+    researchSubject: 'https://articos.com'
+  }
+}
+[PersonaPipeline:route_attempt] Attempting enhanced_research route {
+  route: 'enhanced_research',
+  startTime: 1765749252635,
+  expectedCapabilities: [
+    'AI Research',
+    'Market Analysis',
+    'Competitive Intelligence',
+    'User Ecosystem Mapping'
+  ]
+}
+[Orchestrator] Updated research context: {
+  originalTitle: 'Evidence-First AI User Research and Testing - Arti...',
+  cleanTitle: 'Evidence-First AI User Research and Testing - Articos',
+  isValidTitle: true,
+  finalResearchSubject: 'Evidence-First AI User Research and Testing - Articos'
+}
+
+🔍 [EnhancedResearchOrchestrator] Starting multi-step research: {
+  researchSubject: 'Evidence-First AI User Research and Testing - Articos',
+  websiteUrl: 'https://articos.com',
+  researchGoals: [ 'Analyze landing page effectiveness', 'Not specified' ],
+  researchType: 'landing-page-url'
+}
+
+📊 [EnhancedResearchOrchestrator] Initial research complete, analyzing for follow-up queries...
+
+📊 [EnhancedResearchOrchestrator] Combined research results: { initialQueries: 1, additionalQueries: 2, totalResults: 3 }
+
+🧠 [EnhancedResearchOrchestrator] Analysis complete: {
+  hasProductAnalysis: true,
+  hasMarketAnalysis: true,
+  hasUserEcosystem: true,
+  directUsersCount: 0,
+  decisionMakersCount: 0,
+  industry: 'To be determined',
+  corePurpose: 'Evidence-First AI User Research and Testing - Articos - Product/Service'
+}
+
+🎯 [IntelligentPersonaIdentifier] Starting persona generation with analysis: {
+  researchSubject: 'Evidence-First AI User Research and Testing - Articos',
+  hasProductAnalysis: true,
+  hasMarketAnalysis: true,
+  hasUserEcosystem: true,
+  corePurpose: 'Evidence-First AI User Research and Testing - Articos - Product/Service',
+  industry: 'To be determined'
+}
+ GET /articos/undefined 404 in 352ms (compile: 299ms, render: 54ms)
+[PersonaPipeline:route_success] enhanced_research route succeeded {
+  route: 'enhanced_research',
+  duration: 75604,
+  personaCount: 10,
+  hasRationale: true,
+  primaryPersonas: []
+}
+[Orchestrator] Intelligent personas generated: { count: 10, primaryPersonas: [] }
+[PersonaPipeline:persona_generation_complete] Persona generation pipeline completed {
+  finalRoute: 'enhanced_research',
+  success: true,
+  personaCount: 10,
+  routesTried: 3
+}
+[Orchestrator] URL submission - Generated personas: {
+  hasResult: true,
+  hasPersonas: true,
+  count: 10,
+  personas: [
+    {
+      role: 'Business Operations Manager',
+      description: 'Mid-market company (100-500 employees)',
+      summary: 'Oversees business processes and efficiency. Seeks tools to streamline operations and improve productivity.',
+      relevance: 'Manages business operations and processes',
+      userJourney: 'Process evaluation to implementation',
+      needsSolved: 'Operational efficiency and process improvement',
+      decisionFactors: 'ROI and operational impact',
+      usagePattern: 'Strategic implementation and monitoring',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Team Coordinator',
+      description: 'Professional services firm',
+      summary: 'Manages team schedules and project timelines. Needs collaboration tools to keep everyone aligned.',
+      relevance: 'Coordinates team activities and projects',
+      userJourney: 'Team coordination and project management',
+      needsSolved: 'Team collaboration and project efficiency',
+      decisionFactors: 'Ease of use and team adoption',
+      usagePattern: 'Daily coordination and communication',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Domain Expert',
+      description: 'Industry-specific consultant',
+      summary: 'Provides specialized knowledge and best practices. Helps organizations implement industry standards.',
+      relevance: 'Subject matter expertise relevant to the product domain',
+      userJourney: 'Consultative engagement and evaluation',
+      needsSolved: 'Industry-specific requirements and standards',
+      decisionFactors: 'Technical expertise and domain knowledge',
+      usagePattern: 'Advisory and specialized usage',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Business Operations Manager',
+      description: 'Mid-market company (100-500 employees)',
+      summary: 'Oversees business processes and efficiency. Seeks tools to streamline operations and improve productivity.',
+      relevance: 'Manages business operations and processes',
+      userJourney: 'Process evaluation to implementation',
+      needsSolved: 'Operational efficiency and process improvement',
+      decisionFactors: 'ROI and operational impact',
+      usagePattern: 'Strategic implementation and monitoring',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Team Coordinator',
+      description: 'Professional services firm',
+      summary: 'Manages team schedules and project timelines. Needs collaboration tools to keep everyone aligned.',
+      relevance: 'Coordinates team activities and projects',
+      userJourney: 'Team coordination and project management',
+      needsSolved: 'Team collaboration and project efficiency',
+      decisionFactors: 'Ease of use and team adoption',
+      usagePattern: 'Daily coordination and communication',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Domain Expert',
+      description: 'Industry-specific consultant',
+      summary: 'Provides specialized knowledge and best practices. Helps organizations implement industry standards.',
+      relevance: 'Subject matter expertise relevant to the product domain',
+      userJourney: 'Consultative engagement and evaluation',
+      needsSolved: 'Industry-specific requirements and standards',
+      decisionFactors: 'Technical expertise and domain knowledge',
+      usagePattern: 'Advisory and specialized usage',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Business Operations Manager',
+      description: 'Mid-market company (100-500 employees)',
+      summary: 'Oversees business processes and efficiency. Seeks tools to streamline operations and improve productivity.',
+      relevance: 'Manages business operations and processes',
+      userJourney: 'Process evaluation to implementation',
+      needsSolved: 'Operational efficiency and process improvement',
+      decisionFactors: 'ROI and operational impact',
+      usagePattern: 'Strategic implementation and monitoring',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Team Coordinator',
+      description: 'Professional services firm',
+      summary: 'Manages team schedules and project timelines. Needs collaboration tools to keep everyone aligned.',
+      relevance: 'Coordinates team activities and projects',
+      userJourney: 'Team coordination and project management',
+      needsSolved: 'Team collaboration and project efficiency',
+      decisionFactors: 'Ease of use and team adoption',
+      usagePattern: 'Daily coordination and communication',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Domain Expert',
+      description: 'Industry-specific consultant',
+      summary: 'Provides specialized knowledge and best practices. Helps organizations implement industry standards.',
+      relevance: 'Subject matter expertise relevant to the product domain',
+      userJourney: 'Consultative engagement and evaluation',
+      needsSolved: 'Industry-specific requirements and standards',
+      decisionFactors: 'Technical expertise and domain knowledge',
+      usagePattern: 'Advisory and specialized usage',
+      preSelected: false,
+      attributes: [Array]
+    },
+    {
+      role: 'Business Operations Manager',
+      description: 'Mid-market company (100-500 employees)',
+      summary: 'Oversees business processes and efficiency. Seeks tools to streamline operations and improve productivity.',
+      relevance: 'Manages business operations and processes',
+      userJourney: 'Process evaluation to implementation',
+      needsSolved: 'Operational efficiency and process improvement',
+      decisionFactors: 'ROI and operational impact',
+      usagePattern: 'Strategic implementation and monitoring',
+      preSelected: false,
+      attributes: [Array]
+    }
+  ],
+  finalRoute: 'enhanced_research'
+}
+ ✓ Compiled in 38ms
+ ✓ Compiled in 27ms
+[API] Generated title: Analyzing Articos Landing Page Effectiveness
+[PersonaPipeline:api_response] Response prepared {
+  responseType: 'persona_selection',
+  hasPersonas: true,
+  personaCount: 10,
+  phase: 'context_confirmation',
+  totalDuration: 117177
+}
+[PersonaPipeline:pipeline_complete] Persona pipeline completed {
+  success: true,
+  method: 'orchestrator',
+  personaCount: 10,
+  totalDuration: 117177,
+  personas: [
+    {
+      role: 'Business Operations Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Team Coordinator',
+      preSelected: false,
+      attributeCount: 14
+    },
+    { role: 'Domain Expert', preSelected: false, attributeCount: 14 },
+    {
+      role: 'Business Operations Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Team Coordinator',
+      preSelected: false,
+      attributeCount: 14
+    },
+    { role: 'Domain Expert', preSelected: false, attributeCount: 14 },
+    {
+      role: 'Business Operations Manager',
+      preSelected: false,
+      attributeCount: 14
+    },
+    {
+      role: 'Team Coordinator',
+      preSelected: false,
+      attributeCount: 14
+    },
+    { role: 'Domain Expert', preSelected: false, attributeCount: 14 },
+    {
+      role: 'Business Operations Manager',
+      preSelected: false,
+      attributeCount: 14
+    }
+  ]
+}
+ POST /api/chat/agentic 200 in 117s (compile: 3ms, render: 117s)
+ ✓ Compiled in 38ms
+ ✓ Compiled in 28ms
