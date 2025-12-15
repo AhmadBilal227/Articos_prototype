@@ -47,6 +47,129 @@ export function useChat() {
   const session = getCurrentSession()
   const conversationState = session?.conversationState || null
   
+  // Shared function to process API responses (both streaming and regular)
+  const processApiResponse = useCallback((data: any) => {
+    console.log('[use-chat] Processing API response:', {
+      hasResponse: !!data.response,
+      responseType: data.response,
+      hasPersonas: !!data.personas,
+      personaCount: data.personas?.length,
+      hasState: !!data.state,
+      phase: data.phase
+    })
+    
+    // Update conversation state
+    if (data.state) {
+      setConversationState(data.state)
+    }
+    
+    // Update study title if provided
+    if (data.studyTitle) {
+      setStudyTitle(data.studyTitle)
+    }
+    
+    // Handle different response types
+    if (data.response === 'persona_selection') {
+      console.log('[use-chat] Persona selection response detected')
+      
+      // Don't set loading state here if it's already set from early detection
+      if (!isLoadingPersonas) {
+        setIsLoadingPersonas(true)
+        setShowPersonaSelection(true)
+      }
+      
+      // Check if personas are present
+      if (!data.personas || data.personas.length === 0) {
+        console.error('[use-chat] No personas in response!')
+        setIsLoadingPersonas(false)
+        updateLastMessage({ 
+          text: "I couldn't generate personas. Please try again.", 
+          isUser: false, 
+          isLoading: false 
+        })
+        return
+      }
+      
+      // Remove loading message immediately before showing personas
+      updateLastMessage({ isLoading: false, text: '' })
+      
+      // Set personas immediately without delay
+      console.log('[use-chat] Setting personas:', data.personas.length)
+      
+      if (conversationState?.personaRefinementRequest) {
+        // For refinement, add new personas to existing ones
+        addMessage({ 
+          text: "I've added new personas based on your feedback. You can now select from all available options:", 
+          isUser: false 
+        })
+        addPersonas(data.personas)
+        setConversationState({
+          ...conversationState,
+          personaRefinementRequest: null
+        })
+      } else {
+        // For initial selection, replace personas
+        setPersonas(data.personas)
+      }
+      
+      // Mark loading as complete
+      setIsLoadingPersonas(false)
+      
+      // Scroll to bottom after showing personas with a small delay for rendering
+      setTimeout(() => {
+        const element = document.querySelector('[data-persona-selection]')
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      }, 100)
+      
+      // Important: return early to prevent the default message update
+      return
+    } else if (data.response === 'url_input_required') {
+      updateLastMessage({
+        text: "I'll help you test your landing page! Please share the URL or upload a screenshot of the page you'd like me to analyze.",
+        isUser: false,
+        isLoading: false
+      })
+      setShowUrlInput(true)
+    } else {
+      // Check if the response is asking for a URL
+      const isAskingForUrl = data.response && (
+        data.response.toLowerCase().includes('url') && 
+        data.response.toLowerCase().includes('landing page') &&
+        data.response.includes('?')
+      )
+      
+      if (isAskingForUrl) {
+        updateLastMessage({
+          text: data.response,
+          isUser: false,
+          isLoading: false
+        })
+        setShowUrlInput(true)
+      } else {
+        updateLastMessage({
+          text: data.response,
+          isUser: false,
+          isLoading: false,
+          suggestedQuestions: data.suggestedQuestions
+        })
+      }
+    }
+  }, [
+    conversationState,
+    isLoadingPersonas,
+    setConversationState,
+    setStudyTitle,
+    setIsLoadingPersonas,
+    setShowPersonaSelection,
+    updateLastMessage,
+    setPersonas,
+    addPersonas,
+    addMessage,
+    setShowUrlInput
+  ])
+  
   const sendMessage = useCallback(async (text: string, isInitial = false) => {
     if (!text.trim() || isLoading) return
     
@@ -146,21 +269,12 @@ export function useChat() {
       setInputText('')
     }
     
-    // Add loading message
-    const imageExtensions = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg']
-    const isImageUrl = imageExtensions.some(ext => text.toLowerCase().includes(ext)) ||
-                       text.toLowerCase().includes('imgur') ||
-                       text.toLowerCase().includes('cloudinary')
+    // Don't add loading message for URL submissions since we show persona skeleton
+    const shouldAddLoadingMessage = !isUrlSubmission && !showPersonaSelection
     
-    const loadingMessage = conversationState?.phase === 'awaiting_comprehensive_response' || 
-                          text.toLowerCase().includes('.com') || 
-                          text.toLowerCase().includes('http')
-      ? isImageUrl 
-        ? "Analyzing the screenshot and identifying key stakeholders..."
-        : "Analyzing the website and identifying key stakeholders..."
-      : ""
-    
-    addMessage({ text: loadingMessage, isUser: false, isLoading: true })
+    if (shouldAddLoadingMessage) {
+      addMessage({ text: "", isUser: false, isLoading: true })
+    }
     setIsLoading(true)
     clearError()
     
@@ -181,115 +295,11 @@ export function useChat() {
         throw new Error(`HTTP error! status: ${response.status}`)
       }
       
+      // Handle standard JSON response
       const data = await response.json()
       
-      console.log('[use-chat] Response received:', {
-        hasResponse: !!data.response,
-        responseType: data.response,
-        hasPersonas: !!data.personas,
-        personaCount: data.personas?.length,
-        hasState: !!data.state,
-        phase: data.phase
-      })
-      
-      // Update conversation state
-      if (data.state) {
-        setConversationState(data.state)
-      }
-      
-      // Update study title if provided
-      if (data.studyTitle) {
-        setStudyTitle(data.studyTitle)
-      }
-      
-      // Handle different response types
-      if (data.response === 'persona_selection') {
-        console.log('[use-chat] Persona selection response detected')
-        
-        // Don't set loading state here if it's already set from early detection
-        if (!isLoadingPersonas) {
-          setIsLoadingPersonas(true)
-          setShowPersonaSelection(true)
-        }
-        
-        // Check if personas are present
-        if (!data.personas || data.personas.length === 0) {
-          console.error('[use-chat] No personas in response!')
-          setIsLoadingPersonas(false)
-          updateLastMessage({ 
-            text: "I couldn't generate personas. Please try again.", 
-            isUser: false, 
-            isLoading: false 
-          })
-          return
-        }
-        
-        // Remove loading message immediately before showing personas
-        updateLastMessage({ isLoading: false, text: '' })
-        
-        // Set personas immediately without delay
-        console.log('[use-chat] Setting personas:', data.personas.length)
-        
-        if (conversationState?.personaRefinementRequest) {
-          // For refinement, add new personas to existing ones
-          addMessage({ 
-            text: "I've added new personas based on your feedback. You can now select from all available options:", 
-            isUser: false 
-          })
-          addPersonas(data.personas)
-          setConversationState({
-            ...conversationState,
-            personaRefinementRequest: null
-          })
-        } else {
-          // For initial selection, replace personas
-          setPersonas(data.personas)
-        }
-        
-        // Mark loading as complete
-        setIsLoadingPersonas(false)
-        
-        // Scroll to bottom after showing personas with a small delay for rendering
-        setTimeout(() => {
-          const element = document.querySelector('[data-persona-selection]')
-          if (element) {
-            element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          }
-        }, 100)
-        
-        // Important: return early to prevent the default message update
-        return
-      } else if (data.response === 'url_input_required') {
-        updateLastMessage({
-          text: "I'll help you test your landing page! Please share the URL or upload a screenshot of the page you'd like me to analyze.",
-          isUser: false,
-          isLoading: false
-        })
-        setShowUrlInput(true)
-      } else {
-        // Check if the response is asking for a URL
-        const isAskingForUrl = data.response && (
-          data.response.toLowerCase().includes('url') && 
-          data.response.toLowerCase().includes('landing page') &&
-          data.response.includes('?')
-        )
-        
-        if (isAskingForUrl) {
-          updateLastMessage({
-            text: data.response,
-            isUser: false,
-            isLoading: false
-          })
-          setShowUrlInput(true)
-        } else {
-          updateLastMessage({
-            text: data.response,
-            isUser: false,
-            isLoading: false,
-            suggestedQuestions: data.suggestedQuestions
-          })
-        }
-      }
+      // Process the response using shared logic
+      processApiResponse(data)
     } catch (err) {
       console.error('Chat error:', err)
       setError(err instanceof Error ? err.message : 'An error occurred')
@@ -325,6 +335,7 @@ export function useChat() {
     updateLastMessage,
     setIsLoadingPersonas,
     setShowUrlInput,
+    processApiResponse,
   ])
   
   const handleFileUpload = useCallback(async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -429,6 +440,7 @@ export function useChat() {
   
   const handleUrlSubmit = useCallback((value: string) => {
     setShowUrlInput(false)
+    // Don't show loading message here since persona skeleton will show
     sendMessage(value)
   }, [setShowUrlInput, sendMessage])
   
@@ -441,13 +453,28 @@ export function useChat() {
     // Add the initial message to the fresh session
     addMessage({ text: `I want to do ${initialMessage}`, isUser: true })
     
-    // Add loading message for the initial request
+    // Check if this is a test landing page request
+    const lowerMessage = initialMessage.toLowerCase()
+    const isTestLandingPage = lowerMessage.includes('test') && lowerMessage.includes('landing page')
+    
+    if (isTestLandingPage) {
+      // For landing page tests, show URL input immediately without any API call
+      addMessage({ 
+        text: "I'll help you test your landing page! Please share the URL or upload a screenshot of the page you'd like me to analyze.", 
+        isUser: false, 
+        isLoading: false 
+      })
+      setShowUrlInput(true)
+      return // Don't make any API calls
+    }
+    
+    // For other requests, show loading and make API call
     addMessage({ text: "Getting started with your research...", isUser: false, isLoading: true })
     setIsLoading(true)
     clearError()
     
     // Send the message without any existing state (fresh start)
-    setTimeout(async () => {
+    ;(async () => {
       try {
         const response = await fetch('/api/chat/agentic', {
           method: 'POST',
@@ -465,55 +492,9 @@ export function useChat() {
           throw new Error(`HTTP error! status: ${response.status}`)
         }
         
+        // Handle standard JSON response
         const data = await response.json()
-        
-        // Update conversation state if provided
-        if (data.state) {
-          setConversationState(data.state)
-        }
-        
-        // Update study title if provided
-        if (data.studyTitle) {
-          setStudyTitle(data.studyTitle)
-        }
-        
-        // Handle different response types
-        if (data.response === 'url_input_required') {
-          updateLastMessage({
-            text: "I'll help you test your landing page! Please share the URL or upload a screenshot of the page you'd like me to analyze.",
-            isUser: false,
-            isLoading: false
-          })
-          setShowUrlInput(true)
-        } else if (data.response === 'persona_selection') {
-          // Handle persona selection (already handled above)
-          console.log('[initializeChat] Skipping message update for persona_selection')
-        } else {
-          // Check if the response is asking for a URL
-          const isAskingForUrl = data.response && (
-            data.response.toLowerCase().includes('url') && 
-            data.response.toLowerCase().includes('landing page') &&
-            data.response.includes('?')
-          )
-          
-          if (isAskingForUrl) {
-            updateLastMessage({
-              text: data.response,
-              isUser: false,
-              isLoading: false
-            })
-            setShowUrlInput(true)
-          } else {
-            // Update the loading message with the response
-            console.log('Updating message with API response:', data.response)
-            updateLastMessage({
-              text: data.response,
-              isUser: false,
-              isLoading: false,
-              suggestedQuestions: data.suggestedQuestions
-            })
-          }
-        }
+        processApiResponse(data)
         
       } catch (err) {
         console.error('Initialization error:', err)
@@ -526,7 +507,7 @@ export function useChat() {
       } finally {
         setIsLoading(false)
       }
-    }, 100)
+    })()
   }, [
     createFreshSession, 
     addMessage,
@@ -535,7 +516,8 @@ export function useChat() {
     setIsLoading,
     setError,
     clearError,
-    setShowUrlInput
+    setShowUrlInput,
+    processApiResponse
   ])
   
   return {

@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Check, Loader2 } from 'lucide-react'
@@ -80,18 +79,9 @@ export function PersonaSelection({
     setSelectedPersonas(new Set(personas.filter(p => p.selected || p.preSelected).map(p => p.role)))
   }, [personas])
 
-  // Animation sequence: Show website first, then persona section
+  // Show persona section immediately
   useEffect(() => {
-    if (websiteUrl) {
-      // Delay showing persona section until website card has animated
-      const timer = setTimeout(() => {
-        setShowPersonaSection(true)
-      }, 800) // Wait for website card animation
-      
-      return () => clearTimeout(timer)
-    } else {
-      setShowPersonaSection(true)
-    }
+    setShowPersonaSection(true)
   }, [websiteUrl])
 
   // Typewriter effect for the text
@@ -191,7 +181,7 @@ export function PersonaSelection({
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-500" data-persona-selection>
+    <div className="space-y-6 animate-in fade-in-50 slide-in-from-bottom-4 duration-700" data-persona-selection>
       {/* Website preview card if URL provided */}
       {websiteUrl && (
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -283,90 +273,72 @@ export function PersonaSelection({
           </p>
 
           {/* Persona selection */}
-          <div className="space-y-3">
+          <div className="space-y-2">
             {/* First row */}
-            <div className="flex flex-wrap gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
               {firstRow.map((persona, index) => {
                 const isSelected = selectedPersonas.has(persona.role)
                 return (
-                  <Badge
+                  <div
                     key={persona.role}
-                    variant="outline"
                     className={cn(
-                      "h-auto px-3 py-2 rounded-lg cursor-pointer transition-colors",
-                      "animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both",
+                      "px-3 py-2.5 rounded-lg cursor-pointer transition-all border",
+                      "animate-in fade-in slide-in-from-bottom-3 duration-700 fill-mode-both",
+                      "w-full hover:scale-[1.01] hover:shadow-md",
                       isSelected 
-                        ? "bg-primary/10 border-primary text-primary hover:bg-primary/20" 
-                        : "bg-muted border-muted-foreground/20 hover:bg-muted/80"
+                        ? "bg-primary/10 border-primary text-primary hover:bg-primary/20 shadow-sm" 
+                        : "bg-background border-border hover:bg-muted/50"
                     )}
                     style={{ animationDelay: `${index * 100}ms` }}
                     onClick={() => togglePersona(persona.role)}
                   >
-                    <div className="flex flex-col items-start gap-0.5">
-                      <div className="flex items-center gap-1.5">
-                        {isSelected && <Check className="w-3.5 h-3.5" />}
-                        <span className="text-xs font-medium">{persona.role}</span>
+                    <div className="flex flex-col items-start gap-1">
+                      <div className="flex items-center gap-1.5 w-full">
+                        {isSelected && <Check className="w-3.5 h-3.5 flex-shrink-0" />}
+                        <span className="text-xs font-semibold leading-tight break-words">{persona.role}</span>
                       </div>
-                      {(persona.description || persona.summary) && (
-                        <span className="text-[10px] text-muted-foreground ml-5 leading-tight">
-                          {persona.summary ? (
-                            // Show first sentence of summary
-                            persona.summary.split('. ')[0] + '.'
-                          ) : (
-                            // Show description parts
-                            persona.description.split(/[,()]/)
-                              .filter(part => part.trim())
-                              .slice(0, 2)
-                              .join(' • ')
-                          )}
+                      {persona.description && (
+                        <span className="text-[11px] text-muted-foreground leading-relaxed break-words block">
+                          {persona.description}
                         </span>
                       )}
                     </div>
-                  </Badge>
+                  </div>
                 )
               })}
             </div>
 
             {/* Second row */}
             {secondRow.length > 0 && (
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
                 {secondRow.map((persona, index) => {
                   const isSelected = selectedPersonas.has(persona.role)
                   return (
-                    <Badge
+                    <div
                       key={persona.role}
-                      variant="outline"
                       className={cn(
-                        "h-auto px-3 py-2 rounded-lg cursor-pointer transition-colors",
-                        "animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both",
+                        "px-3 py-2.5 rounded-lg cursor-pointer transition-all border",
+                        "animate-in fade-in slide-in-from-bottom-3 duration-700 fill-mode-both",
+                        "w-full hover:scale-[1.01] hover:shadow-md",
                         isSelected 
-                          ? "bg-primary/10 border-primary text-primary hover:bg-primary/20" 
-                          : "bg-muted border-muted-foreground/20 hover:bg-muted/80"
+                          ? "bg-primary/10 border-primary text-primary hover:bg-primary/20 shadow-sm" 
+                          : "bg-background border-border hover:bg-muted/50"
                       )}
                       style={{ animationDelay: `${(index + firstRowCount) * 100}ms` }}
                       onClick={() => togglePersona(persona.role)}
                     >
-                      <div className="flex flex-col items-start gap-0.5">
-                        <div className="flex items-center gap-1.5">
-                          {isSelected && <Check className="w-3.5 h-3.5" />}
-                          <span className="text-xs font-medium">{persona.role}</span>
+                      <div className="flex flex-col items-start gap-1">
+                        <div className="flex items-center gap-1.5 w-full">
+                          {isSelected && <Check className="w-3.5 h-3.5 flex-shrink-0" />}
+                          <span className="text-xs font-semibold leading-tight break-words">{persona.role}</span>
                         </div>
-                        {(persona.description || persona.summary) && (
-                          <span className="text-[10px] text-muted-foreground ml-5 leading-tight">
-                            {persona.summary ? (
-                              // Show first sentence of summary
-                              persona.summary.split('. ')[0] + '.'
-                            ) : (
-                              // Show description parts
-                              persona.description.split(/[,()]/)
-                                .filter(part => part.trim())
-                                .slice(0, 2)
-                                .join(' • ')
-                            )}
+                        {persona.description && (
+                          <span className="text-[11px] text-muted-foreground leading-relaxed break-words block">
+                            {persona.description}
                           </span>
                         )}
                       </div>
-                    </Badge>
+                    </div>
                   )
                 })}
               </div>
@@ -391,11 +363,10 @@ export function PersonaSelection({
                     : attr.selected
                   
                   return (
-                    <Badge
+                    <div
                       key={attr.id}
-                      variant="outline"
                       className={cn(
-                        "h-8 px-3 py-1.5 rounded-md cursor-pointer transition-all",
+                        "inline-flex items-center h-8 px-3 py-1.5 rounded-md cursor-pointer transition-all border",
                         isSelected
                           ? "bg-primary/10 border-primary text-primary hover:bg-primary/20"
                           : "bg-background border-muted-foreground/20 hover:bg-muted/50",
@@ -411,7 +382,7 @@ export function PersonaSelection({
                           <span className="text-[10px] opacity-60">●</span>
                         )}
                       </div>
-                    </Badge>
+                    </div>
                   )
                 })}
               </div>
@@ -429,7 +400,7 @@ export function PersonaSelection({
           <Separator className="bg-border" />
 
           {/* Action buttons */}
-          <div className="flex items-center gap-4 animate-in fade-in duration-500" style={{ animationDelay: '400ms' }}>
+          <div className="flex items-center gap-4 animate-in fade-in duration-500 mt-8" style={{ animationDelay: '400ms' }}>
             <Button 
               onClick={handleContinue}
               disabled={selectedPersonas.size === 0 || isProcessing}
