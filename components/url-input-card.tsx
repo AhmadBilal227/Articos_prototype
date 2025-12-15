@@ -88,7 +88,7 @@ export function UrlInputCard({ onSubmit, isLoading }: UrlInputCardProps) {
   }, [])
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 w-full">
+    <div className="animate-in fade-in slide-in-from-bottom-2 duration-200 w-full" data-url-input>
       <Card className="bg-muted/50 border-0 dark:bg-[#30302e] w-full shadow-sm">
         <CardContent className="p-6">
           <div className="space-y-6">

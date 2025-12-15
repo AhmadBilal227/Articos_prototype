@@ -1,38 +1,10 @@
-import { ChatOpenAI } from '@langchain/openai'
-import { HumanMessage, SystemMessage } from '@langchain/core/messages'
-
-const TITLE_GENERATION_PROMPT = `You are an expert at creating concise, descriptive titles for user research studies.
-
-Your task:
-1. Analyze the research context provided
-2. Create a short, descriptive title (4-8 words) that captures the essence of the study
-3. Focus on what is being researched and the research goal
-4. Use action-oriented language when possible
-
-EXAMPLES:
-- "Researching e-commerce checkout flow"
-- "Analyzing SaaS onboarding experience" 
-- "Testing landing page conversion"
-- "Studying mobile app navigation"
-- "Evaluating B2B dashboard usability"
-- "Optimizing product discovery flow"
-
-GUIDELINES:
-- Keep it under 8 words
-- Use present tense action words (researching, analyzing, testing, studying, evaluating)
-- Be specific about what's being studied
-- Avoid generic terms like "project" or "study"
-- Focus on the user experience or business aspect being examined`
+// Simple title generator using OpenAI Responses API (no LangChain)
 
 export class TitleGenerator {
-  private model: ChatOpenAI
+  private apiKey: string
 
   constructor(apiKey: string) {
-    this.model = new ChatOpenAI({
-      openAIApiKey: apiKey,
-      modelName: 'gpt-5.2',
-      temperature: 0.3, // Lower temperature for more consistent, focused titles
-    })
+    this.apiKey = apiKey
   }
 
   async generateTitle(context: {
@@ -64,35 +36,55 @@ export class TitleGenerator {
 
       const contextDescription = contextParts.join('\n')
 
-      const prompt = `Generate a concise title for this user research study:
+      const prompt = `Generate a concise title (4-8 words) for this research study:
 
 ${contextDescription}
 
-Requirements:
-- 4-8 words maximum
-- Start with an action verb (Researching, Analyzing, Testing, Studying, Evaluating, Optimizing)
-- Be specific about what's being studied
-- Focus on the user experience or business goal
+Start with: Researching, Analyzing, Testing, Studying, Evaluating, or Optimizing.
+Examples: "Researching SaaS Onboarding Experience", "Analyzing Landing Page Conversion"
 
-Return only the title, nothing else.`
+Return only the title.`
 
-      const response = await this.model.invoke([
-        new SystemMessage(TITLE_GENERATION_PROMPT),
-        new HumanMessage(prompt)
-      ])
+      const response = await fetch('https://api.openai.com/v1/responses', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: 'gpt-5.2',
+          input: prompt,
+          reasoning: { effort: 'none' },
+          text: { verbosity: 'low' }
+        })
+      })
 
-      const title = response.content.toString().trim()
+      if (!response.ok) {
+        throw new Error(`API error: ${response.status}`)
+      }
+
+      const data = await response.json()
+      let title = ''
       
-      // Clean up the title - remove quotes, ensure proper capitalization
+      // Extract text from response
+      if (data.output?.[0]?.content?.[0]?.text) {
+        title = data.output[0].content[0].text.trim()
+      }
+
+      if (!title) {
+        throw new Error('No title generated')
+      }
+      
+      // Clean up the title
       const cleanTitle = title
         .replace(/^["']|["']$/g, '') // Remove quotes
         .split(' ')
         .map((word, index) => {
-          // Capitalize first word and important words
+          // Capitalize first word and action words
           if (index === 0 || ['researching', 'analyzing', 'testing', 'studying', 'evaluating', 'optimizing'].includes(word.toLowerCase())) {
             return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
           }
-          // Keep articles and prepositions lowercase unless they're the first word
+          // Keep articles lowercase unless first word
           if (['the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by'].includes(word.toLowerCase())) {
             return word.toLowerCase()
           }
@@ -117,22 +109,22 @@ Return only the title, nothing else.`
     if (context.researchType === 'landing-page-url' || context.researchType === 'landing-page-screenshot') {
       if (context.websiteUrl) {
         const domain = context.websiteUrl.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0]
-        return `Analyzing ${domain} landing page`
+        return `Analyzing ${domain} Landing Page`
       }
-      return 'Analyzing landing page experience'
+      return 'Analyzing Landing Page Experience'
     }
     
     if (context.researchSubject) {
       if (context.researchSubject.toLowerCase().includes('landing page')) {
-        return 'Researching landing page optimization'
+        return 'Researching Landing Page Optimization'
       }
       if (context.researchSubject.toLowerCase().includes('website')) {
-        return 'Analyzing website user experience'
+        return 'Analyzing Website User Experience'
       }
       return `Researching ${context.researchSubject}`
     }
     
-    return 'User research study'
+    return 'User Research Study'
   }
 
   // Method to update title based on research progress
@@ -142,9 +134,7 @@ Return only the title, nothing else.`
     insightsGathered?: boolean
     analysisComplete?: boolean
   }): Promise<string> {
-    // For now, keep the original title
-    // In the future, we could modify titles based on progress
-    // e.g., "Researching..." -> "Analyzing..." -> "Optimizing..."
+    // Keep the original title for now
     return originalTitle
   }
 }
