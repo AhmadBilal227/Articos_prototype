@@ -1,4 +1,5 @@
 // Adapter to convert new API responses to match the existing UI expectations
+import { TitleGenerator } from '../services/title-generator'
 
 interface NewAPIResponse {
   success: boolean
@@ -53,11 +54,11 @@ interface OldAPIResponse {
   debug?: any
 }
 
-export function adaptNewAPIResponse(
+export async function adaptNewAPIResponse(
   newResponse: NewAPIResponse,
   originalInput: string,
   currentState?: any
-): OldAPIResponse {
+): Promise<OldAPIResponse> {
   // Check if this is an image upload
   const isImageUpload = originalInput.startsWith('data:image/')
   
@@ -126,8 +127,32 @@ export function adaptNewAPIResponse(
     clarificationAttempts: currentState?.clarificationAttempts || 0
   }
   
-  // Generate a study title based on the analysis
-  const studyTitle = generateStudyTitle(originalInput, newResponse.metadata?.industry)
+  // Generate a study title using AI based on the gathered context
+  let studyTitle = 'User Research Study' // Fallback
+  
+  // Only generate title if we have valid context and API key
+  if (process.env.OPENAI_API_KEY) {
+    try {
+      const titleGenerator = new TitleGenerator(process.env.OPENAI_API_KEY)
+      studyTitle = await titleGenerator.generateTitle({
+        researchSubject: originalInput.startsWith('data:image/') 
+          ? 'Landing page screenshot analysis' 
+          : originalInput,
+        researchType: adaptedState.context.researchType,
+        websiteUrl: adaptedState.context.websiteUrl,
+        researchGoals: adaptedState.context.researchGoals,
+        currentUnderstanding: newResponse.metadata?.landingPageSummary || newResponse.metadata?.context
+      })
+      console.log('[Title Generation] Generated title:', studyTitle)
+    } catch (error) {
+      console.error('[Title Generation] Failed to generate title:', error)
+      // Fall back to simple title generation
+      studyTitle = generateStudyTitle(originalInput, newResponse.metadata?.industry)
+    }
+  } else {
+    // Use simple fallback if no API key
+    studyTitle = generateStudyTitle(originalInput, newResponse.metadata?.industry)
+  }
   
   // Convert personas to match existing format
   const convertedPersonas = newResponse.personas.map(persona => ({

@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
     const aiData = await personasResponse.json()
     
     // Adapt the response to match existing UI expectations
-    const adaptedResponse = adaptNewAPIResponse(aiData, message, state)
+    const adaptedResponse = await adaptNewAPIResponse(aiData, message, state)
     
     const duration = Date.now() - startTime
     console.log('[Agentic] Response complete in', duration, 'ms')

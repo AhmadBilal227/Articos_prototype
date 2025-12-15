@@ -66,6 +66,7 @@ export function useChat() {
     // Update study title if provided
     if (data.studyTitle) {
       setStudyTitle(data.studyTitle)
+      setIsGeneratingTitle(false) // Title generation complete
     }
     
     // Handle different response types
@@ -260,6 +261,7 @@ export function useChat() {
       // Show persona loading skeleton immediately for URL submissions
       setIsLoadingPersonas(true)
       setShowPersonaSelection(true)
+      setIsGeneratingTitle(true) // Also set title generation state
     }
     
     // Add user message
